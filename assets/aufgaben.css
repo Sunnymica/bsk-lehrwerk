@@ -545,3 +545,28 @@ textarea.feld:focus-visible { outline: 2px solid var(--rose-tief); outline-offse
   .satzfolge-bau, .satzfolge-bank { align-items: stretch; }
   .satzteil { text-align: left; }
 }
+
+/* Umformen: ein Satz pro Bildschirm (Lehrwerk.umformen) */
+.umformen {
+  --umformen-rand: var(--linie);
+  scroll-margin-top: 1rem;
+  margin: 1.2rem 0 1.8rem;
+  padding: 1rem 1.1rem 1.2rem;
+  background: var(--karte);
+  border: 1px solid var(--umformen-rand);
+  border-radius: 8px;
+}
+.umformen-fortschritt {
+  margin: 0 0 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tinte-weich);
+}
+.umformen-satz { margin: 0 0 0.35rem; font-family: var(--display); font-size: 1.3rem; line-height: 1.35; }
+.umformen-anweisung { margin: 0 0 0.8rem; color: var(--tinte-weich); }
+input.luecke.umformen-eingabe { display: block; width: 100%; box-sizing: border-box; font-size: 1.1rem; padding: 0.55rem 0.7rem; }
+.umformen .knopfreihe { margin-top: 0.8rem; }
+.umformen [hidden] { display: none !important; }
+.umformen-bilanz { font-family: var(--display); font-size: 1.15rem; margin: 0 0 0.8rem; }

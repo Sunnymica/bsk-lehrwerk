@@ -294,6 +294,34 @@ Kategoriebezeichnung; die Bedeutung darf nie allein über Farbe vermittelt werde
 `praep` bezeichnet eine Präpositionalergänzung, `direktiv` eine Direktivergänzung.
 Die Markierung ist Lernhilfe, keine Positionsregel.
 
+### Datenformat Umformen
+
+`Lehrwerk.umformen('ziel-id', config)` – ein Satz pro Bildschirm, die Lernenden schreiben ihn in eine andere Form (Aktiv → Passiv, Präsens → Perfekt, Hauptsatz → Nebensatz …). Zwei Versuche: nach dem ersten Fehler ein gezielter Hinweis, nach dem zweiten die Lösung. Was nicht beim ersten Versuch richtig war, kommt am Ende in einer Wiederholungsrunde noch einmal. Eingabetaste = Prüfen bzw. Weiter. Stand wird gespeichert.
+
+```js
+Lehrwerk.umformen('training-passiv', {
+  anweisung: 'Schreiben Sie den Satz im Passiv.',   // Standardauftrag unter dem Satz
+  tippRolle: 'partizip',                             // bei Fehlern in dieser Rolle kommt der Typ-Tipp dazu
+  meldungen: {                                       // Hinweis je Rolle des ersten fehlenden Teils
+    subjekt: '…', 'subjekt-artikel': '…',            // '<rolle>-artikel': Kernwort stimmt, Artikel nicht
+    hilfsverb: '…', partizip: '…',
+    stellung: '…', zuviel: '…', optional: '…'        // alle Teile da, aber Reihenfolge / Wort zu viel / optionale Gruppe benutzt
+  },
+  tipps: { ieren: '…', trennbar: '…' },              // Zusatztipp nach aufgabe.typ
+  aufgaben: [{
+    id: 'up-s1', satz: 'Finn öffnet den Brief.',
+    loesung: 'Der Brief wird geöffnet.',
+    weitere: [],                                     // optional: weitere richtige Fassungen
+    optional: ['von Finn'],                          // darf zusätzlich stehen (nicht am Satzende)
+    teile: [{ text: 'Der Brief', rolle: 'subjekt' }, { text: 'wird', rolle: 'hilfsverb' }, { text: 'geöffnet', rolle: 'partizip' }],
+    typ: 'regel',                                    // oder tipp: 'eigener Text'; teil.meldung überschreibt die Rollenmeldung
+    anweisung: 'Beginnen Sie mit „Petra“.'           // optional, überschreibt config.anweisung
+  }]
+});
+```
+
+Gewertet wird ohne Rücksicht auf Groß- und Kleinschreibung und mit ae/oe/ue/ss für ä/ö/ü/ß; Abweichungen werden freundlich angemerkt. Klassen in `aufgaben.css`: `.umformen`, `.umformen-fortschritt`, `.umformen-satz`, `.umformen-anweisung`, `.umformen-eingabe`, `.umformen-rueck`, `.umformen-ende`, `.umformen-bilanz`. Erster Einsatz: `grammatik/passiv-praesens.html`, Reiter 6.
+
 ### Datenformat Abstimmung
 
 Die Abstimmung ist kein geräteübergreifendes Voting. Die Kursleitung sammelt die Stimmen
@@ -338,7 +366,7 @@ Lehrwerk.ergebnis({
 
 ### Neue Aufgabentypen
 
-Die Vorlage unterstützt `auswahl`, `luecken`, `wortbank`, `zuordnen`, `gruppieren`, `satzfolge` und `frei`.
+Die Vorlage unterstützt `auswahl`, `luecken`, `wortbank`, `zuordnen`, `gruppieren`, `satzfolge`, `umformen` und `frei`.
 Benötigt ein Modul erstmals einen weiteren allgemein wiederverwendbaren Typ wie Satzbauen
 oder Hören, gilt:
 
@@ -413,7 +441,7 @@ und die Aufgabe misst dann eher Geduld als Sprache.
 
 ```js
 Lehrwerk.extern('x-wortschatz', {
-  anbieter: 'quizlet',          // quizlet | kahoot | kahoot-challenge | learningapps | video
+  anbieter: 'quizlet',          // quizlet | kahoot | kahoot-challenge | learningapps | wordwall | video (wordwall: dazu thema und vorlage aus dem Einbettungscode)
   kennung:  '123456789',        // nur die Set-Nummer, ohne Namensteil
   titel:    'Wortschatz Büro',
   auftrag:  'Zehn Minuten Karteikarten, dann zurück auf diese Seite.',

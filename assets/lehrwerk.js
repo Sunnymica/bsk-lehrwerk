@@ -219,7 +219,8 @@ window.Lehrwerk = (function () {
        Lehrwerk.wortbank('wb', config)    – Lückentext mit sichtbarer Wortbank
        Lehrwerk.zuordnen('z1', config)    – Paare bilden
        Lehrwerk.gruppieren('g1', config)  – Wörter in Töpfe sortieren
-       Lehrwerk.extern('x1', config)      – Quizlet, Kahoot oder Video, erst nach Klick
+       Lehrwerk.umformen('u1', config)   – Sätze umformen, einer nach dem anderen
+       Lehrwerk.extern('x1', config)      – Quizlet, Kahoot, Wordwall oder Video, erst nach Klick
        Lehrwerk.frei('schreiben')         – freies Schreibfeld (speichert)
        Lehrwerk.abstimmung(config)         – lokale Plenumsabstimmung anzeigen
        Lehrwerk.ergebnis(config)           – beschriftete Eingaben als Text kopieren
@@ -1043,6 +1044,257 @@ window.Lehrwerk = (function () {
     laden();
   }
 
+  /* Umformen: Ein Satz steht auf dem Bildschirm, die Lernenden schreiben ihn
+     in eine andere Form (Aktiv → Passiv, Präsens → Perfekt …). Immer nur ein
+     Satz, kein Zeitdruck. Zwei Versuche: Nach dem ersten Fehler kommt ein
+     gezielter Hinweis, nach dem zweiten die Lösung. Was nicht beim ersten
+     Versuch richtig war, kommt am Ende in einer Wiederholungsrunde noch einmal.
+
+     config: {
+       anweisung: Standardauftrag unter dem Satz,
+       meldungen: { <rolle>: Text, '<rolle>-artikel': Text, stellung, zuviel, gross, umlaut, optional },
+       tipps:     { <typ>: Zusatztipp, wenn der Teil mit rolle 'kern' fehlt },
+       aufgaben: [{
+         id, satz,                       – Ausgangssatz
+         loesung,                        – richtige Form (wird nach dem 2. Versuch gezeigt)
+         weitere: [..],                  – optionale weitere richtige Fassungen
+         optional: [..],                 – Wortgruppen, die zusätzlich stehen dürfen (etwa 'von Petra')
+         teile: [{ text, rolle }],       – Teile der Lösung, in der Reihenfolge der Prüfung
+         typ, anweisung, tipp            – optional
+       }]
+     }
+     Fehlt ein Teil, meldet der Baustein die Rolle des ersten fehlenden Teils.
+     Steht bei einer Wortgruppe nur das letzte Wort richtig da, gilt der Fehler
+     als Artikelfehler ('<rolle>-artikel'). Groß- und Kleinschreibung sowie ae/oe/ue/ss
+     statt ä/ö/ü/ß werden als richtig gewertet, aber freundlich angemerkt. */
+  function umformen(zielId, config) {
+    const box = document.getElementById(zielId);
+    const aufgaben = (config && config.aufgaben) || [];
+    if (!box || !aufgaben.length) return;
+
+    M.teile.push({ art: 'umformen', name: zielId, anzahl: aufgaben.length, blatt: blattVon(zielId) });
+    box.classList.add('umformen');
+    const meld = Object.assign({
+      stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge.',
+      zuviel: 'Da steht ein Wort zu viel.',
+      gross: 'Denken Sie an die Großschreibung.',
+      umlaut: 'Denken Sie an ä, ö, ü und ß.',
+      optional: 'Geht auch.',
+      leer: 'Schreiben Sie zuerst den ganzen Satz.'
+    }, config.meldungen || {});
+    const tipps = config.tipps || {};
+    const nachId = {};
+    aufgaben.forEach(a => { nachId[a.id] = a; });
+
+    const kopf = document.createElement('p');
+    kopf.className = 'umformen-fortschritt';
+    const satz = document.createElement('p');
+    satz.className = 'umformen-satz';
+    const anweisung = document.createElement('p');
+    anweisung.className = 'umformen-anweisung';
+    const eingabe = document.createElement('input');
+    eingabe.type = 'text';
+    eingabe.className = 'luecke umformen-eingabe';
+    eingabe.autocomplete = 'off';
+    eingabe.spellcheck = false;
+    eingabe.setAttribute('autocapitalize', 'off');
+    eingabe.setAttribute('aria-label', 'Ihr Satz');
+    const knoepfe = document.createElement('div');
+    knoepfe.className = 'knopfreihe';
+    const pruefen = document.createElement('button');
+    pruefen.type = 'button'; pruefen.className = 'knopf'; pruefen.textContent = 'Prüfen';
+    const weiter = document.createElement('button');
+    weiter.type = 'button'; weiter.className = 'knopf'; weiter.textContent = 'Weiter';
+    knoepfe.appendChild(pruefen); knoepfe.appendChild(weiter);
+    const rueck = document.createElement('p');
+    rueck.className = 'rueckmeldung umformen-rueck';
+    rueck.setAttribute('aria-live', 'polite');
+    const ende = document.createElement('div');
+    ende.className = 'umformen-ende';
+    [kopf, satz, anweisung, eingabe, knoepfe, rueck, ende].forEach(el => box.appendChild(el));
+
+    const SCHL = 'uf:' + zielId;
+    function neuerStand() {
+      return { phase: 'haupt', pos: 0, folge: aufgaben.map(a => a.id), ergebnis: {}, versuch: 0, offen: false };
+    }
+    let S = M.stand[SCHL];
+    if (!S || !Array.isArray(S.folge) || S.folge.some(id => !nachId[id])) S = neuerStand();
+
+    function speichernStand() {
+      M.stand[SCHL] = S;
+      M.stand['_' + zielId] = aufgaben.filter(a => S.ergebnis[a.id] === 'ok1' || S.ergebnis[a.id] === 'ok2' || S.ergebnis[a.id] === 'wdh').length;
+      speichern();
+      standZeigen();
+    }
+
+    /* Vergleich: Kleinbuchstaben, Umlaute ausgeschrieben, Satzzeichen am Ende weg. */
+    function glatt(text) {
+      return String(text || '').replace(/[.!?]+\s*$/, '').replace(/[„“"‚‘']/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function vergleich(text) {
+      return glatt(text).toLowerCase()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+    }
+    function richtigeFassungen(a) { return [a.loesung].concat(a.weitere || []); }
+    function ohneOptional(text, a) {
+      let t = ' ' + vergleich(text) + ' ';
+      let gefunden = false;
+      (a.optional || []).forEach(o => {
+        const v = ' ' + vergleich(o) + ' ';
+        /* Am Satzende ist die Wortgruppe falsch platziert: Das Partizip steht am Ende. */
+        if (t.includes(v) && !t.endsWith(v)) { t = t.replace(v, ' '); gefunden = true; }
+      });
+      return { text: t.replace(/\s+/g, ' ').trim(), gefunden: gefunden };
+    }
+
+    function bewerten(eingabeText, a) {
+      if (!glatt(eingabeText)) return { ok: false, text: meld.leer };
+      const roh = glatt(eingabeText);
+      const o = ohneOptional(eingabeText, a);
+      const treffer = richtigeFassungen(a).find(l => vergleich(l) === o.text);
+      if (treffer) {
+        const zusatz = [];
+        if (o.gefunden) zusatz.push(meld.optional);
+        else if (roh !== glatt(treffer)) {
+          const soll = glatt(treffer);
+          const ausgeschrieben = x => x.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss');
+          if (roh.toLowerCase() !== soll.toLowerCase()) zusatz.push(meld.umlaut);
+          if (ausgeschrieben(roh) !== ausgeschrieben(soll)) zusatz.push(meld.gross);
+        }
+        return { ok: true, text: zusatz.join(' ') };
+      }
+      return { ok: false, text: diagnose(o.text, a) };
+    }
+
+    function diagnose(t, a) {
+      const s = ' ' + t + ' ';
+      const teile = a.teile || [];
+      for (const teil of teile) {
+        const v = vergleich(teil.text);
+        if (s.includes(' ' + v + ' ')) continue;
+        const woerter = v.split(' ');
+        const kern = woerter[woerter.length - 1];
+        if (woerter.length > 1 && s.includes(' ' + kern + ' ') && meld[teil.rolle + '-artikel']) return meld[teil.rolle + '-artikel'];
+        let text = meld[teil.rolle] || meld.stellung;
+        if (teil.rolle === config.tippRolle) {
+          const extra = a.tipp || tipps[a.typ];
+          if (extra) text += ' ' + extra;
+        }
+        return text;
+      }
+      const soll = vergleich(a.loesung).split(' ');
+      const ist = t.split(' ');
+      return ist.length > soll.length ? meld.zuviel : meld.stellung;
+    }
+
+    function aktuelleListe() {
+      return S.phase === 'wdh' ? S.wdh : S.folge;
+    }
+    function aktuelleAufgabe() { return nachId[aktuelleListe()[S.pos]]; }
+    function richtigZahl() {
+      return aufgaben.filter(a => S.ergebnis[a.id] === 'ok1').length;
+    }
+
+    function zeichnen() {
+      const liste = aktuelleListe();
+      const fertig = S.phase === 'ende';
+      [satz, anweisung, eingabe, knoepfe].forEach(el => { el.hidden = fertig; });
+      ende.hidden = !fertig;
+      if (fertig) {
+        rueck.hidden = true;
+        const erst = richtigZahl();
+        kopf.textContent = 'Geschafft';
+        ende.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'umformen-bilanz';
+        p.textContent = erst + ' von ' + aufgaben.length + ' Sätzen beim ersten Versuch richtig.' +
+          (erst === aufgaben.length ? ' Ohne einen einzigen Fehler. Respekt!' : ' Die anderen haben Sie in der Wiederholung noch einmal geübt.');
+        const nochmal = document.createElement('button');
+        nochmal.type = 'button'; nochmal.className = 'knopf'; nochmal.textContent = 'Noch einmal von vorn';
+        nochmal.addEventListener('click', () => {
+          S = neuerStand();
+          S.folge = mischen(aufgaben.map(a => a.id));
+          speichernStand(); zeichnen(); eingabe.focus();
+        });
+        ende.appendChild(p); ende.appendChild(nochmal);
+        return;
+      }
+      const a = aktuelleAufgabe();
+      kopf.textContent = (S.phase === 'wdh' ? 'Wiederholung · Satz ' : 'Satz ') + (S.pos + 1) + ' von ' + liste.length +
+        (S.phase === 'wdh' ? '' : ' · ' + richtigZahl() + ' beim ersten Versuch richtig');
+      satz.textContent = a.satz;
+      anweisung.textContent = a.anweisung || config.anweisung || '';
+      anweisung.hidden = !anweisung.textContent;
+      weiter.hidden = !S.offen;
+      pruefen.hidden = S.offen;
+      eingabe.readOnly = S.offen;
+    }
+
+    function abschliessen(a, art) {
+      if (S.phase === 'wdh') S.ergebnis[a.id] = art === 'falsch' ? 'falsch' : 'wdh';
+      else S.ergebnis[a.id] = art;
+      S.offen = true;
+    }
+
+    pruefen.addEventListener('click', () => {
+      if (S.offen || S.phase === 'ende') return;
+      const a = aktuelleAufgabe();
+      const r = bewerten(eingabe.value, a);
+      rueck.hidden = false;
+      eingabe.classList.toggle('richtig', r.ok);
+      eingabe.classList.toggle('falsch', !r.ok);
+      if (r.ok) {
+        abschliessen(a, S.versuch === 0 ? 'ok1' : 'ok2');
+        rueck.textContent = 'Richtig.' + (r.text ? ' ' + r.text : '');
+      } else if (!glatt(eingabe.value)) {
+        rueck.textContent = r.text;
+      } else if (S.versuch === 0) {
+        S.versuch = 1;
+        rueck.textContent = r.text + ' Versuchen Sie es noch einmal.';
+      } else {
+        abschliessen(a, 'falsch');
+        rueck.textContent = 'Noch nicht. Richtig ist: ' + a.loesung + ' Dieser Satz kommt am Ende noch einmal.';
+        if (S.phase === 'wdh') rueck.textContent = 'Noch nicht. Richtig ist: ' + a.loesung;
+      }
+      speichernStand();
+      zeichnen();
+      if (S.offen) weiter.focus();
+    });
+
+    function naechste() {
+      S.offen = false; S.versuch = 0; S.pos++;
+      eingabe.value = '';
+      eingabe.classList.remove('richtig', 'falsch');
+      rueck.hidden = true;
+      if (S.pos >= aktuelleListe().length) {
+        if (S.phase === 'haupt') {
+          const wdh = S.folge.filter(id => S.ergebnis[id] !== 'ok1');
+          if (wdh.length) { S.phase = 'wdh'; S.wdh = wdh; S.pos = 0; }
+          else S.phase = 'ende';
+        } else S.phase = 'ende';
+      }
+    }
+    weiter.addEventListener('click', () => {
+      if (!S.offen) return;
+      naechste();
+      speichernStand();
+      zeichnen();
+      if (S.phase !== 'ende') eingabe.focus();
+    });
+
+    eingabe.addEventListener('input', () => { if (!S.offen) eingabe.classList.remove('richtig', 'falsch'); });
+    eingabe.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      (S.offen ? weiter : pruefen).click();
+    });
+
+    rueck.hidden = true;
+    if (S.offen) naechste();
+    speichernStand();
+    zeichnen();
+  }
+
   /* Externer Lernbaustein: Quizlet, Kahoot oder ein Video.
      Gemeinsam sind Platzhalter, bewusster Klick und Ausweichlink.
      Die Einbettungsadresse baut jeder Anbieter anders, deshalb steht die
@@ -1093,6 +1345,17 @@ window.Lehrwerk = (function () {
       rahmen: c => 'https://learningapps.org/watch?v=' + kennung(c.kennung),
       offen: c => c.fallbackUrl || 'https://learningapps.org/watch?v=' + kennung(c.kennung),
       hoehe: 500
+    },
+    /* Wordwall: kennung ist die lange Zeichenkette aus dem Einbettungscode
+       (wordwall.net/de/embed/<kennung>?themeId=…&templateId=…). Thema und Vorlage
+       stehen ebenfalls im Code und gehören als thema und vorlage in die Konfiguration. */
+    wordwall: {
+      name: 'Wordwall',
+      rahmen: c => 'https://wordwall.net/de/embed/' + kennung(c.kennung) +
+                   '?themeId=' + nurZiffern(c.thema || '1') + '&templateId=' + nurZiffern(c.vorlage || '') + '&fontStackId=0',
+      offen: c => c.fallbackUrl || 'https://wordwall.net/de/embed/' + kennung(c.kennung) +
+                   '?themeId=' + nurZiffern(c.thema || '1') + '&templateId=' + nurZiffern(c.vorlage || '') + '&fontStackId=0',
+      hoehe: 480
     },
     video: {
       name: 'YouTube',
@@ -1446,5 +1709,5 @@ window.Lehrwerk = (function () {
     return html;
   }
 
-  return { bereich, modul, reiter, auswahl, luecken, wortbank, zuordnen, gruppieren, satzfolge, extern, frei, abstimmung, ergebnis, abschluss, szene };
+  return { bereich, modul, reiter, auswahl, luecken, wortbank, zuordnen, gruppieren, satzfolge, umformen, extern, frei, abstimmung, ergebnis, abschluss, szene };
 })();

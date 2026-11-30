@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/basis.css?v=20261103d">
 <link rel="stylesheet" href="../assets/platform.css?v=20261103d">
 <link rel="stylesheet" href="../assets/lehrwerk.css?v=20261129a">
-<link rel="stylesheet" href="../assets/aufgaben.css?v=20261103d">
+<link rel="stylesheet" href="../assets/aufgaben.css?v=20261130a">
 <script src="../data/homework.js" defer></script>
 <script src="../assets/platform.js?v=20261103d"></script>
 </head>
@@ -30,7 +30,8 @@
     <button type="button" id="tab-futur" role="tab" aria-selected="false" data-blatt="futur">3 · Passiv oder Futur?</button>
     <button type="button" id="tab-klammer" role="tab" aria-selected="false" data-blatt="klammer">4 · Die Satzklammer</button>
     <button type="button" id="tab-ueben" role="tab" aria-selected="false" data-blatt="ueben">5 · Jetzt sind Sie dran</button>
-    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">6 · Bei Ihnen im Betrieb</button>
+    <button type="button" id="tab-training" role="tab" aria-selected="false" data-blatt="training">6 · Jetzt läuft's!</button>
+    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">7 · Bei Ihnen im Betrieb</button>
   </div>
 
   <!-- ============ 1 · DER FILM ============ -->
@@ -62,6 +63,14 @@
 
     <h2>Nach dem Film</h2>
     <div id="nach-film"></div>
+
+    <h2>Das Passiv-Glücksrad</h2>
+    <div class="auftrag"><span class="auftrag-marke">Alle zusammen · Ausprobieren erlaubt, Fehler auch</span><p>Das Rad entscheidet, wer dran ist. Sagen Sie den Satz im Passiv.</p></div>
+    <div id="rad-passiv"></div>
+
+    <h2>Und jetzt andersherum</h2>
+    <div class="auftrag"><span class="auftrag-marke">Alle zusammen</span><p>Jetzt ist der Satz im Passiv. Der Name in Klammern ist der Anfang: Sagen Sie den Satz im Aktiv.</p></div>
+    <div id="rad-aktiv"></div>
   </section>
 
   <!-- ============ 2 · WAS HAT SICH VERÄNDERT? ============ -->
@@ -91,6 +100,10 @@
       <p class="satzbau">Ich <span class="verb">werde</span> sie morgen <span class="verb">prüfen</span>. → <strong>Futur:</strong> Petra hat etwas vor.</p>
       <p>Das Partizip II „geprüft“ kennen Sie vom Perfekt. Im Passiv steht es zusammen mit „werden“.</p>
     </div>
+
+    <h2>Die Partizip-Paare</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Welches Partizip II gehört zu welchem Verb? Achtung: Nicht alle bilden es gleich. Mal mit „ge-“, mal ohne, mal mit „-t“, mal mit „-en“.</p></div>
+    <div id="partizip-paare"></div>
   </section>
 
   <!-- ============ 3 · PASSIV ODER FUTUR? ============ -->
@@ -112,6 +125,10 @@
 
     <h2>Noch eine Runde</h2>
     <div id="passiv-futur-2"></div>
+
+    <h2>Passiv oder Futur? Das Sortierspiel</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Ziehen Sie jeden Satz in die richtige Gruppe. Schauen Sie ans Satzende: Partizip II oder Grundform?</p></div>
+    <div id="sortierspiel-futur"></div>
   </section>
 
   <!-- ============ 4 · DIE SATZKLAMMER ============ -->
@@ -129,6 +146,10 @@
       <p>Steht etwas anderes auf Position 1, rückt das Subjekt hinter „wird“ in die Mitte. Die Klammer bleibt.</p>
       <p class="satzbau"><span class="pos1">Heute</span> <span class="verb">wird</span> <span class="subj">das Paket</span> <span class="verb">verpackt</span>.</p>
     </div>
+
+    <h2>Wortmagnete</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Bauen Sie aus den Wörtern einen Satz. Auf Position 1 steht nicht immer das Subjekt. Aber auf Position 2 steht immer „wird“ oder „werden“.</p></div>
+    <div id="wortmagnete"></div>
   </section>
 
   <!-- ============ 5 · JETZT SIND SIE DRAN ============ -->
@@ -180,11 +201,62 @@
     <h2>Für Detektive · Herr Bayer</h2>
     <p>Erinnern Sie sich? Herr Bayer sagt: „Die Heizung <strong>wird repariert</strong>.“ Und später: „Die <strong>repariere</strong> ich jetzt.“</p>
     <div id="detektiv"></div>
+
+    <h2>Hau den Fehler weg!</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel · schnell</span><p>Richtig oder falsch? Achten Sie auf drei Fehler: den Artikel, „wird“ oder „werden“ und das Partizip II.</p></div>
+    <div id="hau-den-fehler"></div>
   </section>
 
-  <!-- ============ 6 · BEI IHNEN IM BETRIEB ============ -->
+  <!-- ============ 6 · JETZT LÄUFT'S! ============ -->
+  <section class="blatt" id="blatt-training" role="tabpanel" aria-labelledby="tab-training" hidden>
+    <p class="stand-hinweis">etwa 30 Minuten · Sätze umformen, einer nach dem anderen</p>
+    <p>Jetzt üben Sie, bis es von allein läuft. Immer nur ein Satz. Kein Zeitdruck. Bei einem Fehler bekommen Sie einen Tipp und einen zweiten Versuch. Sätze mit Fehlern kommen am Ende noch einmal.</p>
+
+    <h2>Training 1 · Aus Aktiv wird Passiv</h2>
+    <p class="anleitung">30 Sätze. Schreiben Sie jeden Satz im Passiv. Wer die Arbeit macht, lassen Sie weg. Mit der Eingabetaste geht es schneller.</p>
+    <div class="merker">
+      <span class="marke-merker">So geht es</span>
+      <p class="satzbau">Samira bucht <span class="subj">das Hotel</span>. → <span class="subj">Das Hotel</span> <span class="verb">wird</span> <span class="verb">gebucht</span>.</p>
+      <p class="satzbau">Jonas bestellt <span class="subj">den Kaffee</span>. → <span class="subj">Der Kaffee</span> <span class="verb">wird</span> <span class="verb">bestellt</span>.</p>
+      <p>Achtung: Aus „den“ wird „der“. Das neue Subjekt steht im Nominativ.</p>
+    </div>
+    <div id="training-passiv"></div>
+
+    <h2>Training 2 · Und jetzt andersherum</h2>
+    <p class="anleitung">8 Sätze. Jetzt wissen Sie, wer die Arbeit macht. Schreiben Sie den Satz im Aktiv.</p>
+    <div class="merker">
+      <span class="marke-merker">Achtung</span>
+      <p class="satzbau"><span class="subj">Der Drucker</span> <span class="verb">wird</span> <span class="verb">repariert</span>. → Herr Bayer repariert <span class="subj">den Drucker</span>.</p>
+      <p>Jetzt geht es andersherum: Aus „der“ wird „den“.</p>
+    </div>
+    <div id="training-aktiv"></div>
+
+    <h2>Bonusrunde · 20 neue Sätze</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Noch 20 Sätze, diesmal bei Wordwall. Schreiben Sie jeden Satz im Passiv.</p></div>
+    <div id="bonus-passiv"></div>
+  </section>
+
+  <!-- ============ 7 · BEI IHNEN IM BETRIEB ============ -->
   <section class="blatt" id="blatt-betrieb" role="tabpanel" aria-labelledby="tab-betrieb" hidden>
-    <p class="stand-hinweis">etwa 20 Minuten · schreiben und sprechen</p>
+    <p class="stand-hinweis">etwa 30 Minuten · einen Arbeitsbericht schreiben, über den eigenen Betrieb schreiben und sprechen</p>
+
+    <h2>Ein Arbeitsbericht für Frau Melnyk</h2>
+    <p>Montagmorgen. Frau Melnyk kommt am Empfang vorbei. Finn ist allein.</p>
+    <div class="kasten">
+      <p class="satzbau"><strong>Frau Melnyk:</strong> Finn, was passiert heute im Büro?</p>
+      <p class="satzbau"><strong>Finn:</strong> Also … Petra prüft die Rechnungen. Nora verschickt die Einladungen für die Messe. Pawel packt die Kartons. Samira schreibt die Dienstpläne. Und Herr Bayer repariert die Heizung. Sagt er.</p>
+      <p class="satzbau"><strong>Frau Melnyk:</strong> Das hätte ich gern schriftlich, Finn. Kurz. Wer was macht, ist mir egal. Ich will wissen, was gemacht wird.</p>
+    </div>
+    <div class="auftrag"><span class="auftrag-marke">Einzelarbeit · 8 Minuten</span><p>Schreiben Sie für Finn den Arbeitsbericht: fünf Sätze im Passiv. Wer kann, schreibt noch zwei Sätze dazu: Was wird für die Messe noch gemacht?</p></div>
+    <textarea class="feld" id="arbeitsbericht" rows="7" data-ergebnis-label="Arbeitsbericht für Frau Melnyk"></textarea>
+    <details class="kasten">
+      <summary><strong>Ein Vorschlag</strong> (erst nach dem Schreiben öffnen)</summary>
+      <p><strong>Arbeitsbericht, Montag</strong></p>
+      <p class="satzbau">Die Rechnungen <span class="verb">werden</span> <span class="verb">geprüft</span>. Die Einladungen für die Messe <span class="verb">werden</span> <span class="verb">verschickt</span>. Die Kartons <span class="verb">werden</span> <span class="verb">gepackt</span>. Die Dienstpläne <span class="verb">werden</span> <span class="verb">geschrieben</span>. Die Heizung <span class="verb">wird</span> <span class="verb">repariert</span>.</p>
+      <p>Und Herr Bayer? Der repariert vermutlich gerade die Kaffeemaschine.</p>
+    </details>
+
+    <h2>Und bei Ihnen?</h2>
     <p>Bei KONTOR werden Pakete verpackt, Rechnungen geprüft und Termine bestätigt. Und bei Ihnen? Was wird an Ihrem Arbeitsplatz gemacht – oder an Ihrem Wunscharbeitsplatz?</p>
 
     <div class="kasten">
@@ -222,6 +294,10 @@
     </table>
     <p class="marke">Achten Sie auf die Klammer: „wird“ oder „werden“ auf Position 2, das Partizip II am Ende.</p>
 
+    <h2>Öffnen Sie die Box</h2>
+    <div class="auftrag"><span class="auftrag-marke">Alle zusammen</span><p>Wer dran ist, öffnet eine Box und erzählt von der eigenen Arbeit: mindestens zwei Sätze im Passiv. Die anderen fragen nach.</p></div>
+    <div id="box-betrieb"></div>
+
     <div class="kasten">
       <h3>Wie geht es weiter?</h3>
       <p>Passiv mit „wurde“ – also in der Vergangenheit – üben Sie im Modul <a href="../buero/rechnung.html">Die Rechnung</a>: Dort redet sich Herr Brückner mit dem Passiv heraus.</p>
@@ -233,7 +309,7 @@
 
 <footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
 
-<script src="../assets/lehrwerk.js?v=20261129a"></script>
+<script src="../assets/lehrwerk.js?v=20261130a"></script>
 <script>
 Lehrwerk.modul('passiv-praesens');
 Lehrwerk.reiter();
@@ -374,10 +450,94 @@ Lehrwerk.auswahl('detektiv', [
     erklaerung: '„repariert“ ist das Partizip II von „reparieren“. Sie kennen diese Form schon vom Perfekt: Herr Bayer hat die Kaffeemaschine repariert. Verben auf -ieren bekommen kein „ge-“: reparieren – repariert, informieren – informiert, kontrollieren – kontrolliert.' }
 ]);
 
-/* ---- 6 · Bei Ihnen im Betrieb ---- */
+/* ---- 7 · Bei Ihnen im Betrieb ---- */
 Lehrwerk.frei('betrieb-saetze');
 Lehrwerk.ergebnis({ quelle: 'blatt-betrieb', knopf: 'betrieb-kopieren', titel: 'Passiv im Betrieb' });
 
+/* ---- 6 · Jetzt läuft's! ---- */
+Lehrwerk.umformen('training-passiv', {
+  anweisung: 'Schreiben Sie den Satz im Passiv.',
+  tippRolle: 'partizip',
+  meldungen: {
+    subjekt: 'Beginnen Sie mit dem neuen Subjekt. Das ist die Sache aus dem Aktivsatz: Was wird gemacht?',
+    'subjekt-artikel': 'Prüfen Sie den Artikel. Das neue Subjekt steht im Nominativ: der, die, das – nicht „den“.',
+    hilfsverb: '„wird“ oder „werden“? Schauen Sie auf das Subjekt: Singular oder Plural?',
+    partizip: 'Prüfen Sie das Partizip II.',
+    stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge: „wird“ oder „werden“ auf Position 2, das Partizip II am Ende.',
+    zuviel: 'Da steht ein Wort zu viel. Wer die Arbeit macht, ist hier nicht wichtig.',
+    optional: 'Geht auch. Aber hier ist nicht wichtig, wer es macht. Sie können „von …“ weglassen.'
+  },
+  tipps: {
+    regel: 'Tipp: Denken Sie ans Perfekt. Dort steht dieselbe Form.',
+    ieren: 'Verben auf -ieren bekommen kein „ge-“.',
+    untrennbar: 'Verben mit be-, ver-, er- oder unter- bekommen kein „ge-“.',
+    trennbar: 'Trennbares Verb: „ge-“ steht in der Mitte, wie bei „ein|ge|kauft“.',
+    unregelmaessig: 'Ein unregelmäßiges Verb: Das Partizip II endet auf -en.'
+  },
+  aufgaben: [
+    {"id": "up-s1", "satz": "Finn öffnet den Brief.", "loesung": "Der Brief wird geöffnet.", "optional": ["von Finn"], "teile": [{"text": "Der Brief", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "geöffnet", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-p1", "satz": "Petra prüft die Rechnungen.", "loesung": "Die Rechnungen werden geprüft.", "optional": ["von Petra"], "teile": [{"text": "Die Rechnungen", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "geprüft", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-s2", "satz": "Nora bestätigt den Termin.", "loesung": "Der Termin wird bestätigt.", "optional": ["von Nora"], "teile": [{"text": "Der Termin", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "bestätigt", "rolle": "partizip"}], "typ": "untrennbar"},
+    {"id": "up-s3", "satz": "Herr Bayer repariert den Drucker.", "loesung": "Der Drucker wird repariert.", "optional": ["von Herrn Bayer"], "teile": [{"text": "Der Drucker", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "repariert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-p2", "satz": "Nora verschickt die Einladungen.", "loesung": "Die Einladungen werden verschickt.", "optional": ["von Nora"], "teile": [{"text": "Die Einladungen", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "verschickt", "rolle": "partizip"}], "typ": "untrennbar"},
+    {"id": "up-s12", "satz": "Petra kopiert die Liste.", "loesung": "Die Liste wird kopiert.", "optional": ["von Petra"], "teile": [{"text": "Die Liste", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "kopiert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-p3", "satz": "Finn zählt die Pakete.", "loesung": "Die Pakete werden gezählt.", "optional": ["von Finn"], "teile": [{"text": "Die Pakete", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "gezählt", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-p4", "satz": "Pawel bringt die Kartons.", "loesung": "Die Kartons werden gebracht.", "optional": ["von Pawel"], "teile": [{"text": "Die Kartons", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "gebracht", "rolle": "partizip"}], "tipp": "Unregelmäßig: Der Vokal ändert sich, am Ende steht -t."},
+    {"id": "up-s4", "satz": "Frau Melnyk unterschreibt den Vertrag.", "loesung": "Der Vertrag wird unterschrieben.", "optional": ["von Frau Melnyk"], "teile": [{"text": "Der Vertrag", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "unterschrieben", "rolle": "partizip"}], "tipp": "Unregelmäßig und mit „unter-“: kein „ge-“, am Ende -en."},
+    {"id": "up-s13", "satz": "Nora druckt die Preisliste.", "loesung": "Die Preisliste wird gedruckt.", "optional": ["von Nora"], "teile": [{"text": "Die Preisliste", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "gedruckt", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-p5", "satz": "Jonas informiert die Kunden.", "loesung": "Die Kunden werden informiert.", "optional": ["von Jonas"], "teile": [{"text": "Die Kunden", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "informiert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-s5", "satz": "Pawel kontrolliert den Lieferschein.", "loesung": "Der Lieferschein wird kontrolliert.", "optional": ["von Pawel"], "teile": [{"text": "Der Lieferschein", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "kontrolliert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-p6", "satz": "Samira lädt die Bewerber ein.", "loesung": "Die Bewerber werden eingeladen.", "optional": ["von Samira"], "teile": [{"text": "Die Bewerber", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "eingeladen", "rolle": "partizip"}], "tipp": "Trennbar und unregelmäßig: „ge-“ steht in der Mitte, am Ende -en."},
+    {"id": "up-s6", "satz": "Samira reserviert den Besprechungsraum.", "loesung": "Der Besprechungsraum wird reserviert.", "optional": ["von Samira"], "teile": [{"text": "Der Besprechungsraum", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "reserviert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-p7", "satz": "Herr Bayer kontrolliert die Kabel.", "loesung": "Die Kabel werden kontrolliert.", "optional": ["von Herrn Bayer"], "teile": [{"text": "Die Kabel", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "kontrolliert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-s14", "satz": "Finn sortiert die Post.", "loesung": "Die Post wird sortiert.", "optional": ["von Finn"], "teile": [{"text": "Die Post", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "sortiert", "rolle": "partizip"}], "typ": "ieren"},
+    {"id": "up-p8", "satz": "Nora beantwortet die Anfragen.", "loesung": "Die Anfragen werden beantwortet.", "optional": ["von Nora"], "teile": [{"text": "Die Anfragen", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "beantwortet", "rolle": "partizip"}], "typ": "untrennbar"},
+    {"id": "up-s7", "satz": "Petra ruft den Kunden an.", "loesung": "Der Kunde wird angerufen.", "optional": ["von Petra"], "teile": [{"text": "Der Kunde", "rolle": "subjekt", "meldung": "Prüfen Sie das Subjekt. Achtung, Sonderfall: den Kunden (Akkusativ), aber der Kunde (Nominativ)."}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "angerufen", "rolle": "partizip"}], "tipp": "Trennbar und unregelmäßig: „ge-“ steht in der Mitte, am Ende -en."},
+    {"id": "up-p9", "satz": "Petra legt die Briefe ab.", "loesung": "Die Briefe werden abgelegt.", "optional": ["von Petra"], "teile": [{"text": "Die Briefe", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "abgelegt", "rolle": "partizip"}], "typ": "trennbar"},
+    {"id": "up-p10", "satz": "Pawel druckt die Namensschilder.", "loesung": "Die Namensschilder werden gedruckt.", "optional": ["von Pawel"], "teile": [{"text": "Die Namensschilder", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "gedruckt", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-s8", "satz": "Jonas schreibt den Bericht.", "loesung": "Der Bericht wird geschrieben.", "optional": ["von Jonas"], "teile": [{"text": "Der Bericht", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "geschrieben", "rolle": "partizip"}], "typ": "unregelmaessig"},
+    {"id": "up-s15", "satz": "Frau Melnyk liest das Protokoll.", "loesung": "Das Protokoll wird gelesen.", "optional": ["von Frau Melnyk"], "teile": [{"text": "Das Protokoll", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "gelesen", "rolle": "partizip"}], "typ": "unregelmaessig"},
+    {"id": "up-p11", "satz": "Frau Melnyk bespricht die Zahlen.", "loesung": "Die Zahlen werden besprochen.", "optional": ["von Frau Melnyk"], "teile": [{"text": "Die Zahlen", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "besprochen", "rolle": "partizip"}], "tipp": "Unregelmäßig und mit „be-“: kein „ge-“, am Ende -en, und der Vokal ändert sich."},
+    {"id": "up-s9", "satz": "Nora bereitet den Messestand vor.", "loesung": "Der Messestand wird vorbereitet.", "optional": ["von Nora"], "teile": [{"text": "Der Messestand", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "vorbereitet", "rolle": "partizip"}], "tipp": "Trennbar, aber mit „be-“: kein „ge-“."},
+    {"id": "up-p12", "satz": "Samira sammelt die Unterlagen.", "loesung": "Die Unterlagen werden gesammelt.", "optional": ["von Samira"], "teile": [{"text": "Die Unterlagen", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "gesammelt", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-s10", "satz": "Finn füllt den Antrag aus.", "loesung": "Der Antrag wird ausgefüllt.", "optional": ["von Finn"], "teile": [{"text": "Der Antrag", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "ausgefüllt", "rolle": "partizip"}], "typ": "trennbar"},
+    {"id": "up-p13", "satz": "Jonas plant die Termine.", "loesung": "Die Termine werden geplant.", "optional": ["von Jonas"], "teile": [{"text": "Die Termine", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "geplant", "rolle": "partizip"}], "typ": "regel"},
+    {"id": "up-p14", "satz": "Finn stellt die Stühle auf.", "loesung": "Die Stühle werden aufgestellt.", "optional": ["von Finn"], "teile": [{"text": "Die Stühle", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "aufgestellt", "rolle": "partizip"}], "typ": "trennbar"},
+    {"id": "up-s11", "satz": "Pawel holt den Karton ab.", "loesung": "Der Karton wird abgeholt.", "optional": ["von Pawel"], "teile": [{"text": "Der Karton", "rolle": "subjekt"}, {"text": "wird", "rolle": "hilfsverb"}, {"text": "abgeholt", "rolle": "partizip"}], "typ": "trennbar"},
+    {"id": "up-p15", "satz": "Petra reserviert die Hotelzimmer.", "loesung": "Die Hotelzimmer werden reserviert.", "optional": ["von Petra"], "teile": [{"text": "Die Hotelzimmer", "rolle": "subjekt"}, {"text": "werden", "rolle": "hilfsverb"}, {"text": "reserviert", "rolle": "partizip"}], "typ": "ieren"}
+  ]
+});
+Lehrwerk.umformen('training-aktiv', {
+  tippRolle: 'verb',
+  meldungen: {
+    subjekt: 'Beginnen Sie mit der Person, die vorgegeben ist.',
+    verb: 'Prüfen Sie das Verb. Es steht im Präsens, die Person im Singular: er oder sie …',
+    objekt: 'Die Sache aus dem Passivsatz ist jetzt das Objekt. Prüfen Sie es.',
+    'objekt-artikel': 'Prüfen Sie den Artikel. Das Objekt steht im Akkusativ: der → den. „die“ und „das“ bleiben gleich.',
+    verbteil: 'Trennbares Verb: Der kleine Teil steht ganz am Ende.',
+    stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge: Person – Verb – Objekt.',
+    zuviel: 'Da steht ein Wort zu viel. Im Aktiv brauchen Sie kein „wird“ oder „werden“.'
+  },
+  aufgaben: [
+    {"id": "ua-a1", "satz": "Der Vertrag wird geprüft.", "anweisung": "Beginnen Sie mit „Frau Melnyk“.", "loesung": "Frau Melnyk prüft den Vertrag.", "teile": [{"text": "Frau Melnyk", "rolle": "subjekt"}, {"text": "prüft", "rolle": "verb"}, {"text": "den Vertrag", "rolle": "objekt"}]},
+    {"id": "ua-a2", "satz": "Die Pakete werden verschickt.", "anweisung": "Beginnen Sie mit „Pawel“.", "loesung": "Pawel verschickt die Pakete.", "teile": [{"text": "Pawel", "rolle": "subjekt"}, {"text": "verschickt", "rolle": "verb"}, {"text": "die Pakete", "rolle": "objekt"}]},
+    {"id": "ua-a3", "satz": "Der Termin wird verschoben.", "anweisung": "Beginnen Sie mit „Nora“.", "loesung": "Nora verschiebt den Termin.", "teile": [{"text": "Nora", "rolle": "subjekt"}, {"text": "verschiebt", "rolle": "verb"}, {"text": "den Termin", "rolle": "objekt"}]},
+    {"id": "ua-a7", "satz": "Die Gäste werden begrüßt.", "anweisung": "Beginnen Sie mit „Petra“.", "loesung": "Petra begrüßt die Gäste.", "teile": [{"text": "Petra", "rolle": "subjekt"}, {"text": "begrüßt", "rolle": "verb"}, {"text": "die Gäste", "rolle": "objekt"}]},
+    {"id": "ua-a4", "satz": "Der Kaffee wird gekocht.", "anweisung": "Beginnen Sie mit „Finn“.", "loesung": "Finn kocht den Kaffee.", "teile": [{"text": "Finn", "rolle": "subjekt"}, {"text": "kocht", "rolle": "verb"}, {"text": "den Kaffee", "rolle": "objekt"}]},
+    {"id": "ua-a6", "satz": "Der Schlüssel wird abgeholt.", "anweisung": "Beginnen Sie mit „Herr Bayer“.", "loesung": "Herr Bayer holt den Schlüssel ab.", "teile": [{"text": "Herr Bayer", "rolle": "subjekt"}, {"text": "holt", "rolle": "verb"}, {"text": "den Schlüssel", "rolle": "objekt"}, {"text": "ab", "rolle": "verbteil"}], "tipp": "Achtung, trennbares Verb."},
+    {"id": "ua-a5", "satz": "Die E-Mail wird geschrieben.", "anweisung": "Beginnen Sie mit „Jonas“.", "loesung": "Jonas schreibt die E-Mail.", "teile": [{"text": "Jonas", "rolle": "subjekt"}, {"text": "schreibt", "rolle": "verb"}, {"text": "die E-Mail", "rolle": "objekt"}]},
+    {"id": "ua-a8", "satz": "Der Brief wird gelesen.", "anweisung": "Beginnen Sie mit „Samira“.", "loesung": "Samira liest den Brief.", "teile": [{"text": "Samira", "rolle": "subjekt"}, {"text": "liest", "rolle": "verb"}, {"text": "den Brief", "rolle": "objekt"}], "tipp": "Achtung, der Vokal ändert sich: e → ie."}
+  ]
+});
+
+Lehrwerk.extern('rad-passiv', { anbieter: 'wordwall', kennung: 'bbb60dcc5fff46de9ed8c03e12257db6', thema: '1', vorlage: '8', titel: 'Alles klar! – Das Passiv-Glücksrad', auftrag: 'Wer dran ist, sagt den Satz im Passiv. Wer die Arbeit macht, lassen Sie weg.', dauer: '10 Min' });
+Lehrwerk.extern('rad-aktiv', { anbieter: 'wordwall', kennung: '5e72984926514bf78f4c3b3235e8f3c8', thema: '42', vorlage: '70', titel: 'Und jetzt andersherum: Passiv → Aktiv', auftrag: 'Beginnen Sie mit dem Namen in Klammern. Achtung: aus „der“ wird „den“.', dauer: '10 Min' });
+Lehrwerk.extern('partizip-paare', { anbieter: 'wordwall', kennung: '266b9f3902064876820406c59097a58f', thema: '65', vorlage: '25', titel: 'Die Partizip-Paare', auftrag: 'Ordnen Sie jedem Verb sein Partizip II zu.', dauer: '5 Min' });
+Lehrwerk.extern('sortierspiel-futur', { anbieter: 'wordwall', kennung: '593f80e558ac4b258cfd10fd4d992d69', thema: '1', vorlage: '2', titel: 'Passiv oder Futur?', auftrag: 'Ordnen Sie jeden Satz der richtigen Gruppe zu. Das Satzende entscheidet.', dauer: '5 Min' });
+Lehrwerk.extern('wortmagnete', { anbieter: 'wordwall', kennung: 'b66b3429c80343eb9a13592677a3f12a', thema: '1', vorlage: '47', titel: 'Wortmagnete: Passivsätze bauen', auftrag: 'Was steht auf Position 1? Und was immer auf Position 2?', dauer: '5 Min' });
+Lehrwerk.extern('hau-den-fehler', { anbieter: 'wordwall', kennung: '487a4f8083c44b1c99032bf2d021e25a', thema: '22', vorlage: '45', titel: 'Hau den Fehler weg!', auftrag: 'Artikel, „wird“ oder „werden“, Partizip II: Wo steckt der Fehler?', dauer: '5 Min' });
+Lehrwerk.extern('bonus-passiv', { anbieter: 'wordwall', kennung: '588eaebb5eb4469e9ef50668ed7138ac', thema: '1', vorlage: '89', titel: 'Bonusrunde: Aus Aktiv wird Passiv', auftrag: 'Schreiben Sie den ganzen Satz im Passiv.', dauer: '10 Min' });
+Lehrwerk.extern('box-betrieb', { anbieter: 'wordwall', kennung: 'c606906c85ab4821b607b2d19870c9bb', thema: '65', vorlage: '30', titel: 'Öffnen Sie die Box', auftrag: 'Erzählen Sie von Ihrer Arbeit: mindestens zwei Sätze im Passiv.', dauer: '15 Min' });
 Lehrwerk.abschluss();
 </script>
 </body>
