@@ -320,7 +320,7 @@ Lehrwerk.umformen('training-passiv', {
 });
 ```
 
-Gewertet wird ohne Rücksicht auf Groß- und Kleinschreibung und mit ae/oe/ue/ss für ä/ö/ü/ß; Abweichungen werden freundlich angemerkt. Klassen in `aufgaben.css`: `.umformen`, `.umformen-fortschritt`, `.umformen-satz`, `.umformen-anweisung`, `.umformen-eingabe`, `.umformen-rueck`, `.umformen-ende`, `.umformen-bilanz`, `.umformen-bilanzliste`. Erster Einsatz: `grammatik/passiv-praesens.html`, Reiter 6.
+Gewertet wird ohne Rücksicht auf Groß- und Kleinschreibung und mit ae/oe/ue/ss für ä/ö/ü/ß; Abweichungen werden freundlich angemerkt. Klassen in `aufgaben.css`: `.umformen`, `.umformen-fortschritt`, `.umformen-satz`, `.umformen-anweisung`, `.umformen-eingabe`, `.umformen-rueck`, `.umformen-ende`, `.umformen-bilanz`, `.umformen-bilanzliste`, `.umformen-vonvorn`. Der Knopf „Von vorn beginnen“ erscheint, sobald etwas bearbeitet wurde; er braucht zwei Klicks (Schutz vor versehentlichem Löschen, kein Browserdialog). Erster Einsatz: `grammatik/passiv-praesens.html`, Reiter 6.
 
 ### Datenformat Abstimmung
 

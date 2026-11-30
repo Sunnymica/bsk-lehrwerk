@@ -1107,7 +1107,9 @@ window.Lehrwerk = (function () {
     pruefen.type = 'button'; pruefen.className = 'knopf'; pruefen.textContent = 'Prüfen';
     const weiter = document.createElement('button');
     weiter.type = 'button'; weiter.className = 'knopf'; weiter.textContent = 'Weiter';
-    knoepfe.appendChild(pruefen); knoepfe.appendChild(weiter);
+    const vonvorn = document.createElement('button');
+    vonvorn.type = 'button'; vonvorn.className = 'knopf umformen-vonvorn'; vonvorn.textContent = 'Von vorn beginnen';
+    knoepfe.appendChild(pruefen); knoepfe.appendChild(weiter); knoepfe.appendChild(vonvorn);
     const rueck = document.createElement('p');
     rueck.className = 'rueckmeldung umformen-rueck';
     rueck.setAttribute('aria-live', 'polite');
@@ -1249,6 +1251,7 @@ window.Lehrwerk = (function () {
       anweisung.hidden = !anweisung.textContent;
       weiter.hidden = !S.offen;
       pruefen.hidden = S.offen;
+      vonvorn.hidden = S.phase === 'haupt' && S.pos === 0 && !S.versuch && !S.offen;
       eingabe.readOnly = S.offen;
     }
 
@@ -1305,6 +1308,29 @@ window.Lehrwerk = (function () {
       speichernStand();
       zeichnen();
       if (S.phase !== 'ende') eingabe.focus();
+    });
+
+    /* Von vorn: zweimal klicken (Schutz vor versehentlichem Löschen), kein Browserdialog. */
+    let vonvornScharf = null;
+    vonvorn.addEventListener('click', () => {
+      if (!vonvornScharf) {
+        vonvorn.textContent = 'Wirklich alles löschen? Noch einmal klicken';
+        vonvorn.classList.add('umformen-vonvorn--scharf');
+        vonvornScharf = setTimeout(() => {
+          vonvornScharf = null;
+          vonvorn.textContent = 'Von vorn beginnen';
+          vonvorn.classList.remove('umformen-vonvorn--scharf');
+        }, 4000);
+        return;
+      }
+      clearTimeout(vonvornScharf); vonvornScharf = null;
+      vonvorn.textContent = 'Von vorn beginnen';
+      vonvorn.classList.remove('umformen-vonvorn--scharf');
+      S = neuerStand();
+      eingabe.value = '';
+      eingabe.classList.remove('richtig', 'falsch');
+      rueck.hidden = true;
+      speichernStand(); zeichnen(); eingabe.focus();
     });
 
     eingabe.addEventListener('input', () => { if (!S.offen) eingabe.classList.remove('richtig', 'falsch'); });

@@ -572,3 +572,5 @@ input.luecke.umformen-eingabe { display: block; width: 100%; box-sizing: border-
 .umformen-bilanz { font-family: var(--display); font-size: 1.15rem; margin: 0 0 0.8rem; }
 .umformen-bilanzliste { margin: 0 0 1rem; padding-left: 1.2rem; }
 .umformen-bilanzliste li { margin: 0.2rem 0; }
+.umformen .knopf.umformen-vonvorn { margin-left: auto; }
+.umformen .knopf.umformen-vonvorn--scharf { border-color: var(--rose-tief); background: var(--rose); }
