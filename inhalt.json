@@ -1071,6 +1071,21 @@
               "status": "fertig"
             },
             {
+              "titel": "Das Passiv · Folge 1: Was passiert hier?",
+              "beschreibung": "Der Lernfilm aus dem Paketlager und die Übungen dazu: Passiv im Präsens, wird oder werden, die Satzklammer und der Unterschied zum Futur.",
+              "pfad": "passiv-praesens.html",
+              "niveau": "B1",
+              "dauer": "6 Lernabschnitte",
+              "fertigkeiten": [
+                "Video",
+                "Üben",
+                "Lesen",
+                "Schreiben",
+                "Sprechen"
+              ],
+              "status": "teilweise"
+            },
+            {
               "titel": "Passiv",
               "beschreibung": "Formen und Zeiten, der Agensanschluss mit von, durch und mit, Vorgang gegen Zustand — dazu Dativverben, unpersönliches Passiv und die Frage, wen man weglässt.",
               "pfad": "passiv.html",

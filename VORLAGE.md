@@ -238,6 +238,7 @@ Beispielsätze stehen in `<p class="satzbau">`.
 - `.dok-karte` mit `.dok-karte__kopf` (darin `.dok-karte__firma`), `.dok-karte__hinweis` und `dl.dok-karte__felder` – Benachrichtigungskarte, Lieferschein und ähnliche kleine Formulare
 - `.nebeneinander` – zwei Elemente nebeneinander (z. B. Dokument links, Aufgabe rechts; Karte A und Karte B), auf schmalen Bildschirmen untereinander
 - `img.symbol` – kleines rundes Symbol vor einer Überschrift, Dateien in `assets/symbole/` (klemmbrett, kalender, paket, brief, telefon, laptop, ordner, notizzettel), immer mit leerem alt
+- `figure.modulvideo` mit `video` und `figcaption` – Lernfilm im Modul (16:9, native Bedienelemente, `preload="none"`, kein Autoplay). Dateien in `assets/video/<datei>.mp4`, Standbild `<datei>.jpg` als `poster`. Für die kurzen „Kurz erklärt“-Videos auf Bereichsseiten gilt weiter die Liste `videos` in `inhalt.json`.
 - `.dok-notiz` mit `.dok-notiz__titel` und `ol` – Notizzettel mit Pinnnadel
 - `.dok-email` mit `.dok-email__leiste`, `dl.dok-email__kopf` (dt/dd: Von, An, Betreff) und `.dok-email__text` – E-Mail als Dokument
 

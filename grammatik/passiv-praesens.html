@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Das Passiv · Folge 1 – Berufssprachkurs</title>
+<link rel="stylesheet" href="../assets/basis.css?v=20261103d">
+<link rel="stylesheet" href="../assets/platform.css?v=20261103d">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261129a">
+<link rel="stylesheet" href="../assets/aufgaben.css?v=20261103d">
+<script src="../data/homework.js" defer></script>
+<script src="../assets/platform.js?v=20261103d"></script>
+</head>
+<body data-page="module" data-bereich="grammatik" data-root="../">
+
+<header class="hero bereich-kopf">
+  <div class="innen">
+    <a class="zurueck" href="../grammatik.html">← Grammatik</a>
+    <h1>Das <em>Passiv</em> · Folge 1</h1>
+    <p class="anleitung">Was passiert hier? Finn verpackt Pakete – und plötzlich sind die Pakete wichtiger als Finn. Ein Film aus dem Paketlager und Übungen zum Passiv im Präsens.</p>
+  </div>
+</header>
+
+<main class="innen modul">
+
+  <div class="reiter" role="tablist" aria-label="Lernabschnitte">
+    <button type="button" id="tab-film" role="tab" aria-selected="true" data-blatt="film">1 · Der Film</button>
+    <button type="button" id="tab-dialoge" role="tab" aria-selected="false" data-blatt="dialoge">2 · Was hat sich verändert?</button>
+    <button type="button" id="tab-futur" role="tab" aria-selected="false" data-blatt="futur">3 · Passiv oder Futur?</button>
+    <button type="button" id="tab-klammer" role="tab" aria-selected="false" data-blatt="klammer">4 · Die Satzklammer</button>
+    <button type="button" id="tab-ueben" role="tab" aria-selected="false" data-blatt="ueben">5 · Jetzt sind Sie dran</button>
+    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">6 · Bei Ihnen im Betrieb</button>
+  </div>
+
+  <!-- ============ 1 · DER FILM ============ -->
+  <section class="blatt" id="blatt-film" role="tabpanel" aria-labelledby="tab-film">
+    <p class="stand-hinweis">etwa 15 Minuten · Film ansehen, erste Fragen</p>
+
+    <figure class="modulvideo">
+      <video controls preload="none" playsinline poster="../assets/video/passiv-folge1.jpg">
+        <source src="../assets/video/passiv-folge1.mp4" type="video/mp4">
+      </video>
+      <figcaption>KONTOR – Schritt für Schritt · Das Passiv, Folge 1: Was passiert hier? · 7:40 Minuten</figcaption>
+    </figure>
+
+    <details class="kasten">
+      <summary><strong>Was im Film passiert</strong> (zum Wiederfinden)</summary>
+      <table>
+        <tbody>
+          <tr><td>0:00</td><td>Finn im Paketlager: Aktiv oder Passiv?</td></tr>
+          <tr><td>2:45</td><td>Samira und Nora: Wird die Rechnung heute geprüft?</td></tr>
+          <tr><td>2:57</td><td>Das kennen Sie schon! Das Partizip II</td></tr>
+          <tr><td>3:37</td><td>Vorsicht, Verwechslungsgefahr! „wird … geprüft“ oder „wird … prüfen“?</td></tr>
+          <tr><td>4:40</td><td>Achtung: gleich und doch nicht gleich</td></tr>
+          <tr><td>5:34</td><td>Sprechen Sie nach!</td></tr>
+          <tr><td>6:33</td><td>Herr Bayer und die Kaffeemaschine</td></tr>
+          <tr><td>6:48</td><td>Sehr gut! Zusammenfassung</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <h2>Nach dem Film</h2>
+    <div id="nach-film"></div>
+  </section>
+
+  <!-- ============ 2 · WAS HAT SICH VERÄNDERT? ============ -->
+  <section class="blatt" id="blatt-dialoge" role="tabpanel" aria-labelledby="tab-dialoge" hidden>
+    <p class="stand-hinweis">etwa 20 Minuten · lesen, vergleichen, sortieren</p>
+    <p>Drei kurze Gespräche bei KONTOR. Sie sehen fast gleich aus. Lesen Sie genau: Was hat sich verändert?</p>
+
+    <h2>In der Kaffeeküche</h2>
+    <div id="dialog-kueche"></div>
+
+    <h2>Im Flur</h2>
+    <div id="dialog-flur"></div>
+
+    <h2>Im Chefbüro</h2>
+    <div id="dialog-chef"></div>
+
+    <h2>Sortieren Sie die Sätze</h2>
+    <p class="anleitung">Alle Sätze kommen aus den drei Gesprächen. Klicken Sie einen Satz an und dann die passende Gruppe.</p>
+    <div id="sortieren-dialoge"></div>
+    <div class="knopfreihe"><button class="knopf" id="sortieren-dialoge-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sortieren-dialoge-rueck" hidden></p>
+
+    <div class="merker">
+      <span class="marke-merker">Dreimal „prüfen“</span>
+      <p class="satzbau">Ich <span class="verb">habe</span> die Rechnung schon <span class="verb">geprüft</span>. → <strong>Perfekt:</strong> Das ist schon passiert.</p>
+      <p class="satzbau">Die Rechnung <span class="verb">wird</span> morgen <span class="verb">geprüft</span>. → <strong>Passiv:</strong> Mit der Rechnung passiert etwas.</p>
+      <p class="satzbau">Ich <span class="verb">werde</span> sie morgen <span class="verb">prüfen</span>. → <strong>Futur:</strong> Petra hat etwas vor.</p>
+      <p>Das Partizip II „geprüft“ kennen Sie vom Perfekt. Im Passiv steht es zusammen mit „werden“.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 · PASSIV ODER FUTUR? ============ -->
+  <section class="blatt" id="blatt-futur" role="tabpanel" aria-labelledby="tab-futur" hidden>
+    <p class="stand-hinweis">etwa 10 Minuten · hören, lesen, entscheiden</p>
+    <p class="anleitung">Schauen Sie bei jedem Satz ans Satzende: Steht dort das Partizip II oder die Grundform?</p>
+
+    <div id="passiv-futur"></div>
+
+    <div class="merker">
+      <span class="marke-merker">Schauen Sie ans Satzende</span>
+      <p class="satzbau">Die Rechnung <span class="verb">wird</span> morgen <span class="verb">geprüft</span>. → am Ende das Partizip II → <strong>Passiv</strong></p>
+      <p class="satzbau">Petra <span class="verb">wird</span> die Rechnung morgen <span class="verb">prüfen</span>. → am Ende die Grundform → <strong>Futur</strong></p>
+      <p>Das Wort „morgen“ hilft nicht. Es steht in beiden Sätzen. Und auch das Subjekt allein verrät es nicht – eine Person kann in beiden Sätzen stehen:</p>
+      <p class="satzbau">Die Mitarbeiterin <span class="verb">wird</span> morgen <span class="verb">informiert</span>. → Passiv: Jemand informiert sie.</p>
+      <p class="satzbau">Die Mitarbeiterin <span class="verb">wird</span> morgen die Kunden <span class="verb">informieren</span>. → Futur: Sie hat etwas vor.</p>
+      <p><strong>Entscheidend ist die Verbform am Ende.</strong></p>
+    </div>
+
+    <h2>Noch eine Runde</h2>
+    <div id="passiv-futur-2"></div>
+  </section>
+
+  <!-- ============ 4 · DIE SATZKLAMMER ============ -->
+  <section class="blatt" id="blatt-klammer" role="tabpanel" aria-labelledby="tab-klammer" hidden>
+    <p class="stand-hinweis">etwa 15 Minuten · Sätze bauen</p>
+    <p class="anleitung">Bauen Sie die Sätze. Klicken Sie die Teile in der richtigen Reihenfolge an.</p>
+
+    <div id="satzklammer-bauen"></div>
+
+    <div class="merker">
+      <span class="marke-merker">Position 2 – immer wieder</span>
+      <p>Im Aussagesatz gilt: Auf Position 1 steht ein Satzteil. Auf Position 2 steht „wird“ oder „werden“. Das Partizip II steht am Ende. <strong>Alle anderen Satzteile stehen dazwischen.</strong></p>
+      <p class="satzbau"><span class="subj">Das Paket</span> <span class="verb">wird</span> heute <span class="verb">verpackt</span>.</p>
+      <p class="satzbau"><span class="subj">Die Rechnungen</span> <span class="verb">werden</span> heute bis sechzehn Uhr <span class="verb">geprüft</span>.</p>
+      <p>Steht etwas anderes auf Position 1, rückt das Subjekt hinter „wird“ in die Mitte. Die Klammer bleibt.</p>
+      <p class="satzbau"><span class="pos1">Heute</span> <span class="verb">wird</span> <span class="subj">das Paket</span> <span class="verb">verpackt</span>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 · JETZT SIND SIE DRAN ============ -->
+  <section class="blatt" id="blatt-ueben" role="tabpanel" aria-labelledby="tab-ueben" hidden>
+    <p class="stand-hinweis">etwa 20 Minuten · Passiv bilden, Schritt für Schritt</p>
+
+    <h2>Schritt 1 · „wird“ oder „werden“?</h2>
+    <p class="anleitung">Subjekt im Singular (eine Person oder eine Sache): „wird“. Subjekt im Plural (mehrere Personen oder Sachen): „werden“. Schreiben Sie das richtige Wort in die Lücke.</p>
+    <p class="lueckentext">
+      1. Die Lieferung <input class="luecke" id="ww1" size="8" autocomplete="off" aria-label="Lücke 1"> kontrolliert.<br><br>
+      2. Die Pakete <input class="luecke" id="ww2" size="8" autocomplete="off" aria-label="Lücke 2"> verpackt.<br><br>
+      3. Der Termin <input class="luecke" id="ww3" size="8" autocomplete="off" aria-label="Lücke 3"> bestätigt.<br><br>
+      4. Die E-Mails <input class="luecke" id="ww4" size="8" autocomplete="off" aria-label="Lücke 4"> beantwortet.<br><br>
+      5. Die Bestellung <input class="luecke" id="ww5" size="8" autocomplete="off" aria-label="Lücke 5"> bearbeitet.<br><br>
+      6. Die Rechnungen <input class="luecke" id="ww6" size="8" autocomplete="off" aria-label="Lücke 6"> geprüft.
+    </p>
+    <div class="knopfreihe">
+      <button class="knopf" id="ww-pruefen" type="button">Prüfen</button>
+      <button class="knopf" id="ww-tipp" type="button">Tipp</button>
+    </div>
+    <p class="rueckmeldung" id="ww-rueck" hidden></p>
+    <p class="rueckmeldung" id="ww-hinweis" hidden>Fragen Sie: eine Lieferung oder viele? Ein Termin oder viele? „Die E-Mails“, „die Pakete“ und „die Rechnungen“ sind Plural.</p>
+
+    <h2>Schritt 2 · Bilden Sie das Passiv</h2>
+    <p class="anleitung">Schreiben Sie „wird“ oder „werden“ und das Partizip II.</p>
+    <p class="lueckentext">
+      1. Petra beantwortet die E-Mails.<br>→ Die E-Mails <input class="luecke" id="pa1" size="20" autocomplete="off" aria-label="Passiv zu Satz 1">.<br><br>
+      2. Pawel kontrolliert die Lieferung.<br>→ Die Lieferung <input class="luecke" id="pa2" size="20" autocomplete="off" aria-label="Passiv zu Satz 2">.<br><br>
+      3. Nora bestellt das Papier.<br>→ Das Papier <input class="luecke" id="pa3" size="20" autocomplete="off" aria-label="Passiv zu Satz 3">.<br><br>
+      4. Finn verpackt die Pakete.<br>→ Die Pakete <input class="luecke" id="pa4" size="20" autocomplete="off" aria-label="Passiv zu Satz 4">.
+    </p>
+    <div class="knopfreihe">
+      <button class="knopf" id="pa-pruefen" type="button">Prüfen</button>
+      <button class="knopf" id="pa-tipp" type="button">Tipp</button>
+    </div>
+    <p class="rueckmeldung" id="pa-rueck" hidden></p>
+    <p class="rueckmeldung" id="pa-hinweis" hidden>Zuerst „wird“ oder „werden“, dann das Partizip II. Bei „bestellen“ und „verpacken“ gibt es kein „ge-“: bestellt, verpackt.</p>
+
+    <h2>Schritt 3 · Mit Satzklammer</h2>
+    <p class="anleitung">Jetzt steht noch eine Zeitangabe im Satz. Sie steht in der Mitte, zwischen „wird“ oder „werden“ und dem Partizip II.</p>
+    <p class="lueckentext">
+      1. Nora bestätigt heute die Termine.<br>→ Die Termine <input class="luecke" id="sk1a" size="8" autocomplete="off" aria-label="Satz 1, Position 2"> heute <input class="luecke" id="sk1b" size="12" autocomplete="off" aria-label="Satz 1, Satzende">.<br><br>
+      2. Samira prüft morgen die Rechnung.<br>→ Die Rechnung <input class="luecke" id="sk2a" size="8" autocomplete="off" aria-label="Satz 2, Position 2"> morgen <input class="luecke" id="sk2b" size="12" autocomplete="off" aria-label="Satz 2, Satzende">.<br><br>
+      3. Jonas beantwortet am Nachmittag die E-Mails.<br>→ Die E-Mails <input class="luecke" id="sk3a" size="8" autocomplete="off" aria-label="Satz 3, Position 2"> am Nachmittag <input class="luecke" id="sk3b" size="12" autocomplete="off" aria-label="Satz 3, Satzende">.
+    </p>
+    <div class="knopfreihe"><button class="knopf" id="sk-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sk-rueck" hidden></p>
+
+    <h2>Für Detektive · Herr Bayer</h2>
+    <p>Erinnern Sie sich? Herr Bayer sagt: „Die Heizung <strong>wird repariert</strong>.“ Und später: „Die <strong>repariere</strong> ich jetzt.“</p>
+    <div id="detektiv"></div>
+  </section>
+
+  <!-- ============ 6 · BEI IHNEN IM BETRIEB ============ -->
+  <section class="blatt" id="blatt-betrieb" role="tabpanel" aria-labelledby="tab-betrieb" hidden>
+    <p class="stand-hinweis">etwa 20 Minuten · schreiben und sprechen</p>
+    <p>Bei KONTOR werden Pakete verpackt, Rechnungen geprüft und Termine bestätigt. Und bei Ihnen? Was wird an Ihrem Arbeitsplatz gemacht – oder an Ihrem Wunscharbeitsplatz?</p>
+
+    <div class="kasten">
+      <h3>Diese Verben helfen</h3>
+      <table>
+        <tbody>
+          <tr><td>prüfen – geprüft</td><td>packen – gepackt</td><td>liefern – geliefert</td></tr>
+          <tr><td>sortieren – sortiert</td><td>kontrollieren – kontrolliert</td><td>abholen – abgeholt</td></tr>
+          <tr><td>bestellen – bestellt</td><td>bearbeiten – bearbeitet</td><td>beantworten – beantwortet</td></tr>
+          <tr><td>verpacken – verpackt</td><td>verschicken – verschickt</td><td>reinigen – gereinigt</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Schreiben</h2>
+    <div class="auftrag"><span class="auftrag-marke">Einzelarbeit · 8 Minuten</span><p>Schreiben Sie drei Sätze im Passiv über Ihren Arbeitsplatz. Sie können so beginnen: „Bei uns wird …“ · „Bei uns werden …“ · „Jeden Morgen wird …“</p></div>
+    <textarea class="feld" id="betrieb-saetze" rows="5" data-ergebnis-label="Meine Sätze im Passiv"></textarea>
+    <div class="knopfreihe"><button class="knopf" id="betrieb-kopieren" type="button">Sätze kopieren</button></div>
+    <details class="kasten">
+      <summary><strong>Ein paar Beispiele</strong> (erst nach dem Schreiben öffnen)</summary>
+      <p class="satzbau">Bei uns <span class="verb">werden</span> jeden Tag viele Pakete <span class="verb">verpackt</span>.</p>
+      <p class="satzbau">Die Post <span class="verb">wird</span> um zehn Uhr <span class="verb">abgeholt</span>.</p>
+      <p class="satzbau">Jeden Morgen <span class="verb">wird</span> der Kaffee <span class="verb">gekocht</span>. Von Herrn Bayer? Nein. Der repariert die Maschine.</p>
+    </details>
+
+    <h2>Sprechen</h2>
+    <div class="auftrag"><span class="auftrag-marke">Zu zweit · 8 Minuten</span><p>Person A fragt, Person B antwortet mit zwei Sätzen im Passiv. Dann tauschen Sie.</p></div>
+    <table>
+      <thead><tr><th>A fragt</th><th>B antwortet</th></tr></thead>
+      <tbody>
+        <tr><td>Was wird bei Ihnen am Morgen gemacht?</td><td>Am Morgen wird … / werden …</td></tr>
+        <tr><td>Was wird bei Ihnen vor dem Feierabend gemacht?</td><td>Vor dem Feierabend wird … / werden …</td></tr>
+        <tr><td>Was passiert, wenn eine Lieferung kommt?</td><td>Die Lieferung wird … Dann werden die Pakete …</td></tr>
+      </tbody>
+    </table>
+    <p class="marke">Achten Sie auf die Klammer: „wird“ oder „werden“ auf Position 2, das Partizip II am Ende.</p>
+
+    <div class="kasten">
+      <h3>Wie geht es weiter?</h3>
+      <p>Passiv mit „wurde“ – also in der Vergangenheit – üben Sie im Modul <a href="../buero/rechnung.html">Die Rechnung</a>: Dort redet sich Herr Brückner mit dem Passiv heraus.</p>
+      <p>Alle Formen auf einen Blick finden Sie in der Grammatik unter <a href="passiv.html">Passiv</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
+
+<script src="../assets/lehrwerk.js?v=20261129a"></script>
+<script>
+Lehrwerk.modul('passiv-praesens');
+Lehrwerk.reiter();
+
+/* ---- 1 · Der Film ---- */
+Lehrwerk.auswahl('nach-film', [
+  { id: 'nf1',
+    text: '„Finn verpackt die Pakete.“ – „Die Pakete werden verpackt.“ Was ist im zweiten Satz wichtig?',
+    optionen: ['was mit den Paketen passiert', 'wer die Pakete verpackt', 'wann Finn arbeitet'],
+    richtig: ['was mit den Paketen passiert'],
+    erklaerung: 'Im Passiv stehen die Pakete im Mittelpunkt. Finn können wir nennen – wir müssen es aber nicht.' },
+  { id: 'nf2',
+    text: 'Nora sagt: „Die anderen Rechnungen werden morgen geprüft.“ Warum „werden“ und nicht „wird“?',
+    optionen: ['Es sind viele Rechnungen – Plural.', 'Weil es morgen passiert.', 'Weil Nora höflich sein will.'],
+    richtig: ['Es sind viele Rechnungen – Plural.'],
+    erklaerung: 'Eine Rechnung – „wird“. Viele Rechnungen – „werden“. Das Partizip II „geprüft“ bleibt gleich.' },
+  { id: 'nf3',
+    text: 'Was repariert Herr Bayer zuerst?',
+    optionen: ['die Kaffeemaschine', 'die Heizung', 'die Fenster'],
+    richtig: ['die Kaffeemaschine'],
+    erklaerung: '„Die Heizung wird repariert.“ Irgendwann, von irgendwem. „Die Kaffeemaschine? Die repariere ich jetzt.“ Herr Bayer setzt Prioritäten.' }
+]);
+
+/* ---- 2 · Was hat sich verändert? ---- */
+Lehrwerk.szene('dialog-kueche', [
+  { wer: 'nora', name: 'Nora', text: 'Hallo Petra! Hast du die Rechnung schon geprüft?' },
+  { wer: 'lenz', name: 'Petra', text: 'Ja, ich habe die Rechnung schon geprüft.', b: true },
+  { wer: 'nora', name: 'Nora', text: 'Prima! Bei uns werden die Rechnungen immer zweimal geprüft.' }
+]);
+Lehrwerk.szene('dialog-flur', [
+  { wer: 'nora', name: 'Nora', text: 'Du, Petra, wird die Rechnung heute noch geprüft?' },
+  { wer: 'lenz', name: 'Petra', text: 'Nein, heute nicht mehr. Die Rechnung wird morgen geprüft.', b: true },
+  { wer: 'nora', name: 'Nora', text: 'Und wer macht das?' },
+  { wer: 'lenz', name: 'Petra', text: 'Ich. Ich werde sie morgen prüfen. Gleich nach der Teambesprechung.', b: true }
+]);
+Lehrwerk.szene('dialog-chef', [
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Frau Lenz, werden die Rechnungen heute noch geprüft?' },
+  { wer: 'lenz', name: 'Petra Lenz', text: 'Ja, die Rechnungen werden heute bis sechzehn Uhr geprüft.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Sehr gut.' }
+]);
+Lehrwerk.gruppieren('sortieren-dialoge', {
+  pruefen: 'sortieren-dialoge-pruefen',
+  rueck: 'sortieren-dialoge-rueck',
+  gruppen: [
+    { id: 'perfekt', titel: 'Perfekt: schon passiert',
+      woerter: ['Hast du die Rechnung schon geprüft?', 'Ich habe die Rechnung schon geprüft.'] },
+    { id: 'passiv', titel: 'Passiv: mit der Rechnung passiert etwas',
+      woerter: ['Bei uns werden die Rechnungen immer zweimal geprüft.', 'Die Rechnung wird morgen geprüft.', 'Die Rechnungen werden heute bis sechzehn Uhr geprüft.'] },
+    { id: 'futur', titel: 'Futur: Petra hat etwas vor',
+      woerter: ['Ich werde sie morgen prüfen.'] }
+  ]
+});
+
+/* ---- 3 · Passiv oder Futur? ---- */
+Lehrwerk.auswahl('passiv-futur', [
+  { id: 'pf1', text: 'Das Paket wird heute verpackt.', optionen: ['Passiv', 'Futur'], richtig: ['Passiv'],
+    erklaerung: 'Am Ende steht „verpackt“, das Partizip II. Mit dem Paket passiert etwas. Das ist Passiv.' },
+  { id: 'pf2', text: 'Finn wird das Paket verpacken.', optionen: ['Passiv', 'Futur'], richtig: ['Futur'],
+    erklaerung: 'Am Ende steht „verpacken“, die Grundform. Finn hat etwas vor. Das ist Futur.' },
+  { id: 'pf3', text: 'Die E-Mails werden morgen beantwortet.', optionen: ['Passiv', 'Futur'], richtig: ['Passiv'],
+    erklaerung: 'Am Ende steht „beantwortet“, das Partizip II. Das ist Passiv – auch wenn es um morgen geht.' },
+  { id: 'pf4', text: 'Ich werde die E-Mails beantworten.', optionen: ['Passiv', 'Futur'], richtig: ['Futur'],
+    erklaerung: 'Am Ende steht „beantworten“, die Grundform. Ich habe etwas vor. Das ist Futur.' },
+  { id: 'pf5', text: 'Bonus: Die junge Frau wird morgen heiraten.', optionen: ['Passiv', 'Futur'], richtig: ['Futur'],
+    erklaerung: 'Am Ende steht „heiraten“, die Grundform. Das ist Futur: Die junge Frau hat etwas vor. Das Satzende entscheidet – nicht, ob das Subjekt eine Person oder eine Sache ist.' }
+]);
+Lehrwerk.auswahl('passiv-futur-2', [
+  { id: 'pg1', text: 'Die Ware wird heute geliefert.', optionen: ['Passiv', 'Futur'], richtig: ['Passiv'],
+    erklaerung: 'Am Ende steht „geliefert“, das Partizip II. Mit der Ware passiert etwas. Das ist Passiv.' },
+  { id: 'pg2', text: 'Pawel wird die Ware heute ausliefern.', optionen: ['Passiv', 'Futur'], richtig: ['Futur'],
+    erklaerung: 'Am Ende steht „ausliefern“, die Grundform. Pawel hat etwas vor. Das ist Futur.' },
+  { id: 'pg3', text: 'Wir werden die Bestellung sofort bearbeiten.', optionen: ['Passiv', 'Futur'], richtig: ['Futur'],
+    erklaerung: 'Am Ende steht „bearbeiten“, die Grundform. Das ist Futur.' },
+  { id: 'pg4', text: 'Die Bestellung wird sofort bearbeitet.', optionen: ['Passiv', 'Futur'], richtig: ['Passiv'],
+    erklaerung: 'Am Ende steht „bearbeitet“, das Partizip II. Mit der Bestellung passiert etwas. Das ist Passiv.' },
+  { id: 'pg5', text: 'Der neue Kollege wird morgen eingearbeitet.', optionen: ['Passiv', 'Futur'], richtig: ['Passiv'],
+    erklaerung: 'Am Ende steht „eingearbeitet“, das Partizip II. Das ist Passiv – auch wenn das Subjekt eine Person ist. Jemand arbeitet ihn ein.' },
+  { id: 'pg6', text: 'Der neue Kollege wird morgen das Lager kontrollieren.', optionen: ['Passiv', 'Futur'], richtig: ['Futur'],
+    erklaerung: 'Am Ende steht „kontrollieren“, die Grundform. Der neue Kollege hat etwas vor. Das ist Futur.' }
+]);
+
+/* ---- 4 · Die Satzklammer ---- */
+const T = (id, text, typ) => ({ id: id, text: text, typ: typ });
+Lehrwerk.satzfolge('satzklammer-bauen', {
+  frage: 'Bauen Sie den Passivsatz.',
+  aufgaben: [
+    { id: 'sk-a1', anfang: '', ende: '.',
+      teile: [T('s', 'Das Paket', 'subjekt'), T('v', 'wird', 'verb'), T('z', 'heute', 'temporal'), T('p', 'verpackt', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']],
+      erklaerung: 'Das Paket · wird · heute · verpackt. „wird“ auf Position 2, „verpackt“ am Ende. Auch richtig: Heute wird das Paket verpackt.' },
+    { id: 'sk-a2', anfang: '', ende: '.',
+      teile: [T('s', 'Die E-Mails', 'subjekt'), T('v', 'werden', 'verb'), T('z', 'am Nachmittag', 'temporal'), T('p', 'beantwortet', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']],
+      erklaerung: 'Die E-Mails · werden · am Nachmittag · beantwortet. Viele E-Mails, also „werden“.' },
+    { id: 'sk-a3', anfang: '', ende: '.',
+      teile: [T('s', 'Der Termin', 'subjekt'), T('v', 'wird', 'verb'), T('z', 'morgen früh', 'temporal'), T('p', 'bestätigt', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']],
+      erklaerung: 'Der Termin · wird · morgen früh · bestätigt. Auch richtig: Morgen früh wird der Termin bestätigt.' },
+    { id: 'sk-a4', anfang: '', ende: '.',
+      teile: [T('s', 'Die Rechnungen', 'subjekt'), T('v', 'werden', 'verb'), T('z', 'heute', 'temporal'), T('b', 'bis sechzehn Uhr', 'temporal'), T('p', 'geprüft', 'verb')],
+      loesungen: [['s', 'v', 'z', 'b', 'p'], ['s', 'v', 'b', 'z', 'p'], ['z', 'v', 's', 'b', 'p'], ['z', 'v', 'b', 's', 'p'], ['b', 'v', 's', 'z', 'p'], ['b', 'v', 'z', 's', 'p']],
+      erklaerung: 'Die Rechnungen · werden · heute · bis sechzehn Uhr · geprüft. „werden“ steht auf Position 2, „geprüft“ am Ende. Die anderen Satzteile können wandern: Heute werden die Rechnungen bis sechzehn Uhr geprüft. Bis sechzehn Uhr werden die Rechnungen heute geprüft. Alles richtig.' }
+  ]
+});
+
+/* ---- 5 · Jetzt sind Sie dran ---- */
+Lehrwerk.luecken('ww', {
+  felder: { ww1: ['wird'], ww2: ['werden'], ww3: ['wird'], ww4: ['werden'], ww5: ['wird'], ww6: ['werden'] },
+  pruefen: 'ww-pruefen', rueck: 'ww-rueck', tipp: 'ww-tipp', hinweis: 'ww-hinweis', eindeutig: true
+});
+Lehrwerk.luecken('pa', {
+  felder: {
+    pa1: ['werden beantwortet'],
+    pa2: ['wird kontrolliert'],
+    pa3: ['wird bestellt'],
+    pa4: ['werden verpackt']
+  },
+  pruefen: 'pa-pruefen', rueck: 'pa-rueck', tipp: 'pa-tipp', hinweis: 'pa-hinweis', eindeutig: true
+});
+Lehrwerk.luecken('sk', {
+  felder: {
+    sk1a: ['werden'], sk1b: ['bestätigt'],
+    sk2a: ['wird'], sk2b: ['geprüft'],
+    sk3a: ['werden'], sk3b: ['beantwortet']
+  },
+  pruefen: 'sk-pruefen', rueck: 'sk-rueck', eindeutig: true
+});
+Lehrwerk.auswahl('detektiv', [
+  { id: 'dt1',
+    text: 'In welchem Satz steht das Partizip II?',
+    optionen: ['„Die Heizung wird repariert.“', '„Die repariere ich jetzt.“'],
+    richtig: ['„Die Heizung wird repariert.“'],
+    erklaerung: '„repariert“ ist hier das Partizip II. In „Die repariere ich jetzt“ macht Herr Bayer es selbst: „ich repariere“.' },
+  { id: 'dt2',
+    text: '„repariert“ hat kein „ge-“. Woran erkennen Sie trotzdem das Partizip II?',
+    optionen: ['Ich kenne die Form vom Perfekt: „Herr Bayer hat die Kaffeemaschine repariert.“', 'Am Wort „Heizung“.', 'Daran, dass der Satz kurz ist.'],
+    richtig: ['Ich kenne die Form vom Perfekt: „Herr Bayer hat die Kaffeemaschine repariert.“'],
+    erklaerung: '„repariert“ ist das Partizip II von „reparieren“. Sie kennen diese Form schon vom Perfekt: Herr Bayer hat die Kaffeemaschine repariert. Verben auf -ieren bekommen kein „ge-“: reparieren – repariert, informieren – informiert, kontrollieren – kontrolliert.' }
+]);
+
+/* ---- 6 · Bei Ihnen im Betrieb ---- */
+Lehrwerk.frei('betrieb-saetze');
+Lehrwerk.ergebnis({ quelle: 'blatt-betrieb', knopf: 'betrieb-kopieren', titel: 'Passiv im Betrieb' });
+
+Lehrwerk.abschluss();
+</script>
+</body>
+</html>

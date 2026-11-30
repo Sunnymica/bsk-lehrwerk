@@ -378,7 +378,7 @@ window.Lehrwerk = (function () {
       let richtig = 0;
       ids.forEach(id => {
         const el = document.getElementById(id);
-        const wert = el.value.trim().toLowerCase();
+        const wert = el.value.trim().replace(/\s+/g, ' ').toLowerCase();
         const ok = config.felder[id].map(x => x.toLowerCase()).includes(wert);
         el.classList.toggle('richtig', ok);
         el.classList.toggle('falsch', !ok && wert !== '');
