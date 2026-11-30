@@ -296,7 +296,7 @@ Die Markierung ist Lernhilfe, keine Positionsregel.
 
 ### Datenformat Umformen
 
-`Lehrwerk.umformen('ziel-id', config)` – ein Satz pro Bildschirm, die Lernenden schreiben ihn in eine andere Form (Aktiv → Passiv, Präsens → Perfekt, Hauptsatz → Nebensatz …). Zwei Versuche: nach dem ersten Fehler ein gezielter Hinweis, nach dem zweiten die Lösung. Was nicht beim ersten Versuch richtig war, kommt am Ende in einer Wiederholungsrunde noch einmal. Eingabetaste = Prüfen bzw. Weiter. Stand wird gespeichert.
+`Lehrwerk.umformen('ziel-id', config)` – ein Satz pro Bildschirm, die Lernenden schreiben ihn in eine andere Form (Aktiv → Passiv, Präsens → Perfekt, Hauptsatz → Nebensatz …). Nach einem Fehler kommt ein gezielter Hinweis. Ist dieser Fehler danach behoben und ein anderer übrig, kommt der nächste Hinweis („Gut, das stimmt jetzt. Aber: …“); bleibt derselbe Fehler stehen, wird die Lösung gezeigt. Sätze mit gezeigter Lösung kommen am Ende in einer Wiederholungsrunde noch einmal. Die Bilanz trennt: beim ersten Versuch richtig · nach Hinweis selbst korrigiert · noch einmal geübt. Eingabetaste = Prüfen bzw. Weiter. Stand wird gespeichert.
 
 ```js
 Lehrwerk.umformen('training-passiv', {
@@ -320,7 +320,7 @@ Lehrwerk.umformen('training-passiv', {
 });
 ```
 
-Gewertet wird ohne Rücksicht auf Groß- und Kleinschreibung und mit ae/oe/ue/ss für ä/ö/ü/ß; Abweichungen werden freundlich angemerkt. Klassen in `aufgaben.css`: `.umformen`, `.umformen-fortschritt`, `.umformen-satz`, `.umformen-anweisung`, `.umformen-eingabe`, `.umformen-rueck`, `.umformen-ende`, `.umformen-bilanz`. Erster Einsatz: `grammatik/passiv-praesens.html`, Reiter 6.
+Gewertet wird ohne Rücksicht auf Groß- und Kleinschreibung und mit ae/oe/ue/ss für ä/ö/ü/ß; Abweichungen werden freundlich angemerkt. Klassen in `aufgaben.css`: `.umformen`, `.umformen-fortschritt`, `.umformen-satz`, `.umformen-anweisung`, `.umformen-eingabe`, `.umformen-rueck`, `.umformen-ende`, `.umformen-bilanz`, `.umformen-bilanzliste`. Erster Einsatz: `grammatik/passiv-praesens.html`, Reiter 6.
 
 ### Datenformat Abstimmung
 

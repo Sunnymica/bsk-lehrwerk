@@ -570,3 +570,5 @@ input.luecke.umformen-eingabe { display: block; width: 100%; box-sizing: border-
 .umformen .knopfreihe { margin-top: 0.8rem; }
 .umformen [hidden] { display: none !important; }
 .umformen-bilanz { font-family: var(--display); font-size: 1.15rem; margin: 0 0 0.8rem; }
+.umformen-bilanzliste { margin: 0 0 1rem; padding-left: 1.2rem; }
+.umformen-bilanzliste li { margin: 0.2rem 0; }

@@ -1046,9 +1046,11 @@ window.Lehrwerk = (function () {
 
   /* Umformen: Ein Satz steht auf dem Bildschirm, die Lernenden schreiben ihn
      in eine andere Form (Aktiv → Passiv, Präsens → Perfekt …). Immer nur ein
-     Satz, kein Zeitdruck. Zwei Versuche: Nach dem ersten Fehler kommt ein
-     gezielter Hinweis, nach dem zweiten die Lösung. Was nicht beim ersten
-     Versuch richtig war, kommt am Ende in einer Wiederholungsrunde noch einmal.
+     Satz, kein Zeitdruck. Nach einem Fehler kommt ein gezielter Hinweis. Ist der
+     Fehler danach behoben und ein anderer übrig, kommt der nächste Hinweis; bleibt
+     derselbe Fehler stehen, kommt die Lösung. Sätze, deren Lösung gezeigt wurde,
+     kommen am Ende in einer Wiederholungsrunde noch einmal. Die Bilanz trennt:
+     beim ersten Versuch richtig · nach Hinweis selbst korrigiert · noch einmal geübt.
 
      config: {
        anweisung: Standardauftrag unter dem Satz,
@@ -1115,14 +1117,15 @@ window.Lehrwerk = (function () {
 
     const SCHL = 'uf:' + zielId;
     function neuerStand() {
-      return { phase: 'haupt', pos: 0, folge: aufgaben.map(a => a.id), ergebnis: {}, versuch: 0, offen: false };
+      return { phase: 'haupt', pos: 0, folge: aufgaben.map(a => a.id), ergebnis: {}, wdhErgebnis: {}, versuch: 0, stufe: -1, offen: false };
     }
     let S = M.stand[SCHL];
     if (!S || !Array.isArray(S.folge) || S.folge.some(id => !nachId[id])) S = neuerStand();
+    if (!S.wdhErgebnis) S.wdhErgebnis = {};
 
     function speichernStand() {
       M.stand[SCHL] = S;
-      M.stand['_' + zielId] = aufgaben.filter(a => S.ergebnis[a.id] === 'ok1' || S.ergebnis[a.id] === 'ok2' || S.ergebnis[a.id] === 'wdh').length;
+      M.stand['_' + zielId] = aufgaben.filter(a => S.ergebnis[a.id] === 'ok1' || S.ergebnis[a.id] === 'ok2' || S.wdhErgebnis[a.id] === 'ok').length;
       speichern();
       standZeigen();
     }
@@ -1148,7 +1151,7 @@ window.Lehrwerk = (function () {
     }
 
     function bewerten(eingabeText, a) {
-      if (!glatt(eingabeText)) return { ok: false, text: meld.leer };
+      if (!glatt(eingabeText)) return { ok: false, text: meld.leer, stufe: -1 };
       const roh = glatt(eingabeText);
       const o = ohneOptional(eingabeText, a);
       const treffer = richtigeFassungen(a).find(l => vergleich(l) === o.text);
@@ -1163,28 +1166,34 @@ window.Lehrwerk = (function () {
         }
         return { ok: true, text: zusatz.join(' ') };
       }
-      return { ok: false, text: diagnose(o.text, a) };
+      const d = diagnose(o.text, a);
+      return { ok: false, text: d.text, stufe: d.stufe };
     }
 
     function diagnose(t, a) {
       const s = ' ' + t + ' ';
       const teile = a.teile || [];
-      for (const teil of teile) {
+      /* stufe = Nummer des ersten fehlerhaften Teils; Stellung und Wort zu viel kommen danach.
+         Steigt die Stufe von Versuch zu Versuch, wurde ein Fehler korrigiert und ein
+         weiterer ist übrig – dann gibt es noch einen Hinweis statt der Lösung. */
+      for (let i = 0; i < teile.length; i++) {
+        const teil = teile[i];
         const v = vergleich(teil.text);
         if (s.includes(' ' + v + ' ')) continue;
+        if (teil.meldung) return { stufe: i, text: teil.meldung };
         const woerter = v.split(' ');
         const kern = woerter[woerter.length - 1];
-        if (woerter.length > 1 && s.includes(' ' + kern + ' ') && meld[teil.rolle + '-artikel']) return meld[teil.rolle + '-artikel'];
+        if (woerter.length > 1 && s.includes(' ' + kern + ' ') && meld[teil.rolle + '-artikel']) return { stufe: i, text: meld[teil.rolle + '-artikel'] };
         let text = meld[teil.rolle] || meld.stellung;
         if (teil.rolle === config.tippRolle) {
           const extra = a.tipp || tipps[a.typ];
           if (extra) text += ' ' + extra;
         }
-        return text;
+        return { stufe: i, text: text };
       }
       const soll = vergleich(a.loesung).split(' ');
       const ist = t.split(' ');
-      return ist.length > soll.length ? meld.zuviel : meld.stellung;
+      return { stufe: teile.length, text: ist.length > soll.length ? meld.zuviel : meld.stellung };
     }
 
     function aktuelleListe() {
@@ -1205,10 +1214,23 @@ window.Lehrwerk = (function () {
         const erst = richtigZahl();
         kopf.textContent = 'Geschafft';
         ende.innerHTML = '';
+        const selbst = aufgaben.filter(a => S.ergebnis[a.id] === 'ok2').length;
+        const geuebt = aufgaben.filter(a => S.ergebnis[a.id] === 'falsch').length;
         const p = document.createElement('p');
         p.className = 'umformen-bilanz';
-        p.textContent = erst + ' von ' + aufgaben.length + ' Sätzen beim ersten Versuch richtig.' +
-          (erst === aufgaben.length ? ' Ohne einen einzigen Fehler. Respekt!' : ' Die anderen haben Sie in der Wiederholung noch einmal geübt.');
+        p.textContent = erst === aufgaben.length ? 'Alle ' + aufgaben.length + ' Sätze beim ersten Versuch richtig. Respekt!' : 'Ihre Bilanz';
+        const liste = document.createElement('ul');
+        liste.className = 'umformen-bilanzliste';
+        if (erst < aufgaben.length) {
+          [[erst, 'beim ersten Versuch richtig'], [selbst, 'nach einem Hinweis selbst korrigiert'], [geuebt, 'noch einmal geübt']].forEach(([n, text]) => {
+            const li = document.createElement('li');
+            const b = document.createElement('strong');
+            b.textContent = n;
+            li.appendChild(b);
+            li.appendChild(document.createTextNode(' ' + text));
+            liste.appendChild(li);
+          });
+        }
         const nochmal = document.createElement('button');
         nochmal.type = 'button'; nochmal.className = 'knopf'; nochmal.textContent = 'Noch einmal von vorn';
         nochmal.addEventListener('click', () => {
@@ -1216,7 +1238,7 @@ window.Lehrwerk = (function () {
           S.folge = mischen(aufgaben.map(a => a.id));
           speichernStand(); zeichnen(); eingabe.focus();
         });
-        ende.appendChild(p); ende.appendChild(nochmal);
+        ende.appendChild(p); if (liste.children.length) ende.appendChild(liste); ende.appendChild(nochmal);
         return;
       }
       const a = aktuelleAufgabe();
@@ -1231,7 +1253,7 @@ window.Lehrwerk = (function () {
     }
 
     function abschliessen(a, art) {
-      if (S.phase === 'wdh') S.ergebnis[a.id] = art === 'falsch' ? 'falsch' : 'wdh';
+      if (S.phase === 'wdh') S.wdhErgebnis[a.id] = art === 'falsch' ? 'falsch' : 'ok';
       else S.ergebnis[a.id] = art;
       S.offen = true;
     }
@@ -1249,8 +1271,11 @@ window.Lehrwerk = (function () {
       } else if (!glatt(eingabe.value)) {
         rueck.textContent = r.text;
       } else if (S.versuch === 0) {
-        S.versuch = 1;
+        S.versuch = 1; S.stufe = r.stufe;
         rueck.textContent = r.text + ' Versuchen Sie es noch einmal.';
+      } else if (r.stufe > S.stufe) {
+        S.versuch++; S.stufe = r.stufe;
+        rueck.textContent = 'Gut, das stimmt jetzt. Aber: ' + r.text + ' Versuchen Sie es noch einmal.';
       } else {
         abschliessen(a, 'falsch');
         rueck.textContent = 'Noch nicht. Richtig ist: ' + a.loesung + ' Dieser Satz kommt am Ende noch einmal.';
@@ -1262,13 +1287,13 @@ window.Lehrwerk = (function () {
     });
 
     function naechste() {
-      S.offen = false; S.versuch = 0; S.pos++;
+      S.offen = false; S.versuch = 0; S.stufe = -1; S.pos++;
       eingabe.value = '';
       eingabe.classList.remove('richtig', 'falsch');
       rueck.hidden = true;
       if (S.pos >= aktuelleListe().length) {
         if (S.phase === 'haupt') {
-          const wdh = S.folge.filter(id => S.ergebnis[id] !== 'ok1');
+          const wdh = S.folge.filter(id => S.ergebnis[id] === 'falsch');
           if (wdh.length) { S.phase = 'wdh'; S.wdh = wdh; S.pos = 0; }
           else S.phase = 'ende';
         } else S.phase = 'ende';
