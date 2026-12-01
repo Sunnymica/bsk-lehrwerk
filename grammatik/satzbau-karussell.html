@@ -77,6 +77,10 @@
     <p class="stand-hinweis">etwa 20 Minuten · 18 Sätze, alle Bauweisen gemischt</p>
     <p class="anleitung">Jetzt dreht sich das Karussell. Neue Sätze, und jedes Mal eine andere Bauweise. Lesen Sie die Anweisung genau: „denn“, „deshalb“ oder „weil“?</p>
     <div id="karussell-gemischt"></div>
+
+    <h2>Warum eigentlich?</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel</span><p>weil, denn oder deshalb: Welcher Satz ist richtig gebaut? Setzen Sie Ihre Punkte mutig ein.</p></div>
+    <div id="spiel-warum"></div>
   </section>
 
   <!-- ============ 4 · JETZT SPRECHEN SIE! ============ -->
@@ -85,6 +89,10 @@
     <p>Beim Schreiben haben Sie Zeit. Beim Sprechen nicht. Hier üben Sie das schnelle Sagen.</p>
     <div class="auftrag"><span class="auftrag-marke">Allein oder zu zweit</span><p>Lesen Sie die Vorgabe. Sagen Sie den neuen Satz laut, ohne zu schreiben. Dann klicken Sie auf „Lösung zeigen“ und vergleichen. Ehrlich sein: Hat es geklappt?</p></div>
     <div id="karussell-sprechen"></div>
+
+    <h2>Sag's mal anders!</h2>
+    <div class="auftrag"><span class="auftrag-marke">Spiel · allein oder zu zweit</span><p>Lesen Sie die Karte. Sagen Sie den Satz laut mit dem neuen Wort. Dann drehen Sie die Karte um und vergleichen.</p></div>
+    <div id="spiel-anders"></div>
   </section>
 
 </main>
@@ -185,6 +193,9 @@ Lehrwerk.umformen('karussell-sprechen', {
     {"id": "k3-B-6", "satz": "Nora kommt später zur Besprechung. Sie muss den Kunden anrufen.", "anweisung": "Stufe 6 · weil vorn: Beginnen Sie mit „Weil“.", "loesung": "Weil Nora den Kunden anrufen muss, kommt sie später zur Besprechung."}
   ]
 });
+
+Lehrwerk.extern('spiel-warum', { anbieter: 'wordwall', kennung: '8b541f0cd65c4ac2aa35591e5779df23', thema: '1', vorlage: '78', titel: 'Warum eigentlich?', auftrag: 'weil, denn oder deshalb: Welcher Satz stimmt?', dauer: '10 Min' });
+Lehrwerk.extern('spiel-anders', { anbieter: 'wordwall', kennung: '3caf807c313d4152ab88a7eb1a0971b9', thema: '68', vorlage: '76', titel: 'Sag\'s mal anders!', auftrag: 'Erst laut sagen, dann die Karte umdrehen.', dauer: '10 Min' });
 
 Lehrwerk.abschluss();
 </script>
