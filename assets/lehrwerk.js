@@ -1082,8 +1082,10 @@ window.Lehrwerk = (function () {
       gross: 'Denken Sie an die Großschreibung.',
       umlaut: 'Denken Sie an ä, ö, ü und ß.',
       optional: 'Geht auch.',
+      komma: 'Denken Sie an das Komma.',
       leer: 'Schreiben Sie zuerst den ganzen Satz.'
     }, config.meldungen || {});
+    const sprechen = config.modus === 'sprechen';
     const tipps = config.tipps || {};
     const nachId = {};
     aufgaben.forEach(a => { nachId[a.id] = a; });
@@ -1109,7 +1111,17 @@ window.Lehrwerk = (function () {
     weiter.type = 'button'; weiter.className = 'knopf'; weiter.textContent = 'Weiter';
     const vonvorn = document.createElement('button');
     vonvorn.type = 'button'; vonvorn.className = 'knopf umformen-vonvorn'; vonvorn.textContent = 'Von vorn beginnen';
-    knoepfe.appendChild(pruefen); knoepfe.appendChild(weiter); knoepfe.appendChild(vonvorn);
+    const geklappt = document.createElement('button');
+    geklappt.type = 'button'; geklappt.className = 'knopf'; geklappt.textContent = 'Hat geklappt';
+    const nochnicht = document.createElement('button');
+    nochnicht.type = 'button'; nochnicht.className = 'knopf'; nochnicht.textContent = 'Noch einmal üben';
+    if (sprechen) {
+      pruefen.textContent = 'Lösung zeigen';
+      knoepfe.appendChild(pruefen); knoepfe.appendChild(geklappt); knoepfe.appendChild(nochnicht);
+    } else {
+      knoepfe.appendChild(pruefen); knoepfe.appendChild(weiter);
+    }
+    knoepfe.appendChild(vonvorn);
     const rueck = document.createElement('p');
     rueck.className = 'rueckmeldung umformen-rueck';
     rueck.setAttribute('aria-live', 'polite');
@@ -1136,8 +1148,9 @@ window.Lehrwerk = (function () {
     function glatt(text) {
       return String(text || '').replace(/[.!?]+\s*$/, '').replace(/[„“"‚‘']/g, '').replace(/\s+/g, ' ').trim();
     }
+    function ohneKomma(text) { return config.kommaOptional ? String(text).replace(/\s*,\s*/g, ' ').replace(/\s+/g, ' ') : text; }
     function vergleich(text) {
-      return glatt(text).toLowerCase()
+      return ohneKomma(glatt(text)).toLowerCase()
         .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
     }
     function richtigeFassungen(a) { return [a.loesung].concat(a.weitere || []); }
@@ -1161,14 +1174,21 @@ window.Lehrwerk = (function () {
         const zusatz = [];
         if (o.gefunden) zusatz.push(meld.optional);
         else if (roh !== glatt(treffer)) {
-          const soll = glatt(treffer);
+          if (config.kommaOptional && (roh.match(/,/g) || []).length < (glatt(treffer).match(/,/g) || []).length) zusatz.push(meld.komma);
+          const ohne = x => ohneKomma(x).trim();
+          const soll = ohne(glatt(treffer));
+          const roh2 = ohne(roh);
           const ausgeschrieben = x => x.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss');
-          if (roh.toLowerCase() !== soll.toLowerCase()) zusatz.push(meld.umlaut);
-          if (ausgeschrieben(roh) !== ausgeschrieben(soll)) zusatz.push(meld.gross);
+          if (roh2.toLowerCase() !== soll.toLowerCase()) zusatz.push(meld.umlaut);
+          if (ausgeschrieben(roh2) !== ausgeschrieben(soll)) zusatz.push(meld.gross);
         }
         return { ok: true, text: zusatz.join(' ') };
       }
+      /* Fallen: typische Fehlstellungen mit gezielter Meldung. */
+      const falle = (a.fallen || []).find(f => vergleich(f.text) === o.text);
+      if (falle) return { ok: false, text: falle.meldung, stufe: (a.teile || []).length + 1 };
       const d = diagnose(o.text, a);
+      if (d.stufe === (a.teile || []).length && a.stellung && d.text === meld.stellung) d.text = a.stellung;
       return { ok: false, text: d.text, stufe: d.stufe };
     }
 
@@ -1220,11 +1240,12 @@ window.Lehrwerk = (function () {
         const geuebt = aufgaben.filter(a => S.ergebnis[a.id] === 'falsch').length;
         const p = document.createElement('p');
         p.className = 'umformen-bilanz';
-        p.textContent = erst === aufgaben.length ? 'Alle ' + aufgaben.length + ' Sätze beim ersten Versuch richtig. Respekt!' : 'Ihre Bilanz';
+        p.textContent = erst === aufgaben.length ? 'Alle ' + aufgaben.length + (sprechen ? ' Sätze auf Anhieb geklappt. Respekt!' : ' Sätze beim ersten Versuch richtig. Respekt!') : 'Ihre Bilanz';
         const liste = document.createElement('ul');
         liste.className = 'umformen-bilanzliste';
         if (erst < aufgaben.length) {
-          [[erst, 'beim ersten Versuch richtig'], [selbst, 'nach einem Hinweis selbst korrigiert'], [geuebt, 'noch einmal geübt']].forEach(([n, text]) => {
+          (sprechen ? [[erst, 'auf Anhieb geklappt'], [geuebt, 'noch einmal geübt']]
+                    : [[erst, 'beim ersten Versuch richtig'], [selbst, 'nach einem Hinweis selbst korrigiert'], [geuebt, 'noch einmal geübt']]).forEach(([n, text]) => {
             const li = document.createElement('li');
             const b = document.createElement('strong');
             b.textContent = n;
@@ -1245,12 +1266,14 @@ window.Lehrwerk = (function () {
       }
       const a = aktuelleAufgabe();
       kopf.textContent = (S.phase === 'wdh' ? 'Wiederholung · Satz ' : 'Satz ') + (S.pos + 1) + ' von ' + liste.length +
-        (S.phase === 'wdh' ? '' : ' · ' + richtigZahl() + ' beim ersten Versuch richtig');
+        (S.phase === 'wdh' ? '' : ' · ' + richtigZahl() + (sprechen ? ' auf Anhieb geklappt' : ' beim ersten Versuch richtig'));
       satz.textContent = a.satz;
       anweisung.textContent = a.anweisung || config.anweisung || '';
       anweisung.hidden = !anweisung.textContent;
       weiter.hidden = !S.offen;
       pruefen.hidden = S.offen;
+      geklappt.hidden = nochnicht.hidden = !(sprechen && S.offen);
+      if (sprechen) { eingabe.hidden = true; weiter.hidden = true; }
       vonvorn.hidden = S.phase === 'haupt' && S.pos === 0 && !S.versuch && !S.offen;
       eingabe.readOnly = S.offen;
     }
@@ -1264,6 +1287,13 @@ window.Lehrwerk = (function () {
     pruefen.addEventListener('click', () => {
       if (S.offen || S.phase === 'ende') return;
       const a = aktuelleAufgabe();
+      if (sprechen) {
+        S.offen = true;
+        rueck.hidden = false;
+        rueck.textContent = a.loesung;
+        speichernStand(); zeichnen(); geklappt.focus();
+        return;
+      }
       const r = bewerten(eingabe.value, a);
       rueck.hidden = false;
       eingabe.classList.toggle('richtig', r.ok);
@@ -1302,6 +1332,16 @@ window.Lehrwerk = (function () {
         } else S.phase = 'ende';
       }
     }
+    function selbstEinschaetzung(ok) {
+      if (!S.offen) return;
+      const a = aktuelleAufgabe();
+      if (S.phase === 'wdh') S.wdhErgebnis[a.id] = ok ? 'ok' : 'falsch';
+      else S.ergebnis[a.id] = ok ? 'ok1' : 'falsch';
+      naechste(); speichernStand(); zeichnen();
+      if (S.phase !== 'ende') pruefen.focus();
+    }
+    geklappt.addEventListener('click', () => selbstEinschaetzung(true));
+    nochnicht.addEventListener('click', () => selbstEinschaetzung(false));
     weiter.addEventListener('click', () => {
       if (!S.offen) return;
       naechste();
@@ -1341,7 +1381,8 @@ window.Lehrwerk = (function () {
     });
 
     rueck.hidden = true;
-    if (S.offen) naechste();
+    if (S.offen && !sprechen) naechste();
+    if (S.offen && sprechen) { rueck.hidden = false; rueck.textContent = aktuelleAufgabe() ? aktuelleAufgabe().loesung : ''; }
     speichernStand();
     zeichnen();
   }
