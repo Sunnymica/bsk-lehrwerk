@@ -31,6 +31,7 @@
     <button type="button" id="tab-paare" role="tab" aria-selected="false" data-blatt="paare">3 · Gefährliche Paare</button>
     <button type="button" id="tab-formen" role="tab" aria-selected="false" data-blatt="formen">4 · Formen</button>
     <button type="button" id="tab-hoeflich" role="tab" aria-selected="false" data-blatt="hoeflich">5 · Höflich bitten</button>
+    <button type="button" id="tab-sprechen" role="tab" aria-selected="false" data-blatt="sprechen">6 · Jetzt sprechen Sie!</button>
   </div>
 
   <!-- ============ 1 · WAS BEDEUTET DAS? ============ -->
@@ -61,6 +62,10 @@
 
 <div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Schreiben Sie einen Satz in den Teams-Chat. Was müssen Sie heute noch machen?<br/><span class="vorlage-zeile">Heute <span class="verb">muss</span> ich noch … <span class="verb">…</span>.</span><br/><span class="klein">Zum Beispiel: Heute muss ich noch einkaufen.</span></p></div>
 
+
+<h2>Was ist hier gemeint?</h2>
+<div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Welches Modalverb fehlt? Lesen Sie die Situation genau.</p></div>
+<div id="spiel-gemeint"></div>
 
   </section>
   <!-- ============ 2 · DIE KLAMMER ============ -->
@@ -109,6 +114,10 @@
 
 <div id="satzbauer"></div>
 
+<h2>Finn sucht den richtigen Weg</h2>
+<div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Laufen Sie zum richtigen Satz. Modalverb auf Position 2, das zweite Verb am Ende.</p></div>
+<div id="spiel-labyrinth"></div>
+
   </section>
   <!-- ============ 3 · GEFÄHRLICHE PAARE ============ -->
   <section class="blatt" id="blatt-paare" role="tabpanel" aria-labelledby="tab-paare" hidden>
@@ -126,6 +135,9 @@
 
 
 
+<h2>Was darf man, was muss man?</h2>
+<div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Schnell sortieren: nötig, verboten oder nicht nötig?</p></div>
+<div id="spiel-sortieren"></div>
 <h2 id="p2">B · sollen oder müssen?</h2>
 <div class="lw-zwei">
 <div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Ich <span class="verb">muss</span> Papier bestellen.</p>Es ist nötig. Das Papier ist alle.</div>
@@ -306,6 +318,19 @@
 
 
   </section>
+  <!-- ============ 6 · JETZT SPRECHEN SIE! ============ -->
+  <section class="blatt" id="blatt-sprechen" role="tabpanel" aria-labelledby="tab-sprechen" hidden>
+    <h2>Jetzt sprechen Sie!</h2>
+    <p>Beim Klicken haben Sie Zeit. Beim Sprechen nicht. Hier üben Sie, Modalverben spontan zu benutzen.</p>
+    <div class="auftrag"><span class="auftrag-marke">Im Kurs</span><p>Das Rad wählt eine Frage und eine Person. Sie antwortet mit einem ganzen Satz. Die anderen fragen nach: „Warum?“</p></div>
+    <div class="auftrag"><span class="auftrag-marke">Allein</span><p>Drehen Sie das Rad und antworten Sie laut. Nehmen Sie sich ruhig mit dem Handy auf und hören Sie sich danach an: Steht das Modalverb auf Position 2? Steht das zweite Verb am Ende?</p></div>
+    <div class="kasten"><p>Noch mehr sprechen: Im <a href="satzbau-karussell.html">Satzbau-Karussell</a>, Reiter 4 „Jetzt sprechen Sie!“, sagen Sie Sätze mit „denn“, „deshalb“ und „weil“ laut und vergleichen mit der Lösung.</p></div>
+
+<h2>Jetzt mal ehrlich!</h2>
+<div class="auftrag"><span class="auftrag-marke">Spiel</span><p>Das Rad wählt eine Frage. Antworten Sie mit einem ganzen Satz und einem Modalverb.</p></div>
+<div id="spiel-rad"></div>
+
+  </section>
 
 </main>
 
@@ -338,6 +363,10 @@ Lehrwerk.lueckenklick('hSlot', {"frage": "Wohin kommt", "aufgaben": [{"id": "hSl
 Lehrwerk.satzfolge('satzbauer', {"frage": "Klicken Sie die Bausteine in der richtigen Reihenfolge an. Manchmal gibt es mehr als eine richtige Lösung.", "aufgaben": [{"id": "sb-1", "teile": [{"id": "c0", "text": "ich"}, {"id": "c1", "text": "muss", "typ": "verb"}, {"id": "c2", "text": "Pawel"}, {"id": "c3", "text": "heute"}, {"id": "c4", "text": "anrufen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c0", "c1", "c3", "c2", "c4"], ["c3", "c1", "c0", "c2", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Ich muss Pawel heute anrufen.“ · „Ich muss heute Pawel anrufen.“ · „Heute muss ich Pawel anrufen.“ · „Pawel muss ich heute anrufen.“"}, {"id": "sb-2", "teile": [{"id": "c0", "text": "morgen"}, {"id": "c1", "text": "müssen", "typ": "verb"}, {"id": "c2", "text": "wir"}, {"id": "c3", "text": "früher"}, {"id": "c4", "text": "kommen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Morgen müssen wir früher kommen.“ · „Wir müssen morgen früher kommen.“"}, {"id": "sb-3", "teile": [{"id": "c0", "text": "ich"}, {"id": "c1", "text": "kann", "typ": "verb"}, {"id": "c2", "text": "Ihnen"}, {"id": "c3", "text": "morgen"}, {"id": "c4", "text": "Bescheid"}, {"id": "c5", "text": "geben", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4", "c5"], ["c3", "c1", "c0", "c2", "c4", "c5"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Ich kann Ihnen morgen Bescheid geben.“ · „Morgen kann ich Ihnen Bescheid geben.“"}, {"id": "sb-4", "teile": [{"id": "c0", "text": "können", "typ": "verb"}, {"id": "c1", "text": "Sie"}, {"id": "c2", "text": "mir"}, {"id": "c3", "text": "bitte"}, {"id": "c4", "text": "helfen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"]], "ende": "?", "erklaerung": "Bei der Ja-Nein-Frage steht das Modalverb ganz vorn. Das zweite Verb bleibt am Ende."}, {"id": "sb-5", "teile": [{"id": "c0", "text": "im Lager"}, {"id": "c1", "text": "darf", "typ": "verb"}, {"id": "c2", "text": "man"}, {"id": "c3", "text": "nicht"}, {"id": "c4", "text": "rauchen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Im Lager darf man nicht rauchen.“ · „Man darf im Lager nicht rauchen.“"}, {"id": "sb-6", "teile": [{"id": "c0", "text": "Nora"}, {"id": "c1", "text": "soll", "typ": "verb"}, {"id": "c2", "text": "die Post"}, {"id": "c3", "text": "zu Petra"}, {"id": "c4", "text": "bringen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Nora soll die Post zu Petra bringen.“ · „Die Post soll Nora zu Petra bringen.“"}]});
 Lehrwerk.wuerfelbude('wuerfelbude', {"verben": [["müssen", ["muss", "musst", "muss", "müssen", "müsst", "müssen"]], ["können", ["kann", "kannst", "kann", "können", "könnt", "können"]], ["dürfen", ["darf", "darfst", "darf", "dürfen", "dürft", "dürfen"]], ["sollen", ["soll", "sollst", "soll", "sollen", "sollt", "sollen"]], ["wollen", ["will", "willst", "will", "wollen", "wollt", "wollen"]], ["möchten", ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"]]], "personen": [["Ich", 0, "ich"], ["Du", 1, "du"], ["Frau Melnyk", 2, "er/sie/es"], ["Jonas", 2, "er/sie/es"], ["Finn", 2, "er/sie/es"], ["Petra", 2, "er/sie/es"], ["Wir", 3, "wir"], ["Ihr", 4, "ihr"], ["Nora und Pawel", 5, "sie (Plural)"], ["Sie", 5, "Sie (höflich)"]], "aktionen": ["den Drucker hypnotisieren", "die Kaffeemaschine bewachen", "mit dem Kopierer sprechen", "die Büroklammern nach Größe sortieren", "dem Kühlschrank einen Namen geben", "unter dem Schreibtisch schlafen", "der Pflanze zum Geburtstag gratulieren", "mit dem Aktenordner tanzen", "den Locher zum Abteilungsleiter ernennen", "die letzte Büroklammer suchen", "dem Drucker ein Lied vorsingen", "die Kaffeetassen nummerieren"]});
 Lehrwerk.extern('spiel-flugzeug', {"anbieter": "wordwall", "kennung": "c963d7bcd85e482280e57c1da7cb6fb1", "thema": "46", "vorlage": "48", "titel": "Finn hebt ab!", "auftrag": "Fliegen Sie zur richtigen Form des Modalverbs.", "dauer": "5 Min"});
+Lehrwerk.extern('spiel-gemeint', {"anbieter": "wordwall", "kennung": "6042f7c7f0b34b4ba6976d23c9192562", "thema": "54", "vorlage": "36", "titel": "Was ist hier gemeint?", "auftrag": "Setzen Sie das passende Modalverb ein.", "dauer": "5 Min"});
+Lehrwerk.extern('spiel-labyrinth', {"anbieter": "wordwall", "kennung": "66762970f9ea45a2ab4b8095eb306261", "thema": "23", "vorlage": "49", "titel": "Finn sucht den richtigen Weg", "auftrag": "Welcher Satz ist richtig gebaut?", "dauer": "5 Min"});
+Lehrwerk.extern('spiel-sortieren', {"anbieter": "wordwall", "kennung": "9bbd4737fd9f4679a6450459772678fb", "thema": "68", "vorlage": "81", "titel": "Was darf man, was muss man?", "auftrag": "Sortieren Sie so schnell Sie können.", "dauer": "5 Min"});
+Lehrwerk.extern('spiel-rad', {"anbieter": "wordwall", "kennung": "9b97f2c67b644f4d9d941f1234a71068", "thema": "1", "vorlage": "8", "titel": "Jetzt mal ehrlich!", "auftrag": "Antworten Sie ehrlich, in einem ganzen Satz mit Modalverb.", "dauer": "15 Min"});
 Lehrwerk.extern('spiel-kreuzwort', {"anbieter": "wordwall", "kennung": "284bdaf404eb4ee4badc2abd52392152", "thema": "1", "vorlage": "11", "titel": "Verflixte Modalverben!", "auftrag": "Tragen Sie die richtige Form ein.", "dauer": "10 Min"});
 
 Lehrwerk.abschluss();
