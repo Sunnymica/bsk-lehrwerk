@@ -1,665 +1,338 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Modalverben: die Grundlagen · Deutsch fürs Büro</title>
-<style>
-:root{--ink:#24324d;--amber:#96506e;--pale:#f8ecf1;--sky:#eaf0f7;--cream:#fdfaf7;--line:#e5dbe0;--muted:#6b6f7a;--ok:#2e6b4a;--bad:#b03030;--nv:#b5651d;--warn:#fde9cf}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:10px}
-button:hover{background:var(--sky)}
-button:disabled{opacity:.45;cursor:default}
-button.active,button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-header{padding:36px max(24px,calc((100% - 1080px)/2));background:#fff;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-header:after{content:'🔧';position:absolute;font-size:170px;opacity:.08;right:4%;top:-30px;pointer-events:none}
-.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--amber)}
-h1{font:clamp(32px,5vw,48px)/1.12 Georgia,serif;margin:12px 0}
-h2{font:28px/1.2 Georgia,serif;margin:0 0 12px}
-h3{font-size:19px;margin:22px 0 8px}
-p{margin:8px 0 12px}
-.sub{max-width:720px;color:var(--muted)}
-.wrap{max-width:1100px;margin:auto;padding:24px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.folgt{font-size:12px;background:var(--warn);border-radius:999px;padding:1px 8px;margin-left:6px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:22px}
-.hint{background:var(--sky);border-radius:12px;padding:14px 18px;margin:12px 0}
-.small{font-size:15px;color:var(--muted)}
-.stat{font-size:16px;color:var(--muted)}
-details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fff}
-summary{cursor:pointer;font-weight:700}
-[hidden]{display:none!important}
-.verb{color:var(--ok);font-weight:700}
-.merk{font:24px/1.4 Georgia,serif;background:#e3f1e8;border-left:6px solid var(--ok);border-radius:10px;padding:16px 22px;margin:16px 0}
-.blitz{background:var(--warn);border-radius:12px;padding:14px 18px;margin:18px 0 6px;font-size:19px}
-.blitz b:first-child{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--nv);margin-bottom:4px}
-.vorlage{font:22px/1.4 Georgia,serif;background:#fff;border-radius:8px;padding:6px 12px;display:inline-block;margin-top:4px}
-/* Bedeutungskarten */
-.lit{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}
-.card .ico{font-size:46px;line-height:1}
-.card .sit{color:var(--muted);font-size:17px}
-.card .satz{font:22px/1.35 Georgia,serif}
-/* Tabellen */
-table.feld{border-collapse:collapse;width:100%;margin:10px 0;font-size:20px}
-table.feld th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line)}
-table.feld th small{text-transform:none;letter-spacing:0}
-table.feld td{padding:9px 10px;border:1px solid var(--line)}
-table.feld .v{background:#d8eedf;font-weight:700;color:var(--ok)}
-table.feld .e{background:#d8eedf55}
-table.feld tr.sep td{border-top:3px solid var(--line)}
-.pair{margin:10px 0;display:grid;gap:4px;font-size:20px}
-.pair .no{background:#fbd5d5;border-left:6px solid var(--bad);padding:8px 14px;border-radius:8px}
-.pair .yes{background:#d8eedf;border-left:6px solid var(--ok);padding:8px 14px;border-radius:8px;font-weight:600}
-.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0}
-.zwei>div{border-radius:14px;padding:16px 18px;font-size:19px}
-.zwei .gut{background:#e3f1e8}.zwei .stop{background:#fbe3e3}.zwei .neutral{background:var(--sky)}
-.zwei .gr{font:24px/1.3 Georgia,serif;margin-bottom:6px}
-/* Quiz */
-.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#fff}
-.q .sit2{font-size:17px;color:var(--muted);margin-bottom:4px}
-.q .s{font:22px/1.4 Georgia,serif;margin-bottom:8px}
-.q .opts{display:flex;gap:8px;flex-wrap:wrap}
-.q .opts.col{flex-direction:column;align-items:stretch}
-.q .opts.col button{text-align:left}
-.q .fb{margin-top:10px;font-size:17px;border-radius:10px;padding:10px 14px}
-.fb.ok{background:#e3f1e8}.fb.no{background:#fbe3e3}.fb.mid{background:var(--warn)}
-.okb{background:#e3f1e8!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700;opacity:1!important}
-.midb{background:var(--warn)!important;border-color:#d9a54a!important;opacity:1!important}
-.nob{background:#fbe3e3!important;border-color:var(--bad)!important}
-.folge{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #e7b7b7}
-mark{background:var(--warn);color:var(--nv);font-weight:700;border-radius:3px;padding:0 1px}
-.legend3{display:flex;gap:10px;flex-wrap:wrap;font-size:15px;margin:4px 0 8px}
-.legend3 span{border-radius:999px;padding:2px 12px}
-/* Lücken */
-.slotq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0;background:#fff}
-.slotq .s{font:22px/2.1 Georgia,serif}
-.slotq .sl{display:inline-block;min-width:30px;text-align:center;border:2px dashed #b9d3c2;border-radius:8px;margin:0 4px;padding:0 6px;cursor:pointer;color:#8fb39c;font:700 16px system-ui;line-height:28px;vertical-align:middle;background:#fff}
-.slotq .sl:hover{background:var(--sky)}
-.slotq .sl.hit{border-style:solid;border-color:var(--ok);background:#e3f1e8;color:var(--ok);font:700 22px Georgia,serif}
-.slotq .sl.miss{border-color:var(--bad);background:#fbe3e3}
-.slotq .fb{margin-top:6px;font-size:17px;border-radius:10px;padding:8px 12px}
-/* Sätze bauen */
-.chips{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;margin:8px 0}
-.chips button{font-size:20px;padding:8px 14px}
-.chips button.m{color:var(--ok);font-weight:700}
-.line-ans{min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--cream)}
-.line-ans button{font-size:20px;padding:8px 14px}
-.line-ans button.m{color:var(--ok);font-weight:700}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
-.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sky);border-radius:999px;padding:2px 12px;margin-bottom:8px}
-.sub-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-.sub-nav a{font-size:15px;background:var(--sky);border-radius:999px;padding:4px 14px;color:inherit;text-decoration:none}
-</style>
-</head><body>
-<header>
-  <a href="../grammatik.html" style="display:inline-block;margin-bottom:10px;color:inherit;font-size:15px">← Grammatik</a> <a href="../buero/messe.html#blatt-azubi" style="display:inline-block;margin:0 0 10px 18px;color:inherit;font-size:15px">← Zurück zur Messe</a>
-  <div class="eyebrow">Deutsch fürs Büro · Verben · Grundlagen</div>
-  <h1>Modalverben: die Grundlagen</h1>
-  <p class="sub">müssen, können, dürfen, sollen, wollen, möchten: sechs kleine Wörter, die im Büro ständig vorkommen. Was bedeuten sie, wo stehen sie im Satz, und welche Verwechslung macht Ärger?</p>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modalverben: die Grundlagen – Berufssprachkurs</title>
+<link rel="stylesheet" href="../assets/basis.css?v=20261103d">
+<link rel="stylesheet" href="../assets/platform.css?v=20261103d">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261129a">
+<link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
+<script src="../data/homework.js" defer></script>
+<script src="../assets/platform.js?v=20261103d"></script>
+</head>
+<body data-page="module" data-bereich="grammatik" data-root="../">
+
+<header class="hero bereich-kopf">
+  <div class="innen">
+    <a class="zurueck" href="../grammatik.html">← Grammatik</a>
+    <h1><em>Modalverben</em>: die Grundlagen</h1>
+    <p class="anleitung">müssen, können, dürfen, sollen, wollen, möchten: sechs kleine Wörter, die im Büro ständig vorkommen. Was bedeuten sie, wo stehen sie im Satz, und welche Verwechslung macht Ärger?</p>
+    <p class="anleitung"><a href="../buero/messe.html#blatt-azubi">← Zurück zur Messe</a> · Training danach: <a href="satzbau-karussell.html">Das Satzbau-Karussell</a></p>
+  </div>
 </header>
-<div class="wrap">
-<nav>
-  <button data-tab="t1" class="active">1 · Was bedeutet das?</button>
-  <button data-tab="t2">2 · Die Klammer</button>
-  <button data-tab="t3">3 · Gefährliche Paare</button>
-  <button data-tab="t4">4 · Formen</button>
-  <button data-tab="t5">5 · Höflich bitten</button>
-</nav>
-<main>
 
-<!-- 1 BEDEUTUNG -->
-<section id="t1">
-  <div class="panel">
-    <h2>Was bedeutet das?</h2>
-    <p>Sechs Situationen bei KONTOR. Lesen Sie die Situation und den Satz. Was sagt das <span class="verb">grüne Wort</span>? Erst raten, dann klicken.</p>
-    <div class="lit" id="bedBox"></div>
-  </div>
-  <div class="panel">
-    <h2>Die sechs auf einen Blick</h2>
-    <table class="feld">
-      <tr><th>Modalverb</th><th>Das bedeutet</th><th>Beispiel bei KONTOR</th></tr>
-      <tr><td class="verb">müssen</td><td>Das ist nötig. Es gibt keine andere Möglichkeit.</td><td>Pawel muss heute länger bleiben.</td></tr>
-      <tr><td class="verb">können</td><td>Das ist möglich. Ich kann das.</td><td>Petra kann Polnisch sprechen.</td></tr>
-      <tr><td class="verb">dürfen</td><td>Das ist erlaubt.</td><td>Im Hof darf man rauchen.</td></tr>
-      <tr><td class="verb">sollen</td><td>Eine andere Person will das. Es ist ein Auftrag.</td><td>Nora soll die Post zu Petra bringen.</td></tr>
-      <tr><td class="verb">wollen</td><td>Das ist mein fester Plan.</td><td>Jonas will einen Excel-Kurs machen.</td></tr>
-      <tr><td class="verb">möchten</td><td>Das ist mein Wunsch. Höflich.</td><td>Ich möchte gern ein Glas Wasser.</td></tr>
-    </table>
-  </div>
-  <div class="panel">
-    <h2>Jetzt Sie: Welches Modalverb passt?</h2>
-    <p>Manchmal passen zwei. Dann sehen Sie es an der Farbe:</p>
-    <div class="legend3"><span style="background:#e3f1e8">grün: passt am besten</span><span style="background:var(--warn)">gelb: geht auch</span><span style="background:#fbe3e3">rot: passt hier nicht</span></div>
-    <div id="wahlBox"></div>
-    <p class="stat" id="wahlStat"></p>
-    <div class="blitz"><b>Chat-Blitz</b>Schreiben Sie einen Satz in den Teams-Chat. Was müssen Sie heute noch machen?<br><span class="vorlage">Heute <span class="verb">muss</span> ich noch … <span class="verb">…</span>.</span><br><span class="small">Zum Beispiel: Heute muss ich noch einkaufen.</span></div>
-  </div>
-</section>
+<main class="innen modul">
 
-<!-- 2 KLAMMER -->
-<section id="t2" hidden>
-  <div class="panel">
-    <h2>Die Klammer</h2>
-    <p>Ein Satz mit Modalverb hat <b>zwei</b> Verben. Sie stehen an zwei festen Plätzen, wie eine Klammer um den Satz.</p>
-    <div class="merk">Das <span class="verb">Modalverb</span> steht auf Position 2.<br>Das zweite <span class="verb">Verb</span> geht ans Ende. Es bleibt im Infinitiv.</div>
-    <table class="feld">
-      <tr><th>Position 1</th><th class="v">Position 2<br><small>Modalverb</small></th><th>Mitte</th><th class="e">Ende<br><small>Infinitiv</small></th></tr>
-      <tr><td>Ich</td><td class="v">muss</td><td>Pawel heute</td><td class="e"><span class="verb">anrufen</span>.</td></tr>
-      <tr><td>Heute</td><td class="v">muss</td><td>ich Pawel</td><td class="e"><span class="verb">anrufen</span>.</td></tr>
-      <tr class="sep"><td>Ich</td><td class="v">kann</td><td>Ihnen morgen</td><td class="e">Bescheid <span class="verb">geben</span>.</td></tr>
-      <tr><td>Morgen</td><td class="v">kann</td><td>ich Ihnen</td><td class="e">Bescheid <span class="verb">geben</span>.</td></tr>
-      <tr class="sep"><td>Im Lager</td><td class="v">darf</td><td>man nicht</td><td class="e"><span class="verb">rauchen</span>.</td></tr>
-    </table>
-    <div class="hint"><b>Achtung, Position 1:</b> Steht „heute“, „morgen“ oder „im Lager“ vorn, dann ist Position 1 schon besetzt. Das Modalverb kommt trotzdem auf Position 2. Die Person rutscht nach hinten.</div>
-    <div class="pair"><div class="no">✗ Morgen wir müssen früher kommen.</div><div class="yes">✓ Morgen <span class="verb">müssen</span> wir früher <span class="verb">kommen</span>.</div></div>
-    <div class="pair"><div class="no">✗ Ich muss rufen Pawel an.</div><div class="yes">✓ Ich <span class="verb">muss</span> Pawel <span class="verb">anrufen</span>.</div></div>
-    <p class="small">„anrufen“ bleibt am Ende zusammen, ein Wort. Genauso: aufräumen, abholen, Bescheid geben.</p>
-    <h3>Und die Frage?</h3>
-    <p>Bei einer Ja-Nein-Frage springt das Modalverb nach vorn. Das zweite Verb bleibt am Ende.</p>
-    <table class="feld">
-      <tr><th class="v">Modalverb</th><th>Person</th><th>Mitte</th><th class="e">Ende</th></tr>
-      <tr><td class="v">Können</td><td>Sie</td><td>mir bitte</td><td class="e"><span class="verb">helfen</span>?</td></tr>
-      <tr><td class="v">Muss</td><td>ich</td><td>am Samstag</td><td class="e"><span class="verb">kommen</span>?</td></tr>
-    </table>
+  <div class="reiter" role="tablist" aria-label="Lernabschnitte">
+    <button type="button" id="tab-bedeutung" role="tab" aria-selected="true" data-blatt="bedeutung">1 · Was bedeutet das?</button>
+    <button type="button" id="tab-klammer" role="tab" aria-selected="false" data-blatt="klammer">2 · Die Klammer</button>
+    <button type="button" id="tab-paare" role="tab" aria-selected="false" data-blatt="paare">3 · Gefährliche Paare</button>
+    <button type="button" id="tab-formen" role="tab" aria-selected="false" data-blatt="formen">4 · Formen</button>
+    <button type="button" id="tab-hoeflich" role="tab" aria-selected="false" data-blatt="hoeflich">5 · Höflich bitten</button>
   </div>
-  <div class="panel">
-    <h3 style="margin-top:0">Jetzt Sie: Wohin kommt das zweite Verb?</h3>
-    <p>Klicken Sie auf die richtige Lücke.</p>
-    <div id="slotA"></div>
-    <h3>Jetzt Sie: Wohin kommt das Modalverb?</h3>
-    <p>Hier steht schon etwas auf Position 1. Klicken Sie auf die richtige Lücke.</p>
-    <div id="slotB"></div>
-    <div class="blitz"><b>Chat-Blitz</b>Was müssen Sie morgen machen? Beginnen Sie mit „Morgen“.<br><span class="vorlage">Morgen <span class="verb">muss</span> ich … <span class="verb">…</span>.</span><br><span class="small">Zum Beispiel: Morgen muss ich meine Mutter anrufen.</span></div>
-  </div>
-  <div class="panel">
-    <h2>Sätze bauen</h2>
-    <p>Klicken Sie die Bausteine in der richtigen Reihenfolge an. Ein Klick in der Zeile nimmt einen Baustein wieder heraus. Manchmal gibt es mehr als eine richtige Lösung.</p>
-    <div class="tag" id="sbTag"></div>
-    <div class="line-ans" id="sbAns"></div>
-    <div class="chips" id="sbChips"></div>
-    <div class="controls">
-      <button id="sbCheck" class="primary">Prüfen</button>
-      <button id="sbReset">Neu legen</button>
-      <button id="sbNext" hidden>Nächster Satz →</button>
-      <span class="stat" id="sbStat"></span>
-    </div>
-    <div id="sbFb" class="hint" hidden></div>
-  </div>
-</section>
 
-<!-- 3 GEFÄHRLICHE PAARE -->
-<section id="t3" hidden>
-  <div class="panel">
-    <div class="sub-nav"><a href="#p1">A · nicht müssen / nicht dürfen</a><a href="#p2">B · sollen / müssen</a><a href="#p3">C · wollen / möchten</a><a href="#p4">D · Alles gemischt</a></div>
-    <h2 id="p1">A · nicht müssen oder nicht dürfen?</h2>
-    <p>Das ist die gefährlichste Verwechslung. In vielen Sprachen sieht das gleich aus, auf Deutsch ist es das Gegenteil.</p>
-    <div class="zwei">
-      <div class="gut"><div class="gr">Sie <span class="verb">müssen</span> nicht kommen. 🙂</div>Es ist nicht nötig. Sie können kommen, aber Sie können auch zu Hause bleiben.</div>
-      <div class="stop"><div class="gr">Sie <span class="verb">dürfen</span> nicht kommen. ⛔</div>Es ist verboten. Bitte bleiben Sie weg.</div>
-    </div>
-    <p>Welcher Satz passt? Lesen Sie die Situation genau.</p>
-    <div id="paarA"></div>
-    <p class="stat" id="paarAStat"></p>
-  </div>
-  <div class="panel">
-    <h2 id="p2">B · sollen oder müssen?</h2>
-    <div class="zwei">
-      <div class="neutral"><div class="gr">Ich <span class="verb">muss</span> Papier bestellen.</div>Es ist nötig. Das Papier ist alle.</div>
-      <div class="neutral"><div class="gr">Ich <span class="verb">soll</span> Papier bestellen.</div>Eine andere Person will das. Frau Melnyk hat es mir gesagt.</div>
-    </div>
-    <div class="hint"><b>Extra: „Soll ich …?“ ist ein Angebot.</b> „Soll ich das Fenster aufmachen?“ heißt: Möchten Sie das? Ich mache es gern.</div>
-    <div id="paarB"></div>
-    <p class="stat" id="paarBStat"></p>
-  </div>
-  <div class="panel">
-    <h2 id="p3">C · wollen oder möchten?</h2>
-    <div class="zwei">
-      <div class="neutral"><div class="gr">Ich <span class="verb">will</span> …</div>Fester Plan, klare Entscheidung. Direkt, manchmal hart.</div>
-      <div class="neutral"><div class="gr">Ich <span class="verb">möchte</span> …</div>Wunsch, höflich. Beim Bestellen, am Telefon, bei Kunden und bei der Chefin.</div>
-    </div>
-    <div class="pair"><div class="no">„Ich will mit dem Chef sprechen.“ klingt wie eine Beschwerde.</div><div class="yes">„Ich möchte bitte mit Herrn Becker sprechen.“ klingt freundlich.</div></div>
-    <div id="paarC"></div>
-    <p class="stat" id="paarCStat"></p>
-    <div class="blitz"><b>Chat-Blitz</b>Was darf man bei Ihrer Arbeit nicht? Oder an Ihrem Wunscharbeitsplatz?<br><span class="vorlage">Bei uns <span class="verb">darf</span> man nicht … <span class="verb">…</span>.</span><br><span class="small">Zum Beispiel: Bei uns darf man nicht im Büro essen.</span></div>
-  </div>
-  <div class="panel">
-    <h2 id="p4">D · Alles gemischt</h2>
-    <p>Bedeutung und Satzstellung. Welcher Satz passt am besten?</p>
-    <div id="mixBox"></div>
-    <p class="stat" id="mixStat"></p>
-  </div>
-  <div class="panel">
-    <h2>Das kann ich</h2>
-    <div class="lit">
-      <div class="card">✓ Ich kenne die Bedeutung der sechs Modalverben.</div>
-      <div class="card">✓ Das Modalverb steht auf Position 2, das zweite Verb am Ende. Auch nach „heute“ und „morgen“.</div>
-      <div class="card">✓ Ich verwechsle „nicht müssen“ und „nicht dürfen“ nicht mehr.</div>
-      <div class="card">✓ Ich sage „möchte“, wenn ich höflich sein will.</div>
-    </div>
-  </div>
-</section>
+  <!-- ============ 1 · WAS BEDEUTET DAS? ============ -->
+  <section class="blatt" id="blatt-bedeutung" role="tabpanel" aria-labelledby="tab-bedeutung">
 
-<!-- 4 FORMEN (Leo) -->
-<section id="t4" hidden>
-  <div class="panel">
-    <h2>Wer muss hier eigentlich arbeiten?</h2>
-    <p>Bei KONTOR kann ein kleines Wort die Arbeit ganz anders verteilen.</p>
-    <div id="fPerson"></div><p class="stat" id="fPersonStat"></p>
-  </div>
-  <div class="panel">
-    <h2>Wo ist das -t geblieben?</h2>
-    <p>Wählen Sie die richtige Form. Was fällt Ihnen auf?</p>
-    <div id="fEntdecken"></div><p class="stat" id="fEntdeckenStat"></p>
-    <div id="fRegel" hidden>
-      <div class="merk">Bei <b>ich</b> und <b>er / sie / es</b> steht dieselbe Form: ich <span class="verb">kann</span>, er <span class="verb">kann</span>. Kein -t!</div>
-      <table class="feld">
-        <tr><th>Infinitiv</th><th>ich</th><th>du</th><th>er / sie / es</th></tr>
-        <tr><td>müssen</td><td>m<mark>u</mark>ss</td><td>m<mark>u</mark>sst</td><td>m<mark>u</mark>ss</td></tr>
-        <tr><td>können</td><td>k<mark>a</mark>nn</td><td>k<mark>a</mark>nnst</td><td>k<mark>a</mark>nn</td></tr>
-        <tr><td>dürfen</td><td>d<mark>a</mark>rf</td><td>d<mark>a</mark>rfst</td><td>d<mark>a</mark>rf</td></tr>
-        <tr><td>sollen</td><td>soll</td><td>sollst</td><td>soll</td></tr>
-        <tr><td>wollen</td><td>w<mark>i</mark>ll</td><td>w<mark>i</mark>llst</td><td>w<mark>i</mark>ll</td></tr>
-        <tr><td>möchten</td><td>möchte</td><td>möchtest</td><td>möchte</td></tr>
-      </table>
-      <p>Bei müssen, können, dürfen und wollen ändert sich auch der Vokal. Bei sollen und möchten bleibt er gleich.</p>
-      <div class="hint"><b>wir / sie (mehrere Personen) / Sie (höflich):</b> Die Form endet wie der Infinitiv auf -en: müssen, können, dürfen, sollen, wollen, möchten.</div>
-      <p class="small">„möchten“ lernen wir hier als eigene Form.</p>
-    </div>
-  </div>
-  <div class="panel">
-    <h2>Wer ist hier „ihr“?</h2>
-    <p>Nora spricht mit Pawel und Finn. Sie duzt beide. Welche Form passt?</p>
-    <div id="fIhr"></div><p class="stat" id="fIhrStat"></p>
-    <div id="fIhrRegel" hidden>
-      <div class="merk">Eine Person: du <span class="verb">musst</span>. Mehrere Personen: ihr <span class="verb">müsst</span>.</div>
-      <table class="feld">
-        <tr><th>Modalverb</th><th>wir / sie / Sie</th><th>ihr</th></tr>
-        <tr><td>müssen</td><td>müssen</td><td class="v">müsst</td></tr>
-        <tr><td>können</td><td>können</td><td class="v">könnt</td></tr>
-        <tr><td>dürfen</td><td>dürfen</td><td class="v">dürft</td></tr>
-        <tr><td>sollen</td><td>sollen</td><td class="v">sollt</td></tr>
-        <tr><td>wollen</td><td>wollen</td><td class="v">wollt</td></tr>
-        <tr><td>möchten</td><td>möchten</td><td class="v">möchtet</td></tr>
-      </table>
-      <p>Bei wir, ihr und sie bleibt der Vokal wie im Infinitiv. Bei „ihr“ endet die Form auf -t (möchtet).</p>
-    </div>
-  </div>
-  <div class="panel">
-    <h2>KONTOR-Formendetektiv</h2>
-    <p>Das Modalverb steht in Klammern. Nur seine Form fehlt.</p>
-    <div id="fDetektiv"></div><p class="stat" id="fDetektivStat"></p>
-    <h3>Person wechseln, Arbeit behalten</h3>
-    <p>Lesen Sie den ersten Satz. Jetzt spricht eine andere Person oder es geht um eine andere Person. Wählen Sie den neuen Satz.</p>
-    <div id="fWechsel"></div><p class="stat" id="fWechselStat"></p>
-    <div class="blitz"><b>Chat-Blitz</b>Aus „Ich muss heute die Kaffeemaschine putzen“ wird ein Satz mit „Jonas“. Schreiben Sie ihn in den Chat. Danach mit „wir“.</div>
-  </div>
-  <div class="panel">
-    <h2>🎲 KONTOR-Würfelbude</h2>
-    <p>Der Würfel entscheidet, wer heute welche seltsame Aufgabe bekommt. Ergänzen Sie das Modalverb in der richtigen Form.</p>
-    <div class="q">
-      <div class="sit2" id="fWuerfelInfo"></div>
-      <div class="s" id="fWuerfelSatz" aria-live="polite"></div>
-      <div class="opts" id="fWuerfelOptionen"></div>
-      <div class="fb" id="fWuerfelFeedback" hidden aria-live="polite"></div>
-    </div>
-    <div class="controls"><button id="fWuerfelNeu" class="primary">Würfeln 🎲</button><span id="fWuerfelStat" class="stat"></span></div>
-    <div class="blitz"><b>Chat-Blitz</b>Würfeln Sie. Schreiben Sie den ganzen Satz in den Chat. Wer hat die verrückteste Aufgabe?</div>
-  </div>
-  <div class="panel">
-    <h2>Jetzt alles durcheinander</h2>
-    <p>Bedeutung, Form und Satzstellung: Welcher Satz passt?</p>
-    <div id="fMix"></div><p class="stat" id="fMixStat"></p>
-  </div>
-</section>
-<!-- 5 HÖFLICH BITTEN -->
-<section id="t5" hidden>
-  <div class="panel">
-    <h2>Die Höflichkeitstreppe</h2>
-    <p>Nora steht am Kopierer. Das Papier klemmt. Sie braucht Hilfe. Dieselbe Bitte, vier Stufen:</p>
-    <table class="feld">
-      <tr><th>So sagt Nora es</th><th>So klingt es</th></tr>
-      <tr><td>Hilf mir!</td><td>Sehr direkt. Nur im Notfall.</td></tr>
-      <tr><td><span class="verb">Kannst</span> du mir <span class="verb">helfen</span>?</td><td>Normal unter Kollegen.</td></tr>
-      <tr><td><span class="verb">Kannst</span> du mir bitte <span class="verb">helfen</span>?</td><td>Freundlich.</td></tr>
-      <tr><td><span class="verb">Könntest</span> du mir bitte <span class="verb">helfen</span>?</td><td>Sehr höflich.</td></tr>
-    </table>
-    <div class="zwei">
-      <div class="neutral"><div class="gr">du</div><span class="verb">Kannst</span> du …? · <span class="verb">Könntest</span> du …?<br><span class="small">Kolleginnen und Kollegen, mit denen Sie sich duzen.</span></div>
-      <div class="neutral"><div class="gr">Sie</div><span class="verb">Können</span> Sie …? · <span class="verb">Könnten</span> Sie …?<br><span class="small">Kunden, Besucher, die Chefin, alle, die Sie siezen.</span></div>
-    </div>
-    <div class="merk">Frage mit <span class="verb">können</span> + bitte = höflich. Mit <span class="verb">könnten</span> noch etwas höflicher.</div>
-    <p class="small">„könnte“ ist eine besondere Form von „können“. Lernen Sie hier einfach die Sätze: Könntest du …? Könnten Sie …?</p>
-  </div>
-  <div class="panel">
-    <h2>A · Unter Kollegen: du</h2>
-    <p>Bei KONTOR duzen sich viele Kollegen. Welche Bitte passt am besten?</p>
-    <div id="hDu"></div><p class="stat" id="hDuStat"></p>
-  </div>
-  <div class="panel">
-    <h2>B · Mit Kunden und der Chefin: Sie</h2>
-    <p>Jetzt siezen alle. Welche Bitte passt am besten?</p>
-    <div id="hSie"></div><p class="stat" id="hSieStat"></p>
-    <div class="blitz"><b>Chat-Blitz</b>Bitten Sie Frau Melnyk höflich um etwas. Schreiben Sie in den Chat:<br><span class="vorlage"><span class="verb">Könnten</span> Sie mir bitte … <span class="verb">…</span>?</span><br><span class="small">Zum Beispiel: Könnten Sie mir bitte die Unterlagen schicken?</span></div>
-  </div>
-  <div class="panel">
-    <h2>C · Darf ich …?</h2>
-    <p>Finn ist neu bei KONTOR. Er fragt lieber einmal zu viel. Mit „Darf ich …?“ fragt er um Erlaubnis.</p>
-    <div class="zwei">
-      <div class="gut"><div class="gr"><span class="verb">Darf</span> ich das Telefon <span class="verb">benutzen</span>?</div>Ich frage um Erlaubnis. Ist das okay?</div>
-      <div class="neutral"><div class="gr"><span class="verb">Darf</span> ich Ihnen einen Kaffee <span class="verb">bringen</span>?</div>Ein freundliches Angebot. So spricht Petra am Empfang.</div>
-    </div>
-    <div class="hint"><b>Vorsicht:</b> „Muss ich …?“ heißt: Ist das meine Pflicht? Das ist keine Bitte.</div>
-    <div id="hDarf"></div><p class="stat" id="hDarfStat"></p>
-  </div>
-  <div class="panel">
-    <h2>D · Die Becker-Falle</h2>
-    <p>Jonas Becker aus dem Verkauf ist heute bei einem Kunden in Köln. Er ruft an. Frau Melnyk telefoniert gerade. Petra schreibt einen Zettel:</p>
-    <div class="vorlage" style="display:block;max-width:520px;margin:10px 0 14px;border:1px solid var(--line);background:#fffbe8">📝 Frau Melnyk, Herr Becker hat angerufen.<br>Sie <span class="verb">möchten</span> ihn bitte <span class="verb">zurückrufen</span>.<br><span class="small">Petra, 10:15 Uhr</span></div>
-    <div id="hBecker1"></div>
-    <div id="hBeckerRegel" hidden>
-      <div class="merk">In einer Nachricht heißt „Sie <span class="verb">möchten</span> bitte …“: Eine <b>andere Person</b> möchte das. Es ist eine höfliche Bitte, fast wie „Sie <span class="verb">sollen</span> …“.</div>
-      <div class="zwei">
-        <div class="neutral"><div class="gr">Herr Becker sagt:</div>„Frau Melnyk <span class="verb">soll</span> mich bitte zurückrufen.“</div>
-        <div class="gut"><div class="gr">Petra schreibt:</div>„Sie <span class="verb">möchten</span> ihn bitte zurückrufen.“</div>
-      </div>
-    </div>
-    <h3>Jetzt Sie: Wer möchte hier etwas?</h3>
-    <div id="hBecker2"></div><p class="stat" id="hBecker2Stat"></p>
-  </div>
-  <div class="panel">
-    <h2>E · Wohin kommt das zweite Verb?</h2>
-    <p>Auch in der höflichen Frage gilt die Klammer: Das zweite Verb steht ganz am Ende.</p>
-    <div id="hSlot"></div>
-  </div>
-  <div class="panel">
-    <h2>F · Alles gemischt</h2>
-    <p>Höflichkeit, Bedeutung und Satzstellung: Welcher Satz passt am besten?</p>
-    <div id="hMix"></div><p class="stat" id="hMixStat"></p>
-    <div class="blitz"><b>Chat-Blitz</b>Sie sind neu im Büro. Fragen Sie um Erlaubnis. Schreiben Sie in den Chat:<br><span class="vorlage"><span class="verb">Darf</span> ich … <span class="verb">…</span>?</span><br><span class="small">Zum Beispiel: Darf ich das Fenster aufmachen?</span></div>
-  </div>
-  <div class="panel">
-    <h2>Das kann ich</h2>
-    <div class="lit">
-      <div class="card">✓ Ich bitte höflich: Kannst du …? Könnten Sie …?</div>
-      <div class="card">✓ Ich weiß, wann ich „du“ und wann ich „Sie“ sage.</div>
-      <div class="card">✓ Ich frage um Erlaubnis: Darf ich …?</div>
-      <div class="card">✓ Ich verstehe „Sie möchten bitte zurückrufen“ in einer Nachricht.</div>
-    </div>
-  </div>
-</section>
-</main></div>
+
+<h2>Was bedeutet das?</h2>
+<p>Sechs Situationen bei KONTOR. Lesen Sie die Situation und den Satz. Was sagt das <span class="verb">grüne Wort</span>? Erst raten, dann klicken.</p>
+<div id="bed"></div>
+
+
+<h2>Die sechs auf einen Blick</h2>
+<table class="lw-felder">
+<tr><th>Modalverb</th><th>Das bedeutet</th><th>Beispiel bei KONTOR</th></tr>
+<tr><td class="verb">müssen</td><td>Das ist nötig. Es gibt keine andere Möglichkeit.</td><td>Pawel muss heute länger bleiben.</td></tr>
+<tr><td class="verb">können</td><td>Das ist möglich. Ich kann das.</td><td>Petra kann Polnisch sprechen.</td></tr>
+<tr><td class="verb">dürfen</td><td>Das ist erlaubt.</td><td>Im Hof darf man rauchen.</td></tr>
+<tr><td class="verb">sollen</td><td>Eine andere Person will das. Es ist ein Auftrag.</td><td>Nora soll die Post zu Petra bringen.</td></tr>
+<tr><td class="verb">wollen</td><td>Das ist mein fester Plan.</td><td>Jonas will einen Excel-Kurs machen.</td></tr>
+<tr><td class="verb">möchten</td><td>Das ist mein Wunsch. Höflich.</td><td>Ich möchte gern ein Glas Wasser.</td></tr>
+</table>
+
+
+<h2>Jetzt Sie: Welches Modalverb passt?</h2>
+<p>Manchmal passen zwei. Dann sehen Sie es an der Farbe:</p>
+<p class="ampel-legende"><span class="ampel ampel--gruen">grün: passt am besten</span> <span class="ampel ampel--gelb">gelb: geht auch</span> <span class="ampel ampel--rot">rot: passt hier nicht</span></p>
+<div id="wahlBox"></div>
+
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Schreiben Sie einen Satz in den Teams-Chat. Was müssen Sie heute noch machen?<br/><span class="vorlage-zeile">Heute <span class="verb">muss</span> ich noch … <span class="verb">…</span>.</span><br/><span class="klein">Zum Beispiel: Heute muss ich noch einkaufen.</span></p></div>
+
+
+  </section>
+  <!-- ============ 2 · DIE KLAMMER ============ -->
+  <section class="blatt" id="blatt-klammer" role="tabpanel" aria-labelledby="tab-klammer" hidden>
+
+
+<h2>Die Klammer</h2>
+<p>Ein Satz mit Modalverb hat <b>zwei</b> Verben. Sie stehen an zwei festen Plätzen, wie eine Klammer um den Satz.</p>
+<div class="merker"><p>Das <span class="verb">Modalverb</span> steht auf Position 2.<br/>Das zweite <span class="verb">Verb</span> geht ans Ende. Es bleibt im Infinitiv.</p></div>
+<table class="lw-felder">
+<tr><th>Position 1</th><th class="lw-v">Position 2<br/><small>Modalverb</small></th><th>Mitte</th><th class="lw-e">Ende<br/><small>Infinitiv</small></th></tr>
+<tr><td>Ich</td><td class="lw-v">muss</td><td>Pawel heute</td><td class="lw-e"><span class="verb">anrufen</span>.</td></tr>
+<tr><td>Heute</td><td class="lw-v">muss</td><td>ich Pawel</td><td class="lw-e"><span class="verb">anrufen</span>.</td></tr>
+<tr class="sep"><td>Ich</td><td class="lw-v">kann</td><td>Ihnen morgen</td><td class="lw-e">Bescheid <span class="verb">geben</span>.</td></tr>
+<tr><td>Morgen</td><td class="lw-v">kann</td><td>ich Ihnen</td><td class="lw-e">Bescheid <span class="verb">geben</span>.</td></tr>
+<tr class="sep"><td>Im Lager</td><td class="lw-v">darf</td><td>man nicht</td><td class="lw-e"><span class="verb">rauchen</span>.</td></tr>
+</table>
+<div class="kasten"><p><b>Achtung, Position 1:</b> Steht „heute“, „morgen“ oder „im Lager“ vorn, dann ist Position 1 schon besetzt. Das Modalverb kommt trotzdem auf Position 2. Die Person rutscht nach hinten.</p></div>
+<div class="lw-paar"><div class="lw-falsch">✗ Morgen wir müssen früher kommen.</div><div class="lw-richtig">✓ Morgen <span class="verb">müssen</span> wir früher <span class="verb">kommen</span>.</div></div>
+<div class="lw-paar"><div class="lw-falsch">✗ Ich muss rufen Pawel an.</div><div class="lw-richtig">✓ Ich <span class="verb">muss</span> Pawel <span class="verb">anrufen</span>.</div></div>
+<p class="situation">„anrufen“ bleibt am Ende zusammen, ein Wort. Genauso: aufräumen, abholen, Bescheid geben.</p>
+<h3>Und die Frage?</h3>
+<p>Bei einer Ja-Nein-Frage springt das Modalverb nach vorn. Das zweite Verb bleibt am Ende.</p>
+<table class="lw-felder">
+<tr><th class="lw-v">Modalverb</th><th>Person</th><th>Mitte</th><th class="lw-e">Ende</th></tr>
+<tr><td class="lw-v">Können</td><td>Sie</td><td>mir bitte</td><td class="lw-e"><span class="verb">helfen</span>?</td></tr>
+<tr><td class="lw-v">Muss</td><td>ich</td><td>am Samstag</td><td class="lw-e"><span class="verb">kommen</span>?</td></tr>
+</table>
+
+
+<h3>Jetzt Sie: Wohin kommt das zweite Verb?</h3>
+<p>Klicken Sie auf die richtige Lücke.</p>
+<div id="slotA"></div>
+<h3>Jetzt Sie: Wohin kommt das Modalverb?</h3>
+<p>Hier steht schon etwas auf Position 1. Klicken Sie auf die richtige Lücke.</p>
+<div id="slotB"></div>
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Was müssen Sie morgen machen? Beginnen Sie mit „Morgen“.<br/><span class="vorlage-zeile">Morgen <span class="verb">muss</span> ich … <span class="verb">…</span>.</span><br/><span class="klein">Zum Beispiel: Morgen muss ich meine Mutter anrufen.</span></p></div>
+
+
+<h2>Sätze bauen</h2>
+<p>Klicken Sie die Bausteine in der richtigen Reihenfolge an. Ein Klick in der Zeile nimmt einen Baustein wieder heraus. Manchmal gibt es mehr als eine richtige Lösung.</p>
+
+
+
+
+
+<div id="satzbauer"></div>
+
+  </section>
+  <!-- ============ 3 · GEFÄHRLICHE PAARE ============ -->
+  <section class="blatt" id="blatt-paare" role="tabpanel" aria-labelledby="tab-paare" hidden>
+
+
+<p class="situation"><a href="#p1">A · nicht müssen / nicht dürfen</a> · <a href="#p2">B · sollen / müssen</a> · <a href="#p3">C · wollen / möchten</a> · <a href="#p4">D · Alles gemischt</a></p>
+<h2 id="p1">A · nicht müssen oder nicht dürfen?</h2>
+<p>Das ist die gefährlichste Verwechslung. In vielen Sprachen sieht das gleich aus, auf Deutsch ist es das Gegenteil.</p>
+<div class="lw-zwei">
+<div class="lw-zwei-feld lw-zwei-feld--gut"><p class="lw-zwei-kopf">Sie <span class="verb">müssen</span> nicht kommen. 🙂</p>Es ist nicht nötig. Sie können kommen, aber Sie können auch zu Hause bleiben.</div>
+<div class="lw-zwei-feld lw-zwei-feld--stop"><p class="lw-zwei-kopf">Sie <span class="verb">dürfen</span> nicht kommen. ⛔</p>Es ist verboten. Bitte bleiben Sie weg.</div>
+</div>
+<p>Welcher Satz passt? Lesen Sie die Situation genau.</p>
+<div id="paarA"></div>
+
+
+
+<h2 id="p2">B · sollen oder müssen?</h2>
+<div class="lw-zwei">
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Ich <span class="verb">muss</span> Papier bestellen.</p>Es ist nötig. Das Papier ist alle.</div>
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Ich <span class="verb">soll</span> Papier bestellen.</p>Eine andere Person will das. Frau Melnyk hat es mir gesagt.</div>
+</div>
+<div class="kasten"><p><b>Extra: „Soll ich …?“ ist ein Angebot.</b> „Soll ich das Fenster aufmachen?“ heißt: Möchten Sie das? Ich mache es gern.</p></div>
+<div id="paarB"></div>
+
+
+
+<h2 id="p3">C · wollen oder möchten?</h2>
+<div class="lw-zwei">
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Ich <span class="verb">will</span> …</p>Fester Plan, klare Entscheidung. Direkt, manchmal hart.</div>
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Ich <span class="verb">möchte</span> …</p>Wunsch, höflich. Beim Bestellen, am Telefon, bei Kunden und bei der Chefin.</div>
+</div>
+<div class="lw-paar"><div class="lw-falsch">„Ich will mit dem Chef sprechen.“ klingt wie eine Beschwerde.</div><div class="lw-richtig">„Ich möchte bitte mit Herrn Becker sprechen.“ klingt freundlich.</div></div>
+<div id="paarC"></div>
+
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Was darf man bei Ihrer Arbeit nicht? Oder an Ihrem Wunscharbeitsplatz?<br/><span class="vorlage-zeile">Bei uns <span class="verb">darf</span> man nicht … <span class="verb">…</span>.</span><br/><span class="klein">Zum Beispiel: Bei uns darf man nicht im Büro essen.</span></p></div>
+
+
+<h2 id="p4">D · Alles gemischt</h2>
+<p>Bedeutung und Satzstellung. Welcher Satz passt am besten?</p>
+<div id="mixBox"></div>
+
+
+
+<h2>Das kann ich</h2>
+<ul class="kann-ich"><li>Ich kenne die Bedeutung der sechs Modalverben.</li><li>Das Modalverb steht auf Position 2, das zweite Verb am Ende. Auch nach „heute“ und „morgen“.</li><li>Ich verwechsle „nicht müssen“ und „nicht dürfen“ nicht mehr.</li><li>Ich sage „möchte“, wenn ich höflich sein will.</li></ul>
+
+
+  </section>
+  <!-- ============ 4 · FORMEN ============ -->
+  <section class="blatt" id="blatt-formen" role="tabpanel" aria-labelledby="tab-formen" hidden>
+
+
+<h2>Wer muss hier eigentlich arbeiten?</h2>
+<p>Bei KONTOR kann ein kleines Wort die Arbeit ganz anders verteilen.</p>
+<div id="fPerson"></div>
+
+
+<h2>Wo ist das -t geblieben?</h2>
+<p>Wählen Sie die richtige Form. Was fällt Ihnen auf?</p>
+<div id="fEntdecken"></div>
+<div hidden="" id="fRegel">
+<div class="merker"><p>Bei <b>ich</b> und <b>er / sie / es</b> steht dieselbe Form: ich <span class="verb">kann</span>, er <span class="verb">kann</span>. Kein -t!</p></div>
+<table class="lw-felder">
+<tr><th>Infinitiv</th><th>ich</th><th>du</th><th>er / sie / es</th></tr>
+<tr><td>müssen</td><td>m<mark>u</mark>ss</td><td>m<mark>u</mark>sst</td><td>m<mark>u</mark>ss</td></tr>
+<tr><td>können</td><td>k<mark>a</mark>nn</td><td>k<mark>a</mark>nnst</td><td>k<mark>a</mark>nn</td></tr>
+<tr><td>dürfen</td><td>d<mark>a</mark>rf</td><td>d<mark>a</mark>rfst</td><td>d<mark>a</mark>rf</td></tr>
+<tr><td>sollen</td><td>soll</td><td>sollst</td><td>soll</td></tr>
+<tr><td>wollen</td><td>w<mark>i</mark>ll</td><td>w<mark>i</mark>llst</td><td>w<mark>i</mark>ll</td></tr>
+<tr><td>möchten</td><td>möchte</td><td>möchtest</td><td>möchte</td></tr>
+</table>
+<p>Bei müssen, können, dürfen und wollen ändert sich auch der Vokal. Bei sollen und möchten bleibt er gleich.</p>
+<div class="kasten"><p><b>wir / sie (mehrere Personen) / Sie (höflich):</b> Die Form endet wie der Infinitiv auf -en: müssen, können, dürfen, sollen, wollen, möchten.</p></div>
+<p class="situation">„möchten“ lernen wir hier als eigene Form.</p>
+</div>
+
+
+<h2>Wer ist hier „ihr“?</h2>
+<p>Nora spricht mit Pawel und Finn. Sie duzt beide. Welche Form passt?</p>
+<div id="fIhr"></div>
+<div hidden="" id="fIhrRegel">
+<div class="merker"><p>Eine Person: du <span class="verb">musst</span>. Mehrere Personen: ihr <span class="verb">müsst</span>.</p></div>
+<table class="lw-felder">
+<tr><th>Modalverb</th><th>wir / sie / Sie</th><th>ihr</th></tr>
+<tr><td>müssen</td><td>müssen</td><td class="lw-v">müsst</td></tr>
+<tr><td>können</td><td>können</td><td class="lw-v">könnt</td></tr>
+<tr><td>dürfen</td><td>dürfen</td><td class="lw-v">dürft</td></tr>
+<tr><td>sollen</td><td>sollen</td><td class="lw-v">sollt</td></tr>
+<tr><td>wollen</td><td>wollen</td><td class="lw-v">wollt</td></tr>
+<tr><td>möchten</td><td>möchten</td><td class="lw-v">möchtet</td></tr>
+</table>
+<p>Bei wir, ihr und sie bleibt der Vokal wie im Infinitiv. Bei „ihr“ endet die Form auf -t (möchtet).</p>
+</div>
+
+
+<h2>KONTOR-Formendetektiv</h2>
+<p>Das Modalverb steht in Klammern. Nur seine Form fehlt.</p>
+<div id="fDetektiv"></div>
+<h3>Person wechseln, Arbeit behalten</h3>
+<p>Lesen Sie den ersten Satz. Jetzt spricht eine andere Person oder es geht um eine andere Person. Wählen Sie den neuen Satz.</p>
+<div id="fWechsel"></div>
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Aus „Ich muss heute die Kaffeemaschine putzen“ wird ein Satz mit „Jonas“. Schreiben Sie ihn in den Chat. Danach mit „wir“.</p></div>
+
+
+<h2>🎲 KONTOR-Würfelbude</h2>
+<p>Der Würfel entscheidet, wer heute welche seltsame Aufgabe bekommt. Ergänzen Sie das Modalverb in der richtigen Form.</p>
+<div id="wuerfelbude"></div>
+
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Würfeln Sie. Schreiben Sie den ganzen Satz in den Chat. Wer hat die verrückteste Aufgabe?</p></div>
+
+
+<h2>Jetzt alles durcheinander</h2>
+<p>Bedeutung, Form und Satzstellung: Welcher Satz passt?</p>
+<div id="fMix"></div>
+
+
+  </section>
+  <!-- ============ 5 · HÖFLICH BITTEN ============ -->
+  <section class="blatt" id="blatt-hoeflich" role="tabpanel" aria-labelledby="tab-hoeflich" hidden>
+
+
+<h2>Die Höflichkeitstreppe</h2>
+<p>Nora steht am Kopierer. Das Papier klemmt. Sie braucht Hilfe. Dieselbe Bitte, vier Stufen:</p>
+<table class="lw-felder">
+<tr><th>So sagt Nora es</th><th>So klingt es</th></tr>
+<tr><td>Hilf mir!</td><td>Sehr direkt. Nur im Notfall.</td></tr>
+<tr><td><span class="verb">Kannst</span> du mir <span class="verb">helfen</span>?</td><td>Normal unter Kollegen.</td></tr>
+<tr><td><span class="verb">Kannst</span> du mir bitte <span class="verb">helfen</span>?</td><td>Freundlich.</td></tr>
+<tr><td><span class="verb">Könntest</span> du mir bitte <span class="verb">helfen</span>?</td><td>Sehr höflich.</td></tr>
+</table>
+<div class="lw-zwei">
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">du</p><span class="verb">Kannst</span> du …? · <span class="verb">Könntest</span> du …?<br/><span class="klein">Kolleginnen und Kollegen, mit denen Sie sich duzen.</span></div>
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Sie</p><span class="verb">Können</span> Sie …? · <span class="verb">Könnten</span> Sie …?<br/><span class="klein">Kunden, Besucher, die Chefin, alle, die Sie siezen.</span></div>
+</div>
+<div class="merker"><p>Frage mit <span class="verb">können</span> + bitte = höflich. Mit <span class="verb">könnten</span> noch etwas höflicher.</p></div>
+<p class="situation">„könnte“ ist eine besondere Form von „können“. Lernen Sie hier einfach die Sätze: Könntest du …? Könnten Sie …?</p>
+
+
+<h2>A · Unter Kollegen: du</h2>
+<p>Bei KONTOR duzen sich viele Kollegen. Welche Bitte passt am besten?</p>
+<div id="hDu"></div>
+
+
+<h2>B · Mit Kunden und der Chefin: Sie</h2>
+<p>Jetzt siezen alle. Welche Bitte passt am besten?</p>
+<div id="hSie"></div>
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Bitten Sie Frau Melnyk höflich um etwas. Schreiben Sie in den Chat:<br/><span class="vorlage-zeile"><span class="verb">Könnten</span> Sie mir bitte … <span class="verb">…</span>?</span><br/><span class="klein">Zum Beispiel: Könnten Sie mir bitte die Unterlagen schicken?</span></p></div>
+
+
+<h2>C · Darf ich …?</h2>
+<p>Finn ist neu bei KONTOR. Er fragt lieber einmal zu viel. Mit „Darf ich …?“ fragt er um Erlaubnis.</p>
+<div class="lw-zwei">
+<div class="lw-zwei-feld lw-zwei-feld--gut"><p class="lw-zwei-kopf"><span class="verb">Darf</span> ich das Telefon <span class="verb">benutzen</span>?</p>Ich frage um Erlaubnis. Ist das okay?</div>
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf"><span class="verb">Darf</span> ich Ihnen einen Kaffee <span class="verb">bringen</span>?</p>Ein freundliches Angebot. So spricht Petra am Empfang.</div>
+</div>
+<div class="kasten"><p><b>Vorsicht:</b> „Muss ich …?“ heißt: Ist das meine Pflicht? Das ist keine Bitte.</p></div>
+<div id="hDarf"></div>
+
+
+<h2>D · Die Becker-Falle</h2>
+<p>Jonas Becker aus dem Verkauf ist heute bei einem Kunden in Köln. Er ruft an. Frau Melnyk telefoniert gerade. Petra schreibt einen Zettel:</p>
+<div class="kasten notiz">📝 Frau Melnyk, Herr Becker hat angerufen.<br/>Sie <span class="verb">möchten</span> ihn bitte <span class="verb">zurückrufen</span>.<br/><span class="klein">Petra, 10:15 Uhr</span></div>
+<div id="hBecker1"></div>
+<div hidden="" id="hBeckerRegel">
+<div class="merker"><p>In einer Nachricht heißt „Sie <span class="verb">möchten</span> bitte …“: Eine <b>andere Person</b> möchte das. Es ist eine höfliche Bitte, fast wie „Sie <span class="verb">sollen</span> …“.</p></div>
+<div class="lw-zwei">
+<div class="lw-zwei-feld lw-zwei-feld--neutral"><p class="lw-zwei-kopf">Herr Becker sagt:</p>„Frau Melnyk <span class="verb">soll</span> mich bitte zurückrufen.“</div>
+<div class="lw-zwei-feld lw-zwei-feld--gut"><p class="lw-zwei-kopf">Petra schreibt:</p>„Sie <span class="verb">möchten</span> ihn bitte zurückrufen.“</div>
+</div>
+</div>
+<h3>Jetzt Sie: Wer möchte hier etwas?</h3>
+<div id="hBecker2"></div>
+
+
+<h2>E · Wohin kommt das zweite Verb?</h2>
+<p>Auch in der höflichen Frage gilt die Klammer: Das zweite Verb steht ganz am Ende.</p>
+<div id="hSlot"></div>
+
+
+<h2>F · Alles gemischt</h2>
+<p>Höflichkeit, Bedeutung und Satzstellung: Welcher Satz passt am besten?</p>
+<div id="hMix"></div>
+<div class="auftrag"><span class="auftrag-marke">Chat-Blitz</span><p>Sie sind neu im Büro. Fragen Sie um Erlaubnis. Schreiben Sie in den Chat:<br/><span class="vorlage-zeile"><span class="verb">Darf</span> ich … <span class="verb">…</span>?</span><br/><span class="klein">Zum Beispiel: Darf ich das Fenster aufmachen?</span></p></div>
+
+
+<h2>Das kann ich</h2>
+<ul class="kann-ich"><li>Ich bitte höflich: Kannst du …? Könnten Sie …?</li><li>Ich weiß, wann ich „du“ und wann ich „Sie“ sage.</li><li>Ich frage um Erlaubnis: Darf ich …?</li><li>Ich verstehe „Sie möchten bitte zurückrufen“ in einer Nachricht.</li></ul>
+
+
+  </section>
+
+</main>
+
+<script src="../assets/lehrwerk.js?v=20261201b"></script>
 <script>
-const $=id=>document.getElementById(id);
-const tabs=document.querySelectorAll('[data-tab]');
-tabs.forEach(b=>b.onclick=()=>{document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==b.dataset.tab);tabs.forEach(x=>x.classList.toggle('active',x===b));window.scrollTo(0,0)});
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const V=s=>'<span class="verb">'+s+'</span>';
-const W='<span class="folge">😬 <b>Was passiert dann?</b> ',E='</span>';
+Lehrwerk.modul('modalverben-grundlagen');
+Lehrwerk.reiter();
 
-/* Quiz mit drei Stufen: o=[Text, true | 'mid' | false, Erklärung] */
-function mcList(boxId,statId,items,col){
-  let ok=0,done=0;const box=$(boxId);
-  box.innerHTML=items.map((it,i)=>`<div class="q">${it.sit?`<div class="sit2">${it.sit}</div>`:''}<div class="s">${it.s||''}</div><div class="opts${col?' col':''}">${shuffle(it.o.map((o,j)=>[o,j])).map(([o,j])=>`<button data-i="${i}" data-j="${j}">${o[0]}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
-  const stat=()=>{if(!statId)return;$(statId).textContent=done===items.length?`Fertig: ${ok} von ${items.length} beim ersten Versuch gelöst.`:(done?`Beim ersten Versuch gelöst: ${ok} von ${done}`:'')};
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,j=+b.dataset.j,it=items[i],o=it.o[j],q=b.closest('.q'),fb=q.querySelector('.fb');
-    if(q.dataset.done)return;const first=!q.dataset.tried;q.dataset.tried=1;
-    if(o[1]===true||o[1]==='mid'){
-      q.dataset.done=1;done++;if(first)ok++;
-      q.querySelectorAll('button').forEach(x=>{const oo=it.o[+x.dataset.j];if(oo[1]===true)x.classList.add('okb');x.disabled=true});
-      if(o[1]==='mid'){b.classList.add('midb');fb.className='fb mid';fb.innerHTML='<b>Geht auch.</b> '+(o[2]||'')+(it.e?' '+it.e:'')}
-      else{fb.className='fb ok';fb.innerHTML='<b>Passt am besten.</b> '+(o[2]||it.e||'')}
-    }else{b.classList.add('nob');b.disabled=true;fb.className='fb no';fb.innerHTML='<b>Passt hier nicht.</b> '+(o[2]||'Versuchen Sie es noch einmal.')}
-    fb.hidden=false;stat()});
-  stat();
-}
+Lehrwerk.auswahl('bed', [{"id": "bed-1", "situation": "🚚 Der Lastwagen kommt heute erst um 18 Uhr.", "text": "Pawel <span class=\"verb\">muss</span> heute länger bleiben.", "optionen": ["Pawel hat Lust, länger zu bleiben.", "Pawel hat die Erlaubnis, länger zu bleiben.", "Es ist nötig. Es gibt keine andere Möglichkeit."], "richtig": ["Es ist nötig. Es gibt keine andere Möglichkeit."], "hinweise": {"Pawel hat Lust, länger zu bleiben.": "Nein. Lesen Sie die Situation noch einmal.", "Pawel hat die Erlaubnis, länger zu bleiben.": "Nein. Lesen Sie die Situation noch einmal."}, "erklaerung": "müssen = nötig, keine Wahl.", "nochmal": true, "spalte": true}, {"id": "bed-2", "situation": "🗣️ Petra Lenz spricht Polnisch. Heute kommen Gäste aus Krakau.", "text": "Petra <span class=\"verb\">kann</span> die Gäste auf Polnisch begrüßen.", "optionen": ["Frau Melnyk hat es ihr gesagt.", "Es ist ihr fester Plan.", "Sie spricht die Sprache. Es ist möglich."], "richtig": ["Sie spricht die Sprache. Es ist möglich."], "hinweise": {"Frau Melnyk hat es ihr gesagt.": "Nein. Lesen Sie die Situation noch einmal.", "Es ist ihr fester Plan.": "Nein. Lesen Sie die Situation noch einmal."}, "erklaerung": "können = möglich, ich kann das.", "nochmal": true, "spalte": true}, {"id": "bed-3", "situation": "🚭 Im Lager hängt ein Schild: Rauchen nur im Hof.", "text": "Im Hof <span class=\"verb\">darf</span> man rauchen.", "optionen": ["Das ist nötig.", "Das ist ein Wunsch.", "Das ist erlaubt."], "richtig": ["Das ist erlaubt."], "hinweise": {"Das ist nötig.": "Nein. Lesen Sie die Situation noch einmal.", "Das ist ein Wunsch.": "Nein. Lesen Sie die Situation noch einmal."}, "erklaerung": "dürfen = erlaubt.", "nochmal": true, "spalte": true}, {"id": "bed-4", "situation": "📋 Frau Melnyk sagt zu Nora: „Bringen Sie bitte die Post zu Petra.“", "text": "Nora <span class=\"verb\">soll</span> die Post zu Petra bringen.", "optionen": ["Nora hat Lust dazu.", "Nora hat die Erlaubnis dazu.", "Eine andere Person will das. Es ist ein Auftrag."], "richtig": ["Eine andere Person will das. Es ist ein Auftrag."], "hinweise": {"Nora hat Lust dazu.": "Nein. Lesen Sie die Situation noch einmal.", "Nora hat die Erlaubnis dazu.": "Nein. Lesen Sie die Situation noch einmal."}, "erklaerung": "sollen = eine andere Person will das.", "nochmal": true, "spalte": true}, {"id": "bed-5", "situation": "🎓 Jonas hat sich entschieden. Nächstes Jahr lernt er Excel richtig.", "text": "Jonas <span class=\"verb\">will</span> einen Excel-Kurs machen.", "optionen": ["Sein Chef hat es ihm gesagt.", "Es ist ihm erlaubt.", "Das ist sein fester Plan."], "richtig": ["Das ist sein fester Plan."], "hinweise": {"Sein Chef hat es ihm gesagt.": "Nein. Lesen Sie die Situation noch einmal.", "Es ist ihm erlaubt.": "Nein. Lesen Sie die Situation noch einmal."}, "erklaerung": "wollen = fester Plan.", "nochmal": true, "spalte": true}, {"id": "bed-6", "situation": "☕ Ein Besucher wartet am Empfang. Petra fragt: „Was darf ich Ihnen bringen?“", "text": "„Ich <span class=\"verb\">möchte</span> gern ein Glas Wasser.“", "optionen": ["Er hat den Auftrag, Wasser zu holen.", "Das ist sein Wunsch, höflich gesagt.", "Er muss Wasser trinken, sonst passiert etwas."], "richtig": ["Das ist sein Wunsch, höflich gesagt."], "hinweise": {"Er muss Wasser trinken, sonst passiert etwas.": "Nein. Lesen Sie die Situation noch einmal.", "Er hat den Auftrag, Wasser zu holen.": "Nein. Lesen Sie die Situation noch einmal."}, "erklaerung": "möchten = Wunsch, höflich.", "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('wahlBox', [{"id": "wahlBox-1", "situation": "Im Lager hängt ein Schild: Rauchen verboten.", "text": "Hier ___ man nicht rauchen.", "optionen": ["will", "darf", "muss"], "richtig": ["darf"], "hinweise": {"darf": "Rauchen ist nicht erlaubt.", "muss": "„Hier muss man nicht rauchen“ heißt: Rauchen ist nicht nötig. Das ist lustig, aber falsch.", "will": "Hier geht es um eine Regel, nicht um einen Plan."}, "nochmal": true}, {"id": "wahlBox-2", "situation": "Frau Melnyk hat zu Nora gesagt: „Bringen Sie bitte die Post zu Petra.“ Nora erzählt es Pawel.", "text": "Ich ___ die Post zu Petra bringen.", "optionen": ["muss", "soll", "will"], "richtig": ["soll"], "geht": ["muss"], "hinweise": {"soll": "Frau Melnyk will das. Es ist ihr Auftrag.", "muss": "Mit „soll“ hört Pawel aber auch: Das hat jemand gesagt.", "will": "Es ist nicht Noras Plan, sondern ein Auftrag."}, "nochmal": true}, {"id": "wahlBox-3", "situation": "Der Drucker ist kaputt.", "text": "Nora ___ die Rechnungen heute nicht drucken.", "optionen": ["will", "kann", "darf"], "richtig": ["kann"], "hinweise": {"kann": "Es ist nicht möglich.", "darf": "Niemand verbietet es. Der Drucker funktioniert einfach nicht.", "will": "Nora hat schon Lust. Es geht nur nicht."}, "nochmal": true}, {"id": "wahlBox-4", "situation": "Morgen kommt der Zoll und prüft die Papiere.", "text": "Alle Lieferscheine ___ morgen fertig sein.", "optionen": ["müssen", "sollen", "können"], "richtig": ["müssen"], "geht": ["sollen"], "hinweise": {"müssen": "Es ist nötig. Es gibt keine andere Möglichkeit.", "sollen": "Dann hat jemand gesagt: Macht das fertig!", "können": "Hier geht es nicht um eine Möglichkeit, sondern um eine Pflicht."}, "nochmal": true}, {"id": "wahlBox-5", "situation": "Jonas hat sich entschieden. Er sagt:", "text": "Nächstes Jahr ___ ich einen Excel-Kurs machen.", "optionen": ["will", "möchte", "muss"], "richtig": ["will"], "geht": ["möchte"], "hinweise": {"will": "Fester Plan, klare Entscheidung.", "möchte": "Das klingt höflicher, aber weniger fest.", "muss": "Niemand zwingt ihn. Er hat sich selbst entschieden."}, "nochmal": true}, {"id": "wahlBox-6", "situation": "Pawel hat morgen einen Arzttermin. Er fragt Frau Haddad:", "text": "___ ich morgen eine Stunde früher gehen?", "optionen": ["Darf", "Muss", "Kann"], "richtig": ["Darf"], "geht": ["Kann"], "hinweise": {"Darf": "Pawel fragt um Erlaubnis.", "Kann": "Im Alltag sagt man das sehr oft.", "Muss": "„Muss ich früher gehen?“ heißt: Ist das nötig? Pawel will aber eine Erlaubnis.<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Haddad: „Nein, Sie müssen nicht. Bleiben Sie ruhig bis 17 Uhr.“ Pawel verpasst seinen Arzttermin.</span>"}, "nochmal": true}]);
+Lehrwerk.auswahl('paarA', [{"id": "paarA-1", "situation": "Die Besprechung ist nur für den Verkauf. Pawel arbeitet im Lager. Frau Melnyk sagt zu ihm:", "text": "", "optionen": ["Sie dürfen nicht zur Besprechung kommen.", "Sie müssen nicht zur Besprechung kommen."], "richtig": ["Sie müssen nicht zur Besprechung kommen."], "hinweise": {"Sie müssen nicht zur Besprechung kommen.": "Es ist nicht nötig. Pawel kann im Lager bleiben.", "Sie dürfen nicht zur Besprechung kommen.": "Das heißt: verboten.<span class=\"folge\">😬 <b>Was passiert dann?</b> Pawel ist drei Tage beleidigt und fragt jeden im Lager: „Was habe ich falsch gemacht?“</span>"}, "nochmal": true, "spalte": true}, {"id": "paarA-2", "situation": "Im Lager hängt ein Schild: Rauchen verboten.", "text": "", "optionen": ["Hier darf man nicht rauchen.", "Hier muss man nicht rauchen."], "richtig": ["Hier darf man nicht rauchen."], "hinweise": {"Hier darf man nicht rauchen.": "Es ist verboten.", "Hier muss man nicht rauchen.": "Das heißt nur: Niemand zwingt Sie zum Rauchen.<span class=\"folge\">😬 <b>Was passiert dann?</b> Pawel liest das Schild und ist erleichtert: „Zum Glück, ich rauche ja freiwillig.“ Und zündet sich eine an, direkt neben den Kartons.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarA-3", "situation": "Am Samstag ist Inventur. Wer hilft, bekommt am Montag frei. Nora fragt: „Muss ich am Samstag kommen?“ Frau Haddad antwortet:", "text": "", "optionen": ["Nein, Sie müssen nicht. Aber Sie können gern kommen.", "Nein, Sie dürfen nicht kommen."], "richtig": ["Nein, Sie müssen nicht. Aber Sie können gern kommen."], "hinweise": {"Nein, Sie müssen nicht. Aber Sie können gern kommen.": "Es ist nicht nötig, aber erlaubt.", "Nein, Sie dürfen nicht kommen.": "Das heißt: verboten.<span class=\"folge\">😬 <b>Was passiert dann?</b> Nora bleibt zu Hause. Frau Haddad zählt am Samstag allein 4.000 Schrauben.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarA-4", "situation": "Ein Anrufer fragt nach der Adresse eines Kunden. Die Kundendaten sind geheim. Petra sagt:", "text": "", "optionen": ["Das muss ich Ihnen leider nicht sagen.", "Das darf ich Ihnen leider nicht sagen."], "richtig": ["Das darf ich Ihnen leider nicht sagen."], "hinweise": {"Das darf ich Ihnen leider nicht sagen.": "Es ist nicht erlaubt. Freundlich und klar.", "Das muss ich Ihnen leider nicht sagen.": "Das klingt wie: Ich habe keine Lust.<span class=\"folge\">😬 <b>Was passiert dann?</b> Der Anrufer ist beleidigt und verlangt sofort Frau Melnyk.</span>"}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('paarB', [{"id": "paarB-1", "situation": "Frau Melnyk hat zu Nora gesagt: „Bestellen Sie bitte neues Papier.“ Pawel fragt Nora: „Warum bestellst du Papier?“ Nora:", "text": "", "optionen": ["Frau Melnyk hat gesagt, ich soll Papier bestellen.", "Ich muss Papier bestellen.", "Ich will Papier bestellen."], "richtig": ["Frau Melnyk hat gesagt, ich soll Papier bestellen."], "geht": ["Ich muss Papier bestellen."], "hinweise": {"Frau Melnyk hat gesagt, ich soll Papier bestellen.": "Ein Auftrag von Frau Melnyk.", "Ich muss Papier bestellen.": "Pawel weiß dann aber nicht, dass der Auftrag von Frau Melnyk kommt.", "Ich will Papier bestellen.": "Das klingt wie Noras eigene Idee.<span class=\"folge\">😬 <b>Was passiert dann?</b> Pawel: „Schon wieder Papier? Wir haben noch drei Kartons!“ Jetzt muss Nora sich verteidigen, für etwas, das Frau Melnyk wollte.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarB-2", "situation": "Es ist warm im Büro. Petra fragt den Besucher:", "text": "", "optionen": ["Muss ich das Fenster aufmachen?", "Soll ich das Fenster aufmachen?", "Darf ich das Fenster aufmachen?"], "richtig": ["Soll ich das Fenster aufmachen?"], "geht": ["Darf ich das Fenster aufmachen?"], "hinweise": {"Soll ich das Fenster aufmachen?": "Ein Angebot: Möchten Sie das? Ich mache es gern.", "Darf ich das Fenster aufmachen?": "Dann fragt Petra um Erlaubnis. Sie will dem Besucher aber etwas anbieten.", "Muss ich das Fenster aufmachen?": "Das klingt genervt, als wäre der Besucher lästig.<span class=\"folge\">😬 <b>Was passiert dann?</b> Der Besucher sagt: „Nein, nein, schon gut.“ Und schwitzt still weiter.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarB-3", "situation": "Die Ärztin hat zu Jonas gesagt: „Trinken Sie weniger Kaffee!“ Jonas erzählt:", "text": "", "optionen": ["Ich darf weniger Kaffee trinken.", "Ich soll weniger Kaffee trinken.", "Ich muss weniger Kaffee trinken."], "richtig": ["Ich soll weniger Kaffee trinken."], "geht": ["Ich muss weniger Kaffee trinken."], "hinweise": {"Ich soll weniger Kaffee trinken.": "Die Ärztin will das.", "Ich muss weniger Kaffee trinken.": "Mit „soll“ hört man aber: Das hat die Ärztin gesagt.", "Ich darf weniger Kaffee trinken.": "Das klingt, als wäre weniger Kaffee eine Erlaubnis, fast ein Geschenk.<span class=\"folge\">😬 <b>Was passiert dann?</b> Alle gratulieren Jonas. Er weiß nicht, warum.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarB-4", "situation": "Ohne Unterschrift gilt der Vertrag nicht.", "text": "", "optionen": ["Der Kunde muss unterschreiben.", "Der Kunde darf unterschreiben.", "Der Kunde soll unterschreiben."], "richtig": ["Der Kunde muss unterschreiben."], "geht": ["Der Kunde soll unterschreiben."], "hinweise": {"Der Kunde muss unterschreiben.": "Es ist nötig. Ohne Unterschrift geht es nicht.", "Der Kunde soll unterschreiben.": "Dann sagt man: Jemand will das.", "Der Kunde darf unterschreiben.": "Unterschreiben ist hier keine Erlaubnis, sondern eine Pflicht.<span class=\"folge\">😬 <b>Was passiert dann?</b> Der Kunde denkt: Ich darf, aber ich muss ja nicht. Er unterschreibt nicht, und der Vertrag gilt nicht.</span>"}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('paarC', [{"id": "paarC-1", "situation": "Ein Kunde ruft an. Er ist freundlich und sagt:", "text": "", "optionen": ["Ich will mit Herrn Becker sprechen.", "Ich möchte bitte mit Herrn Becker sprechen."], "richtig": ["Ich möchte bitte mit Herrn Becker sprechen."], "hinweise": {"Ich möchte bitte mit Herrn Becker sprechen.": "Höflich und klar.", "Ich will mit Herrn Becker sprechen.": "Das klingt fordernd, fast wie eine Beschwerde.<span class=\"folge\">😬 <b>Was passiert dann?</b> Petra stellt sofort durch und flüstert: „Vorsicht, der ist sauer!“ Herr Becker entschuldigt sich zehn Minuten lang. Dabei wollte der Kunde nur bestellen.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarC-2", "situation": "Petra bestellt in der Kantine:", "text": "", "optionen": ["Ich möchte einen Kaffee, bitte.", "Ich will einen Kaffee."], "richtig": ["Ich möchte einen Kaffee, bitte."], "hinweise": {"Ich möchte einen Kaffee, bitte.": "So bestellt man.", "Ich will einen Kaffee.": "Das klingt wie ein ungeduldiges Kind.<span class=\"folge\">😬 <b>Was passiert dann?</b> Die Kassiererin lächelt: „Und wie heißt das Zauberwort?“</span>"}, "nochmal": true, "spalte": true}, {"id": "paarC-3", "situation": "Jonas hat sich entschieden. Er sagt zu Frau Haddad:", "text": "", "optionen": ["Ich soll nächstes Jahr die Weiterbildung machen.", "Ich will nächstes Jahr die Weiterbildung machen.", "Ich möchte nächstes Jahr die Weiterbildung machen."], "richtig": ["Ich will nächstes Jahr die Weiterbildung machen."], "geht": ["Ich möchte nächstes Jahr die Weiterbildung machen."], "hinweise": {"Ich will nächstes Jahr die Weiterbildung machen.": "Fester Plan. Hier ist „will“ genau richtig.", "Ich möchte nächstes Jahr die Weiterbildung machen.": "Das klingt höflicher, aber weniger fest.", "Ich soll nächstes Jahr die Weiterbildung machen.": "Dann hätte jemand anders entschieden.<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Haddad: „Wer hat das gesagt? Davon weiß ich nichts.“ Und Jonas muss erklären, dass es seine eigene Idee war.</span>"}, "nochmal": true, "spalte": true}, {"id": "paarC-4", "situation": "Die Lieferung ist zum dritten Mal zu spät. Der Kunde ist sehr wütend. Er sagt:", "text": "", "optionen": ["Ich soll mit Ihrem Chef sprechen.", "Ich möchte bitte mit Ihrem Chef sprechen.", "Ich will jetzt sofort mit Ihrem Chef sprechen!"], "richtig": ["Ich will jetzt sofort mit Ihrem Chef sprechen!"], "geht": ["Ich möchte bitte mit Ihrem Chef sprechen."], "hinweise": {"Ich will jetzt sofort mit Ihrem Chef sprechen!": "So klingt ein wütender Kunde. Jetzt wissen Sie: Es brennt.", "Ich möchte bitte mit Ihrem Chef sprechen.": "Aber so klingt er gar nicht wütend.", "Ich soll mit Ihrem Chef sprechen.": "Niemand hat ihm einen Auftrag gegeben."}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('mixBox', [{"id": "mixBox-1", "situation": "Der Kunde kommt schon um acht Uhr.", "text": "", "optionen": ["Morgen müssen wir früher kommen.", "Morgen wir müssen früher kommen.", "Morgen müssen wir kommen früher."], "richtig": ["Morgen müssen wir früher kommen."], "hinweise": {"Morgen müssen wir früher kommen.": "Position 2: müssen. Ende: kommen.", "Morgen wir müssen früher kommen.": "„Morgen“ ist Position 1. Das Modalverb kommt direkt danach.", "Morgen müssen wir kommen früher.": "Das zweite Verb geht ganz ans Ende."}, "nochmal": true, "spalte": true}, {"id": "mixBox-2", "situation": "Pawel ist krank. Frau Melnyk sagt zu Jonas: „Räumen Sie bitte heute das Lager auf.“", "text": "", "optionen": ["Jonas soll heute das Lager aufräumen.", "Jonas muss heute das Lager aufräumen.", "Jonas soll heute das Lager auf räumen."], "richtig": ["Jonas soll heute das Lager aufräumen."], "geht": ["Jonas muss heute das Lager aufräumen."], "hinweise": {"Jonas soll heute das Lager aufräumen.": "Ein Auftrag von Frau Melnyk.", "Jonas muss heute das Lager aufräumen.": "Mit „soll“ hört man aber, dass Frau Melnyk es gesagt hat.", "Jonas soll heute das Lager auf räumen.": "„aufräumen“ bleibt am Ende ein Wort."}, "nochmal": true, "spalte": true}, {"id": "mixBox-3", "situation": "Ohne Sicherheitsschuhe ist die Arbeit im Lager verboten.", "text": "", "optionen": ["Ohne Sicherheitsschuhe kann man im Lager nicht arbeiten.", "Ohne Sicherheitsschuhe muss man im Lager nicht arbeiten.", "Ohne Sicherheitsschuhe darf man im Lager nicht arbeiten."], "richtig": ["Ohne Sicherheitsschuhe darf man im Lager nicht arbeiten."], "geht": ["Ohne Sicherheitsschuhe kann man im Lager nicht arbeiten."], "hinweise": {"Ohne Sicherheitsschuhe darf man im Lager nicht arbeiten.": "Verboten = nicht dürfen.", "Ohne Sicherheitsschuhe kann man im Lager nicht arbeiten.": "Aber „darf“ sagt klar: Es ist verboten.", "Ohne Sicherheitsschuhe muss man im Lager nicht arbeiten.": "Das heißt: Arbeiten ist nicht nötig.<span class=\"folge\">😬 <b>Was passiert dann?</b> Jonas aus dem Verkauf liest das, zieht die Schuhe aus und macht Pause.</span>"}, "nochmal": true, "spalte": true}, {"id": "mixBox-4", "situation": "Nora weiß es heute noch nicht. Morgen weiß sie es.", "text": "", "optionen": ["Ich kann morgen Ihnen Bescheid geben.", "Ich kann Ihnen morgen Bescheid geben.", "Ich kann Ihnen morgen geben Bescheid."], "richtig": ["Ich kann Ihnen morgen Bescheid geben."], "geht": ["Ich kann morgen Ihnen Bescheid geben."], "hinweise": {"Ich kann Ihnen morgen Bescheid geben.": "Ihnen vor morgen, Bescheid geben am Ende.", "Ich kann morgen Ihnen Bescheid geben.": "So klingt „Ihnen“ betont. Normal ist: Ihnen morgen.", "Ich kann Ihnen morgen geben Bescheid.": "„Bescheid geben“ bleibt zusammen am Ende."}, "nochmal": true, "spalte": true}, {"id": "mixBox-5", "situation": "Die Kisten sind schwer. Nora fragt Pawel:", "text": "", "optionen": ["Soll ich dir helfen?", "Kann ich dir helfen?", "Muss ich dir helfen?"], "richtig": ["Soll ich dir helfen?", "Kann ich dir helfen?"], "hinweise": {"Soll ich dir helfen?": "Ein Angebot.", "Kann ich dir helfen?": "Auch ein Angebot. Beides ist ganz normal.", "Muss ich dir helfen?": "Das klingt genervt: Ist das wirklich nötig?<span class=\"folge\">😬 <b>Was passiert dann?</b> Pawel trägt die Kisten allein. Und erzählt es in der Mittagspause allen.</span>"}, "nochmal": true, "spalte": true}, {"id": "mixBox-6", "situation": "Am Telefon. Der Anrufer ist freundlich.", "text": "", "optionen": ["Ich möchte gern einen Termin vereinbaren.", "Ich will einen Termin vereinbaren.", "Ich möchte gern einen Termin vereinbaren mit Ihnen."], "richtig": ["Ich möchte gern einen Termin vereinbaren."], "geht": ["Ich möchte gern einen Termin vereinbaren mit Ihnen."], "hinweise": {"Ich möchte gern einen Termin vereinbaren.": "Höflicher Wunsch.", "Ich will einen Termin vereinbaren.": "Am Telefon klingt das zu hart.<span class=\"folge\">😬 <b>Was passiert dann?</b> Petra holt vorsichtshalber Frau Melnyk ans Telefon.</span>", "Ich möchte gern einen Termin vereinbaren mit Ihnen.": "Im Gespräch hört man das. Besser: mit Ihnen einen Termin vereinbaren."}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('fPerson', [{"id": "fPerson-1", "situation": "Frau Melnyk zu Jonas: „Sie müssen heute das Lager aufräumen.“ Jonas zu Pawel: „Wir müssen heute das Lager aufräumen.“ Pawel: „Moment mal!“", "text": "Was hat Jonas geändert?", "optionen": ["Was aufgeräumt wird.", "Wer arbeiten muss.", "Wann aufgeräumt wird."], "richtig": ["Wer arbeiten muss."], "hinweise": {"Wer arbeiten muss.": "Genau. Aus Jonas allein werden Jonas und Pawel.", "Wann aufgeräumt wird.": "Beide sagen heute.", "Was aufgeräumt wird.": "Es geht beide Male um das Lager."}, "nochmal": true, "spalte": true}, {"id": "fPerson-2", "situation": "Jonas allein hat den Auftrag. Er korrigiert sich.", "text": "Ich ___ heute das Lager aufräumen.", "optionen": ["müssen", "muss", "musst"], "richtig": ["muss"], "hinweise": {"muss": "Ich muss. Pawel kann wieder an seine Arbeit gehen.", "müssen": "„müssen“ passt zu wir, nicht zu ich.", "musst": "„musst“ passt zu du."}, "nochmal": true, "spalte": true}, {"id": "fPerson-3", "situation": "Frau Melnyk zu Nora: „Wir müssen die Unterlagen prüfen.“ Nora zu Frau Melnyk: „Sie müssen die Unterlagen prüfen.“", "text": "Wer ist in Noras Satz plötzlich nicht mehr dabei?", "optionen": ["Nora.", "Frau Melnyk.", "Beide."], "richtig": ["Nora."], "hinweise": {"Nora.": "Wir = beide. Sie = hier nur Frau Melnyk.", "Frau Melnyk.": "Nora spricht Frau Melnyk mit Sie an.", "Beide.": "Frau Melnyk soll immer noch prüfen."}, "nochmal": true, "spalte": true}, {"id": "fPerson-4", "situation": "Nora möchte sagen, dass beide die Unterlagen prüfen müssen.", "text": "Wir ___ die Unterlagen prüfen.", "optionen": ["müsst", "müssen", "muss"], "richtig": ["müssen"], "hinweise": {"müssen": "Wir müssen. Jetzt ist die Arbeit wieder gerecht verteilt.", "muss": "„muss“ passt zu ich oder er/sie.", "müsst": "„müsst“ passt zu ihr."}, "nochmal": true, "spalte": true}, {"id": "fPerson-5", "situation": "Finn fragt Petra: „Darf ich die Namensschilder holen?“ Petra erlaubt es. Finn erzählt es Nora.", "text": "Was sagt Finn, wenn er von sich selbst spricht?", "optionen": ["Wir dürfen die Namensschilder holen.", "Du darfst die Namensschilder holen.", "Ich darf die Namensschilder holen."], "richtig": ["Ich darf die Namensschilder holen."], "hinweise": {"Ich darf die Namensschilder holen.": "Finn hat die Erlaubnis.", "Du darfst die Namensschilder holen.": "Jetzt hätte Nora die Erlaubnis.", "Wir dürfen die Namensschilder holen.": "Petra hat nur Finn die Erlaubnis gegeben."}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('fEntdecken', [{"id": "fEntdecken-1", "situation": "müssen", "text": "Pawel ___ heute länger bleiben.", "optionen": ["musst", "müsst", "muss"], "richtig": ["muss"], "hinweise": {"muss": "Pawel = er. Er muss.", "musst": "„musst“ gehört zu du.", "müsst": "„müsst“ gehört zu ihr."}, "nochmal": true, "spalte": true}, {"id": "fEntdecken-2", "situation": "können", "text": "Ich ___ den Drucker reparieren.", "optionen": ["kann", "kannst", "können"], "richtig": ["kann"], "hinweise": {"kann": "Ich kann. Kein -t, kein -st.", "kannst": "„kannst“ gehört zu du.", "können": "„können“ gehört zu wir, sie oder Sie."}, "nochmal": true, "spalte": true}, {"id": "fEntdecken-3", "situation": "dürfen", "text": "Petra ___ hier parken.", "optionen": ["darfst", "darf", "dürft"], "richtig": ["darf"], "hinweise": {"darf": "Petra = sie. Sie darf.", "darfst": "„darfst“ gehört zu du.", "dürft": "„dürft“ gehört zu ihr."}, "nochmal": true, "spalte": true}, {"id": "fEntdecken-4", "situation": "Vergleichen Sie: ich muss – er muss; ich kann – er kann; ich darf – sie darf.", "text": "Was fällt Ihnen auf?", "optionen": ["Bei ich steht immer ein -e.", "Ich und er/sie haben dieselbe Form.", "Er/sie bekommt immer ein -t."], "richtig": ["Ich und er/sie haben dieselbe Form."], "hinweise": {"Ich und er/sie haben dieselbe Form.": "Genau. Jetzt kommt die Übersicht.", "Er/sie bekommt immer ein -t.": "Sehen Sie sich muss, kann und darf an.", "Bei ich steht immer ein -e.": "Bei muss, kann und darf gibt es kein -e."}, "nochmal": true, "spalte": true}], { aufdecken: 'fRegel' });
+Lehrwerk.auswahl('fIhr', [{"id": "fIhr-1", "situation": "Nora zu Pawel und Finn (müssen):", "text": "Ihr ___ sofort aufräumen!", "optionen": ["müsst", "musst", "muss"], "richtig": ["müsst"], "hinweise": {"müsst": "Beide müssen ran. Finn kommt diesmal nicht davon.", "muss": "Finn: „Wer, ich? Oder Pawel?“ Bei ihr heißt es müsst.", "musst": "„musst“ passt zu einer Person: du. Nora meint aber beide."}, "nochmal": true}, {"id": "fIhr-2", "situation": "Petra zu Nora und Pawel (können):", "text": "Ihr ___ mir bestimmt helfen.", "optionen": ["kann", "könnt", "kannst"], "richtig": ["könnt"], "hinweise": {"könnt": "Petra spricht mit beiden.", "kann": "„kann“ passt zu ich oder er/sie.", "kannst": "„kannst“ passt zu du."}, "nochmal": true}, {"id": "fIhr-3", "situation": "Nora zu Pawel und Finn (dürfen):", "text": "Ihr ___ jetzt Pause machen.", "optionen": ["dürfen", "dürft", "darf"], "richtig": ["dürft"], "hinweise": {"dürft": "Beide dürfen Pause machen.", "darf": "„darf“ passt zu ich oder er/sie.", "dürfen": "„dürfen“ passt zu wir, sie oder Sie."}, "nochmal": true}], { aufdecken: 'fIhrRegel' });
+Lehrwerk.auswahl('fDetektiv', [{"id": "fDetektiv-1", "situation": "Jonas hat große Pläne. (wollen)", "text": "Er ___ dieses Jahr drei Sprachen lernen.", "optionen": ["will", "wollt", "willst"], "richtig": ["will"], "hinweise": {"will": "Er will. Hoffentlich hat er auch Zeit.", "willst": "„willst“ gehört zu du.", "wollt": "„wollt“ gehört zu ihr."}, "nochmal": true}, {"id": "fDetektiv-2", "situation": "Nora gibt Pawel einen Auftrag von Frau Melnyk weiter (sollen):", "text": "Du ___ die Kisten zählen.", "optionen": ["sollt", "soll", "sollst"], "richtig": ["sollst"], "hinweise": {"sollst": "Du sollst. Pawel bekommt die Aufgabe.", "soll": "„soll“ gehört zu ich oder er/sie.", "sollt": "„sollt“ gehört zu ihr."}, "nochmal": true}, {"id": "fDetektiv-3", "situation": "Finn am Empfang (möchten):", "text": "Ich ___ bitte ein Namensschild haben.", "optionen": ["möchtet", "möchtest", "möchte"], "richtig": ["möchte"], "hinweise": {"möchte": "Ich möchte. Finn bekommt sein Schild.", "möchtest": "„möchtest“ gehört zu du.", "möchtet": "„möchtet“ gehört zu ihr."}, "nochmal": true}, {"id": "fDetektiv-4", "situation": "Petra zu einem Besucher (können):", "text": "Sie ___ hier warten.", "optionen": ["kann", "kannst", "können"], "richtig": ["können"], "hinweise": {"können": "Das höfliche Sie hat die Form können.", "kann": "„kann“ passt zu ich oder er/sie.", "kannst": "„kannst“ passt zu du."}, "nochmal": true}, {"id": "fDetektiv-5", "situation": "Nora und Jonas (müssen):", "text": "Die beiden ___ zur Besprechung kommen.", "optionen": ["muss", "müssen", "müsst"], "richtig": ["müssen"], "hinweise": {"müssen": "Die beiden = sie (Plural). Sie müssen.", "muss": "„muss“ passt zu einer Person.", "müsst": "„müsst“ passt zu ihr, wenn man beide direkt anspricht."}, "nochmal": true}, {"id": "fDetektiv-6", "situation": "Petra zu sich selbst (dürfen):", "text": "Ich ___ die Kundendaten nicht weitergeben.", "optionen": ["dürfen", "darfst", "darf"], "richtig": ["darf"], "hinweise": {"darf": "Ich darf. Die Daten bleiben geheim.", "darfst": "„darfst“ gehört zu du.", "dürfen": "„dürfen“ passt zu wir, sie oder Sie."}, "nochmal": true}]);
+Lehrwerk.auswahl('fWechsel', [{"id": "fWechsel-1", "situation": "Ich muss die Rechnung prüfen. → Frau Seidel (Nora)", "text": "Welche Sätze passen?", "optionen": ["Sie muss die Rechnung prüfen.", "Frau Seidel müsst die Rechnung prüfen.", "Frau Seidel muss die Rechnung prüfen."], "richtig": ["Frau Seidel muss die Rechnung prüfen.", "Sie muss die Rechnung prüfen."], "hinweise": {"Frau Seidel muss die Rechnung prüfen.": "Frau Seidel = sie. Sie muss.", "Sie muss die Rechnung prüfen.": "Genau, wenn klar ist, dass wir Frau Seidel meinen.", "Frau Seidel müsst die Rechnung prüfen.": "„müsst“ gehört zu ihr."}, "nochmal": true, "spalte": true}, {"id": "fWechsel-2", "situation": "Petra kann den Besucher begrüßen. → Petra und Nora", "text": "Welche Sätze passen?", "optionen": ["Petra und Nora kann den Besucher begrüßen.", "Petra und Nora können den Besucher begrüßen.", "Sie können den Besucher begrüßen."], "richtig": ["Petra und Nora können den Besucher begrüßen.", "Sie können den Besucher begrüßen."], "hinweise": {"Petra und Nora können den Besucher begrüßen.": "Zwei Personen: sie können.", "Sie können den Besucher begrüßen.": "„Sie“ steht hier für Petra und Nora.", "Petra und Nora kann den Besucher begrüßen.": "Zwei Personen brauchen können."}, "nochmal": true, "spalte": true}, {"id": "fWechsel-3", "situation": "Jonas will den Kaffee holen. → du", "text": "Welcher Satz passt?", "optionen": ["Du will den Kaffee holen.", "Du willst den Kaffee holen.", "Du wollt den Kaffee holen."], "richtig": ["Du willst den Kaffee holen."], "hinweise": {"Du willst den Kaffee holen.": "Du willst. Jetzt ist es dein Plan.", "Du will den Kaffee holen.": "Bei du brauchen wir willst.", "Du wollt den Kaffee holen.": "„wollt“ gehört zu ihr."}, "nochmal": true, "spalte": true}, {"id": "fWechsel-4", "situation": "Ich darf den Raum benutzen. → wir", "text": "Welcher Satz passt?", "optionen": ["Wir dürfen den Raum benutzen.", "Wir dürft den Raum benutzen.", "Wir darf den Raum benutzen."], "richtig": ["Wir dürfen den Raum benutzen."], "hinweise": {"Wir dürfen den Raum benutzen.": "Wir dürfen. Jetzt gilt die Erlaubnis für alle.", "Wir darf den Raum benutzen.": "„darf“ passt zu ich oder er/sie.", "Wir dürft den Raum benutzen.": "„dürft“ gehört zu ihr."}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('fMix', [{"id": "fMix-1", "situation": "Der Drucker ist kaputt. Nora hat keine Möglichkeit, die Rechnung auszudrucken.", "text": "", "optionen": ["Heute kann Nora die Rechnung nicht ausdrucken.", "Heute Nora kann die Rechnung nicht ausdrucken.", "Heute darf Nora die Rechnung nicht ausdrucken."], "richtig": ["Heute kann Nora die Rechnung nicht ausdrucken."], "hinweise": {"Heute kann Nora die Rechnung nicht ausdrucken.": "Keine Möglichkeit = nicht können. Position 2: kann.", "Heute Nora kann die Rechnung nicht ausdrucken.": "Stellung: Heute besetzt Position 1.", "Heute darf Nora die Rechnung nicht ausdrucken.": "Bedeutung: Niemand verbietet es."}, "nochmal": true, "spalte": true}, {"id": "fMix-2", "situation": "Frau Melnyk sagt zu Pawel: „Die Teilnahme morgen ist freiwillig.“", "text": "", "optionen": ["Pawel muss morgen nicht kommen.", "Pawel darf morgen nicht kommen.", "Pawel müsst morgen nicht kommen."], "richtig": ["Pawel muss morgen nicht kommen."], "hinweise": {"Pawel muss morgen nicht kommen.": "Nicht müssen = freiwillig.", "Pawel darf morgen nicht kommen.": "Bedeutung: Das wäre ein Verbot.", "Pawel müsst morgen nicht kommen.": "Form: Pawel = er, also muss."}, "nochmal": true, "spalte": true}, {"id": "fMix-3", "situation": "Nora spricht mit Pawel und Finn. Frau Melnyk hat beiden den Auftrag gegeben, die Namensschilder zu holen.", "text": "", "optionen": ["Ihr soll die Namensschilder holen.", "Ihr sollt die Namensschilder holen.", "Ihr müsst die Namensschilder holen."], "richtig": ["Ihr sollt die Namensschilder holen."], "geht": ["Ihr müsst die Namensschilder holen."], "hinweise": {"Ihr sollt die Namensschilder holen.": "Auftrag = sollen; ihr sollt.", "Ihr müsst die Namensschilder holen.": "Das kann ebenfalls einen Auftrag ausdrücken, betont aber die Notwendigkeit.", "Ihr soll die Namensschilder holen.": "Form: ihr sollt."}, "nochmal": true, "spalte": true}, {"id": "fMix-4", "situation": "Ein freundlicher Besucher bestellt bei Petra einen Kaffee.", "text": "", "optionen": ["Ich möchte bitte haben einen Kaffee.", "Ich möchte bitte einen Kaffee haben.", "Ich möchtest bitte einen Kaffee haben."], "richtig": ["Ich möchte bitte einen Kaffee haben."], "hinweise": {"Ich möchte bitte einen Kaffee haben.": "Höflicher Wunsch, richtige Form und Stellung.", "Ich möchte bitte haben einen Kaffee.": "Stellung: haben gehört ans Ende.", "Ich möchtest bitte einen Kaffee haben.": "Form: ich möchte."}, "nochmal": true, "spalte": true}, {"id": "fMix-5", "situation": "Nora kann dem Kunden erst morgen antworten.", "text": "", "optionen": ["Morgen können sie dem Kunden Bescheid geben.", "Morgen sie kann dem Kunden Bescheid geben.", "Morgen kann sie dem Kunden Bescheid geben."], "richtig": ["Morgen kann sie dem Kunden Bescheid geben."], "hinweise": {"Morgen kann sie dem Kunden Bescheid geben.": "Position 2: kann. Ende: Bescheid geben.", "Morgen können sie dem Kunden Bescheid geben.": "Form: Nora allein = sie kann.", "Morgen sie kann dem Kunden Bescheid geben.": "Stellung: Morgen steht schon auf Position 1."}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('hDu', [{"id": "hDu-1", "situation": "Pawel trägt Kisten ins Lager. Nora braucht den Schlüssel für den Schrank. Sie sagt:", "text": "", "optionen": ["Pawel, gib mir den Schlüssel!", "Pawel, könntest du mir eventuell vielleicht bitte den Schlüssel geben?", "Pawel, kannst du mir kurz den Schlüssel geben?"], "richtig": ["Pawel, kannst du mir kurz den Schlüssel geben?"], "geht": ["Pawel, könntest du mir eventuell vielleicht bitte den Schlüssel geben?"], "hinweise": {"Pawel, kannst du mir kurz den Schlüssel geben?": "Freundlich und normal unter Kollegen.", "Pawel, könntest du mir eventuell vielleicht bitte den Schlüssel geben?": "Die Form stimmt. Aber so viel Höflichkeit klingt unter Kollegen fast ironisch. Pawel schaut misstrauisch.", "Pawel, gib mir den Schlüssel!": "Das ist ein Befehl.<span class=\"folge\">😬 <b>Was passiert dann?</b> Pawel gibt ihr den Schlüssel. Danach spricht er bis Freitag nur noch mit dem Gabelstapler.</span>"}, "nochmal": true, "spalte": true}, {"id": "hDu-2", "situation": "Finn sitzt neben Frau Lenz am Empfang. Der Drucker zeigt einen Fehler. Finn fragt:", "text": "", "optionen": ["Du musst mir helfen!", "Hilfst du mir?", "Kannst du mir bitte helfen?"], "richtig": ["Kannst du mir bitte helfen?"], "geht": ["Hilfst du mir?"], "hinweise": {"Kannst du mir bitte helfen?": "Freundlich, mit „bitte“.", "Hilfst du mir?": "Das geht. Es klingt aber etwas knapp. Mit „Kannst du … bitte“ ist es freundlicher.", "Du musst mir helfen!": "„müssen“ klingt hier nach Notfall.<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Lenz springt auf und ruft: „Brennt es?“ Es war nur ein Papierstau.</span>"}, "nochmal": true, "spalte": true}, {"id": "hDu-3", "situation": "Jonas hat morgen eine Präsentation. Nora hat die Folien. Jonas fragt:", "text": "", "optionen": ["Schick mir die Folien.", "Könntest du mir bitte die Folien schicken?", "Kannst du mir bitte die Folien schicken?"], "richtig": ["Könntest du mir bitte die Folien schicken?", "Kannst du mir bitte die Folien schicken?"], "hinweise": {"Könntest du mir bitte die Folien schicken?": "Sehr höflich.", "Kannst du mir bitte die Folien schicken?": "Freundlich. Unter Kollegen ganz normal.", "Schick mir die Folien.": "Ohne Frage und ohne „bitte“ ist das ein Befehl.<span class=\"folge\">😬 <b>Was passiert dann?</b> Nora schickt die Folien. Alle 87. Einzeln.</span>"}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('hSie', [{"id": "hSie-1", "situation": "Ein Besucher steht am Empfang. Petra braucht seinen Namen. Sie sagt:", "text": "", "optionen": ["Können Sie mir bitte Ihren Namen sagen?", "Sagen Sie mir Ihren Namen!", "Könnten Sie mir bitte Ihren Namen sagen?"], "richtig": ["Können Sie mir bitte Ihren Namen sagen?", "Könnten Sie mir bitte Ihren Namen sagen?"], "hinweise": {"Können Sie mir bitte Ihren Namen sagen?": "Höflich und klar.", "Könnten Sie mir bitte Ihren Namen sagen?": "Sehr höflich. Auch sehr gut.", "Sagen Sie mir Ihren Namen!": "Das klingt wie bei der Polizei.<span class=\"folge\">😬 <b>Was passiert dann?</b> Der Besucher sagt seinen Namen. Dann fragt er nach dem Beschwerdeformular.</span>"}, "nochmal": true, "spalte": true}, {"id": "hSie-2", "situation": "Frau Melnyk hat viel Stress. Nora braucht noch eine Unterschrift. Sie sagt:", "text": "", "optionen": ["Könnten Sie das bitte noch unterschreiben?", "Können Sie das bitte noch unterschreiben?", "Sie müssen das unterschreiben."], "richtig": ["Könnten Sie das bitte noch unterschreiben?"], "geht": ["Können Sie das bitte noch unterschreiben?"], "hinweise": {"Könnten Sie das bitte noch unterschreiben?": "Sehr höflich. Bei der Chefin im Stress genau richtig.", "Können Sie das bitte noch unterschreiben?": "Das ist auch höflich. „Könnten“ ist aber noch etwas weicher.", "Sie müssen das unterschreiben.": "Das stimmt vielleicht. Aber es klingt wie ein Befehl an die Chefin.<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Melnyk unterschreibt. Eine Woche lang fragt sie bei jedem Papier: „Muss ich das auch?“</span>"}, "nochmal": true, "spalte": true}, {"id": "hSie-3", "situation": "Herr Sommer von Brandt Verpackungen ruft an. Er spricht sehr schnell. Petra versteht nichts. Sie sagt:", "text": "", "optionen": ["Können Sie bitte langsam?", "Sprechen Sie langsam!", "Könnten Sie das bitte noch einmal langsam sagen?"], "richtig": ["Könnten Sie das bitte noch einmal langsam sagen?"], "hinweise": {"Könnten Sie das bitte noch einmal langsam sagen?": "Höflich. So fragt man am Telefon nach.", "Sprechen Sie langsam!": "Das ist ein Befehl.<span class=\"folge\">😬 <b>Was passiert dann?</b> Herr Sommer spricht jetzt sehr langsam. Und sehr laut. Und sehr beleidigt.</span>", "Können Sie bitte langsam?": "Hier fehlt das zweite Verb. Richtig: Können Sie bitte langsamer sprechen?"}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('hDarf', [{"id": "hDarf-1", "situation": "Finn hat seinen ersten Tag am Empfang. Er möchte das Telefon benutzen. Er fragt Frau Lenz:", "text": "", "optionen": ["Muss ich das Telefon benutzen?", "Kann ich das Telefon benutzen?", "Darf ich das Telefon benutzen?"], "richtig": ["Darf ich das Telefon benutzen?"], "geht": ["Kann ich das Telefon benutzen?"], "hinweise": {"Darf ich das Telefon benutzen?": "Finn fragt um Erlaubnis.", "Kann ich das Telefon benutzen?": "Im Alltag sagt man das oft. Mit „darf“ fragt Finn aber klar um Erlaubnis.", "Muss ich das Telefon benutzen?": "Das heißt: Ist das meine Pflicht?<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Lenz: „Na ja … du sitzt am Empfang. Eigentlich schon.“ Finn schaut das Telefon an wie einen Tiger.</span>"}, "nochmal": true, "spalte": true}, {"id": "hDarf-2", "situation": "Nora ist bei einem Kunden. Im Büro ist es sehr warm. Nora möchte frische Luft. Sie fragt:", "text": "", "optionen": ["Ich will das Fenster aufmachen.", "Muss ich das Fenster aufmachen?", "Darf ich das Fenster aufmachen?"], "richtig": ["Darf ich das Fenster aufmachen?"], "hinweise": {"Darf ich das Fenster aufmachen?": "Nora ist Gast. Sie fragt um Erlaubnis.", "Ich will das Fenster aufmachen.": "Das ist keine Frage, das ist ein Plan.<span class=\"folge\">😬 <b>Was passiert dann?</b> Der Kunde macht das Fenster selbst auf. Den Vertrag unterschreibt er lieber nächste Woche.</span>", "Muss ich das Fenster aufmachen?": "Das heißt: Ist das meine Pflicht? Aber Nora möchte frische Luft."}, "nochmal": true, "spalte": true}, {"id": "hDarf-3", "situation": "Ein Besucher wartet am Empfang. Petra möchte ihm etwas anbieten. Sie fragt:", "text": "", "optionen": ["Darf ich Ihnen einen Kaffee bringen?", "Wollen Sie Kaffee?", "Möchten Sie einen Kaffee?"], "richtig": ["Darf ich Ihnen einen Kaffee bringen?", "Möchten Sie einen Kaffee?"], "geht": ["Wollen Sie Kaffee?"], "hinweise": {"Darf ich Ihnen einen Kaffee bringen?": "Ein freundliches Angebot.", "Möchten Sie einen Kaffee?": "Auch sehr höflich.", "Wollen Sie Kaffee?": "Im Alltag hört man das. Am Empfang klingt „Möchten Sie …?“ oder „Darf ich …?“ aber freundlicher."}, "nochmal": true, "spalte": true}, {"id": "hDarf-4", "situation": "Finn hat eine Frage an Frau Melnyk. Er siezt sie. Sie telefoniert gerade. Jetzt ist sie fertig. Finn sagt:", "text": "", "optionen": ["Ich muss Sie etwas fragen.", "Kann ich Sie kurz etwas fragen?", "Darf ich Sie kurz etwas fragen?"], "richtig": ["Darf ich Sie kurz etwas fragen?"], "geht": ["Kann ich Sie kurz etwas fragen?"], "hinweise": {"Darf ich Sie kurz etwas fragen?": "Höflich. Finn fragt, ob er stören darf.", "Kann ich Sie kurz etwas fragen?": "Das geht auch. „Darf ich“ ist bei der Chefin noch etwas höflicher.", "Ich muss Sie etwas fragen.": "Das klingt dringend.<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Melnyk legt erschrocken den Hörer weg: „Was ist passiert?“ Finn wollte nur wissen, wo die Kaffeetassen sind.</span>"}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('hBecker1', [{"id": "hBecker1-1", "situation": "Lesen Sie Petras Zettel noch einmal.", "text": "Wer möchte, dass Frau Melnyk anruft?", "optionen": ["Petra. Sie möchte telefonieren.", "Frau Melnyk. Sie hat Lust zu telefonieren.", "Herr Becker. Er möchte einen Rückruf."], "richtig": ["Herr Becker. Er möchte einen Rückruf."], "hinweise": {"Herr Becker. Er möchte einen Rückruf.": "Genau. „Sie möchten bitte …“ ist hier sein Wunsch, nicht der Wunsch von Frau Melnyk.", "Frau Melnyk. Sie hat Lust zu telefonieren.": "Das ist die Becker-Falle!<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Melnyk liest den Zettel: „Ich möchte? Ich möchte gar nichts.“ Sie legt den Zettel weg. Jonas wartet in Köln bis zum Abend.</span>", "Petra. Sie möchte telefonieren.": "Petra schreibt nur die Nachricht. Sie ist die Botin."}, "nochmal": true, "spalte": true}], { aufdecken: 'hBeckerRegel' });
+Lehrwerk.auswahl('hBecker2', [{"id": "hBecker2-1", "situation": "Frau Haddad ist nicht im Büro. Petra sagt am Telefon zu einem Kunden:", "text": "„Frau Haddad lässt ausrichten: Sie möchten bitte morgen noch einmal anrufen.“", "optionen": ["Petra möchte morgen anrufen.", "Frau Haddad möchte, dass der Kunde morgen anruft.", "Der Kunde hat Lust, morgen anzurufen."], "richtig": ["Frau Haddad möchte, dass der Kunde morgen anruft."], "hinweise": {"Frau Haddad möchte, dass der Kunde morgen anruft.": "Genau. Es ist Frau Haddads Bitte.", "Der Kunde hat Lust, morgen anzurufen.": "Das ist die Becker-Falle. Der Kunde wird gebeten.", "Petra möchte morgen anrufen.": "Petra gibt nur die Nachricht weiter."}, "nochmal": true, "spalte": true}, {"id": "hBecker2-2", "situation": "Frau Melnyk sagt zu Petra: „Herr Sommer soll mich bitte zurückrufen.“ Petra schreibt Herrn Sommer eine E-Mail.", "text": "Was schreibt Petra?", "optionen": ["Sie wollen Frau Melnyk zurückrufen.", "Sie sollen Frau Melnyk zurückrufen.", "Sie möchten bitte Frau Melnyk zurückrufen."], "richtig": ["Sie möchten bitte Frau Melnyk zurückrufen."], "geht": ["Sie sollen Frau Melnyk zurückrufen."], "hinweise": {"Sie möchten bitte Frau Melnyk zurückrufen.": "Höflich. Der Kunde versteht: Frau Melnyk bittet darum.", "Sie sollen Frau Melnyk zurückrufen.": "Das ist richtig. Für einen Kunden klingt es aber etwas direkt.", "Sie wollen Frau Melnyk zurückrufen.": "„wollen“ ist der eigene Plan von Herrn Sommer.<span class=\"folge\">😬 <b>Was passiert dann?</b> Herr Sommer antwortet: „Will ich das? Davon weiß ich nichts.“</span>"}, "nochmal": true, "spalte": true}, {"id": "hBecker2-3", "situation": "Nora findet einen Zettel auf ihrem Tisch:", "text": "„Nora, Pawel hat angerufen. Du möchtest bitte ins Lager kommen.“", "optionen": ["Pawel möchte ins Lager kommen.", "Nora hat Lust, ins Lager zu gehen.", "Pawel möchte, dass Nora ins Lager kommt."], "richtig": ["Pawel möchte, dass Nora ins Lager kommt."], "hinweise": {"Pawel möchte, dass Nora ins Lager kommt.": "Genau. Auch mit „du“ gibt es die Becker-Falle.", "Nora hat Lust, ins Lager zu gehen.": "Nora wird gebeten. Es ist Pawels Wunsch.", "Pawel möchte ins Lager kommen.": "Pawel ist schon im Lager. Er möchte, dass Nora kommt."}, "nochmal": true, "spalte": true}]);
+Lehrwerk.auswahl('hMix', [{"id": "hMix-1", "situation": "Ein Kunde ruft an. Petra versteht den Namen nicht.", "text": "", "optionen": ["Buchstabieren Sie!", "Könnten Sie bitte buchstabieren Ihren Namen?", "Könnten Sie Ihren Namen bitte buchstabieren?"], "richtig": ["Könnten Sie Ihren Namen bitte buchstabieren?"], "hinweise": {"Könnten Sie Ihren Namen bitte buchstabieren?": "Höflich, und das zweite Verb steht am Ende.", "Könnten Sie bitte buchstabieren Ihren Namen?": "Die Höflichkeit stimmt. Aber „buchstabieren“ gehört ans Ende.", "Buchstabieren Sie!": "Das ist ein Befehl. Der Kunde ist dann vielleicht beleidigt."}, "nochmal": true, "spalte": true}, {"id": "hMix-2", "situation": "Finn möchte früher gehen. Er hat einen Arzttermin. Er fragt Frau Lenz:", "text": "", "optionen": ["Darf ich heute eine Stunde früher gehen?", "Muss ich heute eine Stunde früher gehen?", "Kann ich heute eine Stunde früher gehen?"], "richtig": ["Darf ich heute eine Stunde früher gehen?"], "geht": ["Kann ich heute eine Stunde früher gehen?"], "hinweise": {"Darf ich heute eine Stunde früher gehen?": "Finn fragt um Erlaubnis.", "Muss ich heute eine Stunde früher gehen?": "Das heißt: Ist das meine Pflicht?<span class=\"folge\">😬 <b>Was passiert dann?</b> Frau Lenz: „Nein, natürlich nicht!“ Finn bleibt. Der Arzttermin auch, aber ohne Finn.</span>", "Kann ich heute eine Stunde früher gehen?": "Im Alltag sagt man das oft. Mit „darf“ fragt Finn aber klar um Erlaubnis."}, "nochmal": true, "spalte": true}, {"id": "hMix-3", "situation": "Auf Noras Tisch liegt ein Zettel: „Herr Brückner hat angerufen. Sie möchten ihn bitte zurückrufen.“", "text": "Was macht Nora?", "optionen": ["Sie ruft Herrn Brückner zurück.", "Sie wartet, bis Herr Brückner noch einmal anruft.", "Nichts. Sie hat keine Lust."], "richtig": ["Sie ruft Herrn Brückner zurück."], "hinweise": {"Sie ruft Herrn Brückner zurück.": "Herr Brückner möchte das.", "Nichts. Sie hat keine Lust.": "Becker-Falle! „Sie möchten“ ist hier nicht Noras Wunsch, sondern Herrn Brückners Bitte.", "Sie wartet, bis Herr Brückner noch einmal anruft.": "Herr Brückner wartet auf ihren Anruf."}, "nochmal": true, "spalte": true}, {"id": "hMix-4", "situation": "Pawel und Nora duzen sich. Nora braucht Hilfe.", "text": "", "optionen": ["Kannst du mir bitte?", "Können Sie mir bitte helfen?", "Kannst du mir bitte helfen?"], "richtig": ["Kannst du mir bitte helfen?"], "geht": ["Können Sie mir bitte helfen?"], "hinweise": {"Kannst du mir bitte helfen?": "Freundlich und richtig.", "Können Sie mir bitte helfen?": "Höflich, aber Pawel und Nora duzen sich. Pawel denkt: Ist sie sauer auf mich?", "Kannst du mir bitte?": "Das zweite Verb fehlt: Kannst du mir bitte helfen?"}, "nochmal": true, "spalte": true}]);
+Lehrwerk.lueckenklick('slotA', {"frage": "Wohin kommt", "aufgaben": [{"id": "slotA-1", "einsetzen": "anrufen", "woerter": ["Ich", "muss", "Pawel", "heute"], "ende": ".", "richtig": [4], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende.", "erklaerung": "Ich muss Pawel heute anrufen."}, {"id": "slotA-2", "einsetzen": "bestellen", "woerter": ["Nora", "soll", "heute", "neues Papier"], "ende": ".", "richtig": [4], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende.", "erklaerung": "Nora soll heute neues Papier bestellen."}, {"id": "slotA-3", "einsetzen": "Bescheid geben", "woerter": ["Ich", "kann", "Ihnen", "morgen"], "ende": ".", "richtig": [4], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende. „Bescheid geben“ bleibt zusammen.", "erklaerung": "Ich kann Ihnen morgen Bescheid geben."}, {"id": "slotA-4", "einsetzen": "aufräumen", "woerter": ["Pawel", "muss", "das Lager", "bis Freitag"], "ende": ".", "richtig": [4], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende. „aufräumen“ bleibt ein Wort.", "erklaerung": "Pawel muss das Lager bis Freitag aufräumen."}, {"id": "slotA-5", "einsetzen": "helfen", "woerter": ["Können", "Sie", "mir", "bitte"], "ende": "?", "richtig": [4], "hinweis": "Da nicht. Auch in der Frage steht das zweite Verb am Ende.", "erklaerung": "Können Sie mir bitte helfen?"}]});
+Lehrwerk.lueckenklick('slotB', {"frage": "Wohin kommt", "aufgaben": [{"id": "slotB-1", "einsetzen": "müssen", "woerter": ["Morgen", "wir", "früher", "kommen"], "ende": ".", "richtig": [1], "hinweis": "Da nicht. Das Modalverb steht auf Position 2. Position 1 ist hier schon besetzt.", "erklaerung": "Morgen müssen wir früher kommen. Die Person (wir) steht danach."}, {"id": "slotB-2", "einsetzen": "kann", "woerter": ["Heute", "ich", "leider nicht", "kommen"], "ende": ".", "richtig": [1], "hinweis": "Da nicht. Das Modalverb steht auf Position 2. Position 1 ist hier schon besetzt.", "erklaerung": "Heute kann ich leider nicht kommen."}, {"id": "slotB-3", "einsetzen": "darf", "woerter": ["Im Lager", "man", "nicht", "rauchen"], "ende": ".", "richtig": [1], "hinweis": "Da nicht. Das Modalverb steht auf Position 2. Position 1 ist hier schon besetzt. „Im Lager“ ist Position 1.", "erklaerung": "Im Lager darf man nicht rauchen."}, {"id": "slotB-4", "einsetzen": "möchte", "woerter": ["Am Freitag", "Jonas", "den Kunden", "besuchen"], "ende": ".", "richtig": [1], "hinweis": "Da nicht. Das Modalverb steht auf Position 2. Position 1 ist hier schon besetzt. „Am Freitag“ ist Position 1.", "erklaerung": "Am Freitag möchte Jonas den Kunden besuchen."}, {"id": "slotB-5", "einsetzen": "soll", "woerter": ["Bis Montag", "Nora", "die Rechnung", "bezahlen"], "ende": ".", "richtig": [1], "hinweis": "Da nicht. Das Modalverb steht auf Position 2. Position 1 ist hier schon besetzt. „Bis Montag“ ist Position 1.", "erklaerung": "Bis Montag soll Nora die Rechnung bezahlen."}]});
+Lehrwerk.lueckenklick('hSlot', {"frage": "Wohin kommt", "aufgaben": [{"id": "hSlot-1", "einsetzen": "helfen", "woerter": ["Könnten", "Sie", "mir", "bitte"], "ende": "?", "richtig": [4], "hinweis": "Da nicht. Auch in der höflichen Frage steht das zweite Verb am Ende.", "erklaerung": "Könnten Sie mir bitte helfen?"}, {"id": "hSlot-2", "einsetzen": "zeigen", "woerter": ["Kannst", "du", "mir", "das", "noch einmal"], "ende": "?", "richtig": [5], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende.", "erklaerung": "Kannst du mir das noch einmal zeigen?"}, {"id": "hSlot-3", "einsetzen": "aufmachen", "woerter": ["Darf", "ich", "das Fenster"], "ende": "?", "richtig": [3], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende. „aufmachen“ bleibt ein Wort.", "erklaerung": "Darf ich das Fenster aufmachen?"}, {"id": "hSlot-4", "einsetzen": "zurückrufen", "woerter": ["Sie", "möchten", "Herrn Becker", "bitte"], "ende": ".", "richtig": [4], "hinweis": "Da nicht. „möchten“ steht auf Position 2, das zweite Verb ganz am Ende.", "erklaerung": "Sie möchten Herrn Becker bitte zurückrufen."}, {"id": "hSlot-5", "einsetzen": "unterschreiben", "woerter": ["Könnten", "Sie", "das", "heute noch"], "ende": "?", "richtig": [4], "hinweis": "Da nicht. Das zweite Verb geht ganz ans Ende.", "erklaerung": "Könnten Sie das heute noch unterschreiben?"}]});
+Lehrwerk.satzfolge('satzbauer', {"frage": "Klicken Sie die Bausteine in der richtigen Reihenfolge an. Manchmal gibt es mehr als eine richtige Lösung.", "aufgaben": [{"id": "sb-1", "teile": [{"id": "c0", "text": "ich"}, {"id": "c1", "text": "muss", "typ": "verb"}, {"id": "c2", "text": "Pawel"}, {"id": "c3", "text": "heute"}, {"id": "c4", "text": "anrufen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c0", "c1", "c3", "c2", "c4"], ["c3", "c1", "c0", "c2", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Ich muss Pawel heute anrufen.“ · „Ich muss heute Pawel anrufen.“ · „Heute muss ich Pawel anrufen.“ · „Pawel muss ich heute anrufen.“"}, {"id": "sb-2", "teile": [{"id": "c0", "text": "morgen"}, {"id": "c1", "text": "müssen", "typ": "verb"}, {"id": "c2", "text": "wir"}, {"id": "c3", "text": "früher"}, {"id": "c4", "text": "kommen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Morgen müssen wir früher kommen.“ · „Wir müssen morgen früher kommen.“"}, {"id": "sb-3", "teile": [{"id": "c0", "text": "ich"}, {"id": "c1", "text": "kann", "typ": "verb"}, {"id": "c2", "text": "Ihnen"}, {"id": "c3", "text": "morgen"}, {"id": "c4", "text": "Bescheid"}, {"id": "c5", "text": "geben", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4", "c5"], ["c3", "c1", "c0", "c2", "c4", "c5"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Ich kann Ihnen morgen Bescheid geben.“ · „Morgen kann ich Ihnen Bescheid geben.“"}, {"id": "sb-4", "teile": [{"id": "c0", "text": "können", "typ": "verb"}, {"id": "c1", "text": "Sie"}, {"id": "c2", "text": "mir"}, {"id": "c3", "text": "bitte"}, {"id": "c4", "text": "helfen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"]], "ende": "?", "erklaerung": "Bei der Ja-Nein-Frage steht das Modalverb ganz vorn. Das zweite Verb bleibt am Ende."}, {"id": "sb-5", "teile": [{"id": "c0", "text": "im Lager"}, {"id": "c1", "text": "darf", "typ": "verb"}, {"id": "c2", "text": "man"}, {"id": "c3", "text": "nicht"}, {"id": "c4", "text": "rauchen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Im Lager darf man nicht rauchen.“ · „Man darf im Lager nicht rauchen.“"}, {"id": "sb-6", "teile": [{"id": "c0", "text": "Nora"}, {"id": "c1", "text": "soll", "typ": "verb"}, {"id": "c2", "text": "die Post"}, {"id": "c3", "text": "zu Petra"}, {"id": "c4", "text": "bringen", "typ": "verb"}], "loesungen": [["c0", "c1", "c2", "c3", "c4"], ["c2", "c1", "c0", "c3", "c4"]], "ende": ".", "erklaerung": "Das Modalverb (grün) steht auf Position 2, das zweite Verb ganz am Ende. Richtig sind: „Nora soll die Post zu Petra bringen.“ · „Die Post soll Nora zu Petra bringen.“"}]});
+Lehrwerk.wuerfelbude('wuerfelbude', {"verben": [["müssen", ["muss", "musst", "muss", "müssen", "müsst", "müssen"]], ["können", ["kann", "kannst", "kann", "können", "könnt", "können"]], ["dürfen", ["darf", "darfst", "darf", "dürfen", "dürft", "dürfen"]], ["sollen", ["soll", "sollst", "soll", "sollen", "sollt", "sollen"]], ["wollen", ["will", "willst", "will", "wollen", "wollt", "wollen"]], ["möchten", ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"]]], "personen": [["Ich", 0, "ich"], ["Du", 1, "du"], ["Frau Melnyk", 2, "er/sie/es"], ["Jonas", 2, "er/sie/es"], ["Finn", 2, "er/sie/es"], ["Petra", 2, "er/sie/es"], ["Wir", 3, "wir"], ["Ihr", 4, "ihr"], ["Nora und Pawel", 5, "sie (Plural)"], ["Sie", 5, "Sie (höflich)"]], "aktionen": ["den Drucker hypnotisieren", "die Kaffeemaschine bewachen", "mit dem Kopierer sprechen", "die Büroklammern nach Größe sortieren", "dem Kühlschrank einen Namen geben", "unter dem Schreibtisch schlafen", "der Pflanze zum Geburtstag gratulieren", "mit dem Aktenordner tanzen", "den Locher zum Abteilungsleiter ernennen", "die letzte Büroklammer suchen", "dem Drucker ein Lied vorsingen", "die Kaffeetassen nummerieren"]});
 
-/* ---------- 1 BEDEUTUNG ---------- */
-const BED=[
- ['🚚','Der Lastwagen kommt heute erst um 18 Uhr.','Pawel '+V('muss')+' heute länger bleiben.',[['Es ist nötig. Es gibt keine andere Möglichkeit.',1],['Pawel hat Lust, länger zu bleiben.',0],['Pawel hat die Erlaubnis, länger zu bleiben.',0]],'müssen = nötig, keine Wahl.'],
- ['🗣️','Petra Lenz spricht Polnisch. Heute kommen Gäste aus Krakau.','Petra '+V('kann')+' die Gäste auf Polnisch begrüßen.',[['Sie spricht die Sprache. Es ist möglich.',1],['Frau Melnyk hat es ihr gesagt.',0],['Es ist ihr fester Plan.',0]],'können = möglich, ich kann das.'],
- ['🚭','Im Lager hängt ein Schild: Rauchen nur im Hof.','Im Hof '+V('darf')+' man rauchen.',[['Das ist erlaubt.',1],['Das ist nötig.',0],['Das ist ein Wunsch.',0]],'dürfen = erlaubt.'],
- ['📋','Frau Melnyk sagt zu Nora: „Bringen Sie bitte die Post zu Petra.“','Nora '+V('soll')+' die Post zu Petra bringen.',[['Eine andere Person will das. Es ist ein Auftrag.',1],['Nora hat Lust dazu.',0],['Nora hat die Erlaubnis dazu.',0]],'sollen = eine andere Person will das.'],
- ['🎓','Jonas hat sich entschieden. Nächstes Jahr lernt er Excel richtig.','Jonas '+V('will')+' einen Excel-Kurs machen.',[['Das ist sein fester Plan.',1],['Sein Chef hat es ihm gesagt.',0],['Es ist ihm erlaubt.',0]],'wollen = fester Plan.'],
- ['☕','Ein Besucher wartet am Empfang. Petra fragt: „Was darf ich Ihnen bringen?“','„Ich '+V('möchte')+' gern ein Glas Wasser.“',[['Das ist sein Wunsch, höflich gesagt.',1],['Er muss Wasser trinken, sonst passiert etwas.',0],['Er hat den Auftrag, Wasser zu holen.',0]],'möchten = Wunsch, höflich.']
-];
-$('bedBox').innerHTML=BED.map((x,i)=>`<div class="card"><div class="ico">${x[0]}</div><div class="sit">${x[1]}</div><div class="satz">${x[2]}</div><div class="q" style="margin:6px 0 0;padding:10px 12px"><div class="small" style="margin-bottom:6px">Was sagt das grüne Wort?</div><div class="opts col">${shuffle(x[3].map((o,j)=>[o,j])).map(([o,j])=>`<button data-bi="${i}" data-bj="${j}" style="font-size:17px;padding:6px 12px">${o[0]}</button>`).join('')}</div><div class="fb" hidden></div></div></div>`).join('');
-document.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{const x=BED[+b.dataset.bi],o=x[3][+b.dataset.bj],q=b.closest('.q'),fb=q.querySelector('.fb');if(q.dataset.done)return;
-  if(o[1]){q.dataset.done=1;b.classList.add('okb');q.querySelectorAll('button').forEach(y=>y.disabled=y!==b);fb.className='fb ok';fb.innerHTML='<b>Genau.</b> '+x[4]}
-  else{b.classList.add('nob');b.disabled=true;fb.className='fb no';fb.innerHTML='Nein. Lesen Sie die Situation noch einmal.'}fb.hidden=false});
-
-mcList('wahlBox','wahlStat',[
- {sit:'Im Lager hängt ein Schild: Rauchen verboten.',s:'Hier ___ man nicht rauchen.',o:[['darf',true,'Rauchen ist nicht erlaubt.'],['muss',false,'„Hier muss man nicht rauchen“ heißt: Rauchen ist nicht nötig. Das ist lustig, aber falsch.'],['will',false,'Hier geht es um eine Regel, nicht um einen Plan.']]},
- {sit:'Frau Melnyk hat zu Nora gesagt: „Bringen Sie bitte die Post zu Petra.“ Nora erzählt es Pawel.',s:'Ich ___ die Post zu Petra bringen.',o:[['soll',true,'Frau Melnyk will das. Es ist ihr Auftrag.'],['muss',"mid",'Mit „soll“ hört Pawel aber auch: Das hat jemand gesagt.'],['will',false,'Es ist nicht Noras Plan, sondern ein Auftrag.']]},
- {sit:'Der Drucker ist kaputt.',s:'Nora ___ die Rechnungen heute nicht drucken.',o:[['kann',true,'Es ist nicht möglich.'],['darf',false,'Niemand verbietet es. Der Drucker funktioniert einfach nicht.'],['will',false,'Nora hat schon Lust. Es geht nur nicht.']]},
- {sit:'Morgen kommt der Zoll und prüft die Papiere.',s:'Alle Lieferscheine ___ morgen fertig sein.',o:[['müssen',true,'Es ist nötig. Es gibt keine andere Möglichkeit.'],['sollen',"mid",'Dann hat jemand gesagt: Macht das fertig!'],['können',false,'Hier geht es nicht um eine Möglichkeit, sondern um eine Pflicht.']]},
- {sit:'Jonas hat sich entschieden. Er sagt:',s:'Nächstes Jahr ___ ich einen Excel-Kurs machen.',o:[['will',true,'Fester Plan, klare Entscheidung.'],['möchte',"mid",'Das klingt höflicher, aber weniger fest.'],['muss',false,'Niemand zwingt ihn. Er hat sich selbst entschieden.']]},
- {sit:'Pawel hat morgen einen Arzttermin. Er fragt Frau Haddad:',s:'___ ich morgen eine Stunde früher gehen?',o:[['Darf',true,'Pawel fragt um Erlaubnis.'],['Kann',"mid",'Im Alltag sagt man das sehr oft.'],['Muss',false,'„Muss ich früher gehen?“ heißt: Ist das nötig? Pawel will aber eine Erlaubnis.'+W+'Frau Haddad: „Nein, Sie müssen nicht. Bleiben Sie ruhig bis 17 Uhr.“ Pawel verpasst seinen Arzttermin.'+E]]}
-]);
-
-/* ---------- 2 LÜCKEN ---------- */
-function slotTask(boxId,items,frage){
-  const box=$(boxId);
-  box.innerHTML=items.map((it,i)=>{let h='';it.w.forEach((w,k)=>{h+=`<span class="sl" data-i="${i}" data-k="${k}">+</span>`+w});h+=`<span class="sl" data-i="${i}" data-k="${it.w.length}">+</span>`+(it.end||'.');
-    return `<div class="slotq"><div class="small">${frage} <b class="verb">${it.ins}</b>?</div><div class="s">${h}</div><div class="fb" hidden></div></div>`}).join('');
-  box.querySelectorAll('.sl').forEach(sl=>sl.onclick=()=>{const it=items[+sl.dataset.i],k=+sl.dataset.k,q=sl.closest('.slotq'),fb=q.querySelector('.fb');if(q.dataset.done)return;
-    if(it.ok.includes(k)){q.dataset.done=1;q.querySelectorAll('.sl').forEach(x=>{if(x!==sl)x.replaceWith(document.createTextNode(+x.dataset.k===0||+x.dataset.k===it.w.length?'':' '))});sl.textContent=it.ins;sl.className='sl hit';fb.className='fb ok';fb.innerHTML='<b>Richtig.</b> '+(it.e||'')}
-    else{sl.classList.add('miss');fb.className='fb no';fb.innerHTML=it.no}fb.hidden=false});
-}
-const NO_END='Da nicht. Das zweite Verb geht ganz ans Ende.';
-slotTask('slotA',[
- {ins:'anrufen',w:['Ich','muss','Pawel','heute'],ok:[4],no:NO_END,e:'Ich muss Pawel heute anrufen.'},
- {ins:'bestellen',w:['Nora','soll','heute','neues Papier'],ok:[4],no:NO_END,e:'Nora soll heute neues Papier bestellen.'},
- {ins:'Bescheid geben',w:['Ich','kann','Ihnen','morgen'],ok:[4],no:NO_END+' „Bescheid geben“ bleibt zusammen.',e:'Ich kann Ihnen morgen Bescheid geben.'},
- {ins:'aufräumen',w:['Pawel','muss','das Lager','bis Freitag'],ok:[4],no:NO_END+' „aufräumen“ bleibt ein Wort.',e:'Pawel muss das Lager bis Freitag aufräumen.'},
- {ins:'helfen',w:['Können','Sie','mir','bitte'],end:'?',ok:[4],no:'Da nicht. Auch in der Frage steht das zweite Verb am Ende.',e:'Können Sie mir bitte helfen?'}
-],'Wohin kommt');
-const NO_P2='Da nicht. Das Modalverb steht auf Position 2. Position 1 ist hier schon besetzt.';
-slotTask('slotB',[
- {ins:'müssen',w:['Morgen','wir','früher','kommen'],ok:[1],no:NO_P2,e:'Morgen müssen wir früher kommen. Die Person (wir) steht danach.'},
- {ins:'kann',w:['Heute','ich','leider nicht','kommen'],ok:[1],no:NO_P2,e:'Heute kann ich leider nicht kommen.'},
- {ins:'darf',w:['Im Lager','man','nicht','rauchen'],ok:[1],no:NO_P2+' „Im Lager“ ist Position 1.',e:'Im Lager darf man nicht rauchen.'},
- {ins:'möchte',w:['Am Freitag','Jonas','den Kunden','besuchen'],ok:[1],no:NO_P2+' „Am Freitag“ ist Position 1.',e:'Am Freitag möchte Jonas den Kunden besuchen.'},
- {ins:'soll',w:['Bis Montag','Nora','die Rechnung','bezahlen'],ok:[1],no:NO_P2+' „Bis Montag“ ist Position 1.',e:'Bis Montag soll Nora die Rechnung bezahlen.'}
-],'Wohin kommt');
-
-/* ---------- 2 SÄTZE BAUEN ---------- */
-const SB=[
- {tag:'Aussage',chips:['ich','muss','Pawel','heute','anrufen'],m:[1,4],ok:['Ich muss Pawel heute anrufen','Ich muss heute Pawel anrufen','Heute muss ich Pawel anrufen','Pawel muss ich heute anrufen']},
- {tag:'„Morgen“ vorn',chips:['morgen','müssen','wir','früher','kommen'],m:[1,4],ok:['Morgen müssen wir früher kommen','Wir müssen morgen früher kommen']},
- {tag:'Mit Bescheid',chips:['ich','kann','Ihnen','morgen','Bescheid','geben'],m:[1,5],ok:['Ich kann Ihnen morgen Bescheid geben','Morgen kann ich Ihnen Bescheid geben']},
- {tag:'Frage',end:'?',chips:['können','Sie','mir','bitte','helfen'],m:[0,4],ok:['Können Sie mir bitte helfen']},
- {tag:'Verbot',chips:['im Lager','darf','man','nicht','rauchen'],m:[1,4],ok:['Im Lager darf man nicht rauchen','Man darf im Lager nicht rauchen']},
- {tag:'Auftrag',chips:['Nora','soll','die Post','zu Petra','bringen'],m:[1,4],ok:['Nora soll die Post zu Petra bringen','Die Post soll Nora zu Petra bringen']}
-];
-let sbI=0,sbPick=[],sbOk=0,sbTried=false,order=shuffle(SB.map((_,i)=>i));
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function sbRender(){
-  const it=SB[order[sbI]];$('sbTag').textContent=(sbI+1)+' / '+SB.length+' · '+it.tag;
-  $('sbAns').innerHTML=sbPick.map((c,p)=>`<button data-p="${p}" class="${it.m.includes(c)?'m':''}">${p===0?cap(it.chips[c]):it.chips[c]}</button>`).join('')+(sbPick.length===it.chips.length?'<span style="font:20px Georgia,serif">'+(it.end||'.')+'</span>':'');
-  $('sbChips').innerHTML=it.shuf.filter(c=>!sbPick.includes(c)).map(c=>`<button data-c="${c}" class="${it.m.includes(c)?'m':''}">${it.chips[c]}</button>`).join('');
-  $('sbAns').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!$('sbNext').hidden)return;sbPick.splice(+b.dataset.p,1);$('sbFb').hidden=true;sbRender()});
-  $('sbChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{sbPick.push(+b.dataset.c);$('sbFb').hidden=true;sbRender()});
-}
-function sbStart(){const it=SB[order[sbI]];it.shuf=shuffle(it.chips.map((_,i)=>i));sbPick=[];sbTried=false;$('sbNext').hidden=true;$('sbCheck').disabled=false;$('sbFb').hidden=true;sbRender()}
-$('sbCheck').onclick=()=>{const it=SB[order[sbI]],fb=$('sbFb');
-  if(sbPick.length<it.chips.length){fb.hidden=false;fb.innerHTML='Es fehlen noch Bausteine.';return}
-  const s=sbPick.map(c=>it.chips[c]).join(' ').toLowerCase(),first=!sbTried;sbTried=true;
-  const okL=it.ok.map(x=>x.toLowerCase());if(okL.includes(s)){if(first)sbOk++;fb.hidden=false;fb.innerHTML='<b>Richtig.</b>'+(it.ok.length>1?' Andere richtige Lösungen: '+it.ok.filter(x=>x.toLowerCase()!==s).map(x=>'„'+x+(it.end||'.')+'“').join(' · '):'');$('sbNext').hidden=sbI===SB.length-1;$('sbCheck').disabled=true;
-    $('sbStat').textContent=sbI===SB.length-1?`Fertig: ${sbOk} von ${SB.length} beim ersten Versuch richtig.`:'';return}
-  const pm=sbPick.indexOf(it.m[0]),pi=sbPick.indexOf(it.m[1]);let tip;
-  if(it.end==='?'&&pm!==0)tip='Bei der Ja-Nein-Frage steht das Modalverb ganz vorn.';
-  else if(it.end!=='?'&&pm!==1)tip='Das Modalverb (grün) steht auf Position 2. Was steht auf Position 1?';
-  else if(pi!==it.chips.length-1)tip='Das zweite Verb (grün) geht ganz ans Ende.';
-  else tip='Die Verben stehen richtig. Schauen Sie noch einmal auf die Mitte.';
-  fb.hidden=false;fb.innerHTML='<b>Noch nicht.</b> '+tip};
-$('sbReset').onclick=()=>{sbPick=[];$('sbFb').hidden=true;sbRender()};
-$('sbNext').onclick=()=>{sbI++;sbStart()};
-sbStart();
-
-/* ---------- 3 PAARE ---------- */
-mcList('paarA','paarAStat',[
- {sit:'Die Besprechung ist nur für den Verkauf. Pawel arbeitet im Lager. Frau Melnyk sagt zu ihm:',o:[['Sie müssen nicht zur Besprechung kommen.',true,'Es ist nicht nötig. Pawel kann im Lager bleiben.'],['Sie dürfen nicht zur Besprechung kommen.',false,'Das heißt: verboten.'+W+'Pawel ist drei Tage beleidigt und fragt jeden im Lager: „Was habe ich falsch gemacht?“'+E]]},
- {sit:'Im Lager hängt ein Schild: Rauchen verboten.',o:[['Hier darf man nicht rauchen.',true,'Es ist verboten.'],['Hier muss man nicht rauchen.',false,'Das heißt nur: Niemand zwingt Sie zum Rauchen.'+W+'Pawel liest das Schild und ist erleichtert: „Zum Glück, ich rauche ja freiwillig.“ Und zündet sich eine an, direkt neben den Kartons.'+E]]},
- {sit:'Am Samstag ist Inventur. Wer hilft, bekommt am Montag frei. Nora fragt: „Muss ich am Samstag kommen?“ Frau Haddad antwortet:',o:[['Nein, Sie müssen nicht. Aber Sie können gern kommen.',true,'Es ist nicht nötig, aber erlaubt.'],['Nein, Sie dürfen nicht kommen.',false,'Das heißt: verboten.'+W+'Nora bleibt zu Hause. Frau Haddad zählt am Samstag allein 4.000 Schrauben.'+E]]},
- {sit:'Ein Anrufer fragt nach der Adresse eines Kunden. Die Kundendaten sind geheim. Petra sagt:',o:[['Das darf ich Ihnen leider nicht sagen.',true,'Es ist nicht erlaubt. Freundlich und klar.'],['Das muss ich Ihnen leider nicht sagen.',false,'Das klingt wie: Ich habe keine Lust.'+W+'Der Anrufer ist beleidigt und verlangt sofort Frau Melnyk.'+E]]}
-],true);
-mcList('paarB','paarBStat',[
- {sit:'Frau Melnyk hat zu Nora gesagt: „Bestellen Sie bitte neues Papier.“ Pawel fragt Nora: „Warum bestellst du Papier?“ Nora:',o:[['Frau Melnyk hat gesagt, ich soll Papier bestellen.',true,'Ein Auftrag von Frau Melnyk.'],['Ich muss Papier bestellen.',"mid",'Pawel weiß dann aber nicht, dass der Auftrag von Frau Melnyk kommt.'],['Ich will Papier bestellen.',false,'Das klingt wie Noras eigene Idee.'+W+'Pawel: „Schon wieder Papier? Wir haben noch drei Kartons!“ Jetzt muss Nora sich verteidigen, für etwas, das Frau Melnyk wollte.'+E]]},
- {sit:'Es ist warm im Büro. Petra fragt den Besucher:',o:[['Soll ich das Fenster aufmachen?',true,'Ein Angebot: Möchten Sie das? Ich mache es gern.'],['Darf ich das Fenster aufmachen?',"mid",'Dann fragt Petra um Erlaubnis. Sie will dem Besucher aber etwas anbieten.'],['Muss ich das Fenster aufmachen?',false,'Das klingt genervt, als wäre der Besucher lästig.'+W+'Der Besucher sagt: „Nein, nein, schon gut.“ Und schwitzt still weiter.'+E]]},
- {sit:'Die Ärztin hat zu Jonas gesagt: „Trinken Sie weniger Kaffee!“ Jonas erzählt:',o:[['Ich soll weniger Kaffee trinken.',true,'Die Ärztin will das.'],['Ich muss weniger Kaffee trinken.',"mid",'Mit „soll“ hört man aber: Das hat die Ärztin gesagt.'],['Ich darf weniger Kaffee trinken.',false,'Das klingt, als wäre weniger Kaffee eine Erlaubnis, fast ein Geschenk.'+W+'Alle gratulieren Jonas. Er weiß nicht, warum.'+E]]},
- {sit:'Ohne Unterschrift gilt der Vertrag nicht.',o:[['Der Kunde muss unterschreiben.',true,'Es ist nötig. Ohne Unterschrift geht es nicht.'],['Der Kunde soll unterschreiben.',"mid",'Dann sagt man: Jemand will das.'],['Der Kunde darf unterschreiben.',false,'Unterschreiben ist hier keine Erlaubnis, sondern eine Pflicht.'+W+'Der Kunde denkt: Ich darf, aber ich muss ja nicht. Er unterschreibt nicht, und der Vertrag gilt nicht.'+E]]}
-],true);
-mcList('paarC','paarCStat',[
- {sit:'Ein Kunde ruft an. Er ist freundlich und sagt:',o:[['Ich möchte bitte mit Herrn Becker sprechen.',true,'Höflich und klar.'],['Ich will mit Herrn Becker sprechen.',false,'Das klingt fordernd, fast wie eine Beschwerde.'+W+'Petra stellt sofort durch und flüstert: „Vorsicht, der ist sauer!“ Herr Becker entschuldigt sich zehn Minuten lang. Dabei wollte der Kunde nur bestellen.'+E]]},
- {sit:'Petra bestellt in der Kantine:',o:[['Ich möchte einen Kaffee, bitte.',true,'So bestellt man.'],['Ich will einen Kaffee.',false,'Das klingt wie ein ungeduldiges Kind.'+W+'Die Kassiererin lächelt: „Und wie heißt das Zauberwort?“'+E]]},
- {sit:'Jonas hat sich entschieden. Er sagt zu Frau Haddad:',o:[['Ich will nächstes Jahr die Weiterbildung machen.',true,'Fester Plan. Hier ist „will“ genau richtig.'],['Ich möchte nächstes Jahr die Weiterbildung machen.',"mid",'Das klingt höflicher, aber weniger fest.'],['Ich soll nächstes Jahr die Weiterbildung machen.',false,'Dann hätte jemand anders entschieden.'+W+'Frau Haddad: „Wer hat das gesagt? Davon weiß ich nichts.“ Und Jonas muss erklären, dass es seine eigene Idee war.'+E]]},
- {sit:'Die Lieferung ist zum dritten Mal zu spät. Der Kunde ist sehr wütend. Er sagt:',o:[['Ich will jetzt sofort mit Ihrem Chef sprechen!',true,'So klingt ein wütender Kunde. Jetzt wissen Sie: Es brennt.'],['Ich möchte bitte mit Ihrem Chef sprechen.',"mid",'Aber so klingt er gar nicht wütend.'],['Ich soll mit Ihrem Chef sprechen.',false,'Niemand hat ihm einen Auftrag gegeben.']]}
-],true);
-mcList('mixBox','mixStat',[
- {sit:'Der Kunde kommt schon um acht Uhr.',o:[['Morgen müssen wir früher kommen.',true,'Position 2: müssen. Ende: kommen.'],['Morgen wir müssen früher kommen.',false,'„Morgen“ ist Position 1. Das Modalverb kommt direkt danach.'],['Morgen müssen wir kommen früher.',false,'Das zweite Verb geht ganz ans Ende.']]},
- {sit:'Pawel ist krank. Frau Melnyk sagt zu Jonas: „Räumen Sie bitte heute das Lager auf.“',o:[['Jonas soll heute das Lager aufräumen.',true,'Ein Auftrag von Frau Melnyk.'],['Jonas muss heute das Lager aufräumen.',"mid",'Mit „soll“ hört man aber, dass Frau Melnyk es gesagt hat.'],['Jonas soll heute das Lager auf räumen.',false,'„aufräumen“ bleibt am Ende ein Wort.']]},
- {sit:'Ohne Sicherheitsschuhe ist die Arbeit im Lager verboten.',o:[['Ohne Sicherheitsschuhe darf man im Lager nicht arbeiten.',true,'Verboten = nicht dürfen.'],['Ohne Sicherheitsschuhe kann man im Lager nicht arbeiten.',"mid",'Aber „darf“ sagt klar: Es ist verboten.'],['Ohne Sicherheitsschuhe muss man im Lager nicht arbeiten.',false,'Das heißt: Arbeiten ist nicht nötig.'+W+'Jonas aus dem Verkauf liest das, zieht die Schuhe aus und macht Pause.'+E]]},
- {sit:'Nora weiß es heute noch nicht. Morgen weiß sie es.',o:[['Ich kann Ihnen morgen Bescheid geben.',true,'Ihnen vor morgen, Bescheid geben am Ende.'],['Ich kann morgen Ihnen Bescheid geben.',"mid",'So klingt „Ihnen“ betont. Normal ist: Ihnen morgen.'],['Ich kann Ihnen morgen geben Bescheid.',false,'„Bescheid geben“ bleibt zusammen am Ende.']]},
- {sit:'Die Kisten sind schwer. Nora fragt Pawel:',o:[['Soll ich dir helfen?',true,'Ein Angebot.'],['Kann ich dir helfen?',true,'Auch ein Angebot. Beides ist ganz normal.'],['Muss ich dir helfen?',false,'Das klingt genervt: Ist das wirklich nötig?'+W+'Pawel trägt die Kisten allein. Und erzählt es in der Mittagspause allen.'+E]]},
- {sit:'Am Telefon. Der Anrufer ist freundlich.',o:[['Ich möchte gern einen Termin vereinbaren.',true,'Höflicher Wunsch.'],['Ich will einen Termin vereinbaren.',false,'Am Telefon klingt das zu hart.'+W+'Petra holt vorsichtshalber Frau Melnyk ans Telefon.'+E],['Ich möchte gern einen Termin vereinbaren mit Ihnen.',"mid",'Im Gespräch hört man das. Besser: mit Ihnen einen Termin vereinbaren.']]}
-],true);
-
-/* ---------- 4 FORMEN (Leo) ---------- */
-(()=>{
-  const fForm = (sit,s,correct,wrong1,wrong2,why,tip1,tip2)=>({sit,s,o:[[correct,true,why],[wrong1,false,tip1],[wrong2,false,tip2]]});
-  const fP = (text,ok,why)=>[text,ok,why];
-  mcList('fPerson','fPersonStat',[
-    {sit:'Frau Melnyk zu Jonas: „Sie müssen heute das Lager aufräumen.“ Jonas zu Pawel: „Wir müssen heute das Lager aufräumen.“ Pawel: „Moment mal!“',s:'Was hat Jonas geändert?',o:[fP('Wer arbeiten muss.',true,'Genau. Aus Jonas allein werden Jonas und Pawel.'),fP('Wann aufgeräumt wird.',false,'Beide sagen heute.'),fP('Was aufgeräumt wird.',false,'Es geht beide Male um das Lager.')]},
-    fForm('Jonas allein hat den Auftrag. Er korrigiert sich.','Ich ___ heute das Lager aufräumen.','muss','müssen','musst','Ich muss. Pawel kann wieder an seine Arbeit gehen.','„müssen“ passt zu wir, nicht zu ich.','„musst“ passt zu du.'),
-    {sit:'Frau Melnyk zu Nora: „Wir müssen die Unterlagen prüfen.“ Nora zu Frau Melnyk: „Sie müssen die Unterlagen prüfen.“',s:'Wer ist in Noras Satz plötzlich nicht mehr dabei?',o:[fP('Nora.',true,'Wir = beide. Sie = hier nur Frau Melnyk.'),fP('Frau Melnyk.',false,'Nora spricht Frau Melnyk mit Sie an.'),fP('Beide.',false,'Frau Melnyk soll immer noch prüfen.')]},
-    fForm('Nora möchte sagen, dass beide die Unterlagen prüfen müssen.','Wir ___ die Unterlagen prüfen.','müssen','muss','müsst','Wir müssen. Jetzt ist die Arbeit wieder gerecht verteilt.','„muss“ passt zu ich oder er/sie.','„müsst“ passt zu ihr.'),
-    {sit:'Finn fragt Petra: „Darf ich die Namensschilder holen?“ Petra erlaubt es. Finn erzählt es Nora.',s:'Was sagt Finn, wenn er von sich selbst spricht?',o:[fP('Ich darf die Namensschilder holen.',true,'Finn hat die Erlaubnis.'),fP('Du darfst die Namensschilder holen.',false,'Jetzt hätte Nora die Erlaubnis.'),fP('Wir dürfen die Namensschilder holen.',false,'Petra hat nur Finn die Erlaubnis gegeben.')]}
-  ],true);
-  mcList('fEntdecken','fEntdeckenStat',[
-    fForm('müssen','Pawel ___ heute länger bleiben.','muss','musst','müsst','Pawel = er. Er muss.','„musst“ gehört zu du.','„müsst“ gehört zu ihr.'),
-    fForm('können','Ich ___ den Drucker reparieren.','kann','kannst','können','Ich kann. Kein -t, kein -st.','„kannst“ gehört zu du.','„können“ gehört zu wir, sie oder Sie.'),
-    fForm('dürfen','Petra ___ hier parken.','darf','darfst','dürft','Petra = sie. Sie darf.','„darfst“ gehört zu du.','„dürft“ gehört zu ihr.'),
-    {sit:'Vergleichen Sie: ich muss – er muss; ich kann – er kann; ich darf – sie darf.',s:'Was fällt Ihnen auf?',o:[fP('Ich und er/sie haben dieselbe Form.',true,'Genau. Jetzt kommt die Übersicht.'),fP('Er/sie bekommt immer ein -t.',false,'Sehen Sie sich muss, kann und darf an.'),fP('Bei ich steht immer ein -e.',false,'Bei muss, kann und darf gibt es kein -e.')]}
-  ],true);
-  mcList('fIhr','fIhrStat',[
-    fForm('Nora zu Pawel und Finn (müssen):','Ihr ___ sofort aufräumen!','müsst','muss','musst','Beide müssen ran. Finn kommt diesmal nicht davon.','Finn: „Wer, ich? Oder Pawel?“ Bei ihr heißt es müsst.','„musst“ passt zu einer Person: du. Nora meint aber beide.'),
-    fForm('Petra zu Nora und Pawel (können):','Ihr ___ mir bestimmt helfen.','könnt','kann','kannst','Petra spricht mit beiden.','„kann“ passt zu ich oder er/sie.','„kannst“ passt zu du.'),
-    fForm('Nora zu Pawel und Finn (dürfen):','Ihr ___ jetzt Pause machen.','dürft','darf','dürfen','Beide dürfen Pause machen.','„darf“ passt zu ich oder er/sie.','„dürfen“ passt zu wir, sie oder Sie.')
-  ]);
-  function fReveal(box,target){
-    const root=document.getElementById(box);
-    const show=()=>{const qs=[...root.querySelectorAll('.q')];if(qs.length&&qs.every(q=>q.dataset.done))document.getElementById(target).hidden=false;};
-    root.addEventListener('click',show);
-  }
-  fReveal('fEntdecken','fRegel');fReveal('fIhr','fIhrRegel');
-  mcList('fDetektiv','fDetektivStat',[
-    fForm('Jonas hat große Pläne. (wollen)','Er ___ dieses Jahr drei Sprachen lernen.','will','willst','wollt','Er will. Hoffentlich hat er auch Zeit.','„willst“ gehört zu du.','„wollt“ gehört zu ihr.'),
-    fForm('Nora gibt Pawel einen Auftrag von Frau Melnyk weiter (sollen):','Du ___ die Kisten zählen.','sollst','soll','sollt','Du sollst. Pawel bekommt die Aufgabe.','„soll“ gehört zu ich oder er/sie.','„sollt“ gehört zu ihr.'),
-    fForm('Finn am Empfang (möchten):','Ich ___ bitte ein Namensschild haben.','möchte','möchtest','möchtet','Ich möchte. Finn bekommt sein Schild.','„möchtest“ gehört zu du.','„möchtet“ gehört zu ihr.'),
-    fForm('Petra zu einem Besucher (können):','Sie ___ hier warten.','können','kann','kannst','Das höfliche Sie hat die Form können.','„kann“ passt zu ich oder er/sie.','„kannst“ passt zu du.'),
-    fForm('Nora und Jonas (müssen):','Die beiden ___ zur Besprechung kommen.','müssen','muss','müsst','Die beiden = sie (Plural). Sie müssen.','„muss“ passt zu einer Person.','„müsst“ passt zu ihr, wenn man beide direkt anspricht.'),
-    fForm('Petra zu sich selbst (dürfen):','Ich ___ die Kundendaten nicht weitergeben.','darf','darfst','dürfen','Ich darf. Die Daten bleiben geheim.','„darfst“ gehört zu du.','„dürfen“ passt zu wir, sie oder Sie.')
-  ]);
-  mcList('fWechsel','fWechselStat',[
-    {sit:'Ich muss die Rechnung prüfen. → Frau Seidel (Nora)',s:'Welche Sätze passen?',o:[fP('Frau Seidel muss die Rechnung prüfen.',true,'Frau Seidel = sie. Sie muss.'),fP('Sie muss die Rechnung prüfen.',true,'Genau, wenn klar ist, dass wir Frau Seidel meinen.'),fP('Frau Seidel müsst die Rechnung prüfen.',false,'„müsst“ gehört zu ihr.')]},
-    {sit:'Petra kann den Besucher begrüßen. → Petra und Nora',s:'Welche Sätze passen?',o:[fP('Petra und Nora können den Besucher begrüßen.',true,'Zwei Personen: sie können.'),fP('Sie können den Besucher begrüßen.',true,'„Sie“ steht hier für Petra und Nora.'),fP('Petra und Nora kann den Besucher begrüßen.',false,'Zwei Personen brauchen können.')]},
-    {sit:'Jonas will den Kaffee holen. → du',s:'Welcher Satz passt?',o:[fP('Du willst den Kaffee holen.',true,'Du willst. Jetzt ist es dein Plan.'),fP('Du will den Kaffee holen.',false,'Bei du brauchen wir willst.'),fP('Du wollt den Kaffee holen.',false,'„wollt“ gehört zu ihr.')]},
-    {sit:'Ich darf den Raum benutzen. → wir',s:'Welcher Satz passt?',o:[fP('Wir dürfen den Raum benutzen.',true,'Wir dürfen. Jetzt gilt die Erlaubnis für alle.'),fP('Wir darf den Raum benutzen.',false,'„darf“ passt zu ich oder er/sie.'),fP('Wir dürft den Raum benutzen.',false,'„dürft“ gehört zu ihr.')]}
-  ],true);
-  const fVerben=[
-    ['müssen',['muss','musst','muss','müssen','müsst','müssen']],
-    ['können',['kann','kannst','kann','können','könnt','können']],
-    ['dürfen',['darf','darfst','darf','dürfen','dürft','dürfen']],
-    ['sollen',['soll','sollst','soll','sollen','sollt','sollen']],
-    ['wollen',['will','willst','will','wollen','wollt','wollen']],
-    ['möchten',['möchte','möchtest','möchte','möchten','möchtet','möchten']]
-  ];
-  const fPersonen=[
-    ['Ich',0,'ich'],['Du',1,'du'],['Frau Melnyk',2,'er/sie/es'],['Jonas',2,'er/sie/es'],['Finn',2,'er/sie/es'],
-    ['Petra',2,'er/sie/es'],['Wir',3,'wir'],['Ihr',4,'ihr'],['Nora und Pawel',5,'sie (Plural)'],['Sie',5,'Sie (höflich)']
-  ];
-  const fAktionen=['den Drucker hypnotisieren','die Kaffeemaschine bewachen','mit dem Kopierer sprechen','die Büroklammern nach Größe sortieren','dem Kühlschrank einen Namen geben','unter dem Schreibtisch schlafen','der Pflanze zum Geburtstag gratulieren','mit dem Aktenordner tanzen','den Locher zum Abteilungsleiter ernennen','die letzte Büroklammer suchen','dem Drucker ein Lied vorsingen','die Kaffeetassen nummerieren'];
-  const fBy=id=>document.getElementById(id);
-  let fLast='',fDone=false,fTried=false,fTotal=0,fFirst=0;
-  function fRoll(){
-    const fPick=a=>a[Math.floor(Math.random()*a.length)];
-    let p,v,a,key;
-    do{p=fPick(fPersonen);v=fPick(fVerben);a=fPick(fAktionen);key=p[0]+'|'+v[0]+'|'+a;}while(key===fLast);
-    fLast=key;fDone=false;fTried=false;
-    const correct=v[1][p[1]],opts=fBy('fWuerfelOptionen'),fb=fBy('fWuerfelFeedback');
-    fBy('fWuerfelInfo').textContent='Modalverb: '+v[0]+(p[0]==='Sie'?' · höfliche Anrede':'');
-    fBy('fWuerfelSatz').textContent=p[0]+' ___ '+a+'.';fb.hidden=true;opts.replaceChildren();
-    shuffle([...new Set(v[1])]).forEach(form=>{
-      const b=document.createElement('button');b.textContent=form;opts.append(b);
-      b.onclick=()=>{
-        if(fDone)return;
-        fb.hidden=false;
-        if(form===correct){
-          fDone=true;fTotal++;if(!fTried)fFirst++;
-          b.classList.add('okb');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
-          fBy('fWuerfelSatz').textContent=p[0]+' '+correct+' '+a+'.';
-          fb.className='fb ok';fb.textContent='Richtig! '+p[2]+' → '+correct+'.';
-          fBy('fWuerfelStat').textContent='Beim ersten Versuch gelöst: '+fFirst+' von '+fTotal;
-          fBy('fWuerfelNeu').disabled=false;
-        }else{
-          fTried=true;b.classList.add('nob');b.disabled=true;fb.className='fb no';
-          fb.textContent='Noch nicht. Die Person ist '+p[2]+'. Welche Form passt dazu?';
-        }
-      };
-    });
-    fBy('fWuerfelNeu').disabled=true;
-  }
-  fBy('fWuerfelNeu').onclick=fRoll;fRoll();
-  mcList('fMix','fMixStat',[
-    {sit:'Der Drucker ist kaputt. Nora hat keine Möglichkeit, die Rechnung auszudrucken.',o:[fP('Heute kann Nora die Rechnung nicht ausdrucken.',true,'Keine Möglichkeit = nicht können. Position 2: kann.'),fP('Heute Nora kann die Rechnung nicht ausdrucken.',false,'Stellung: Heute besetzt Position 1.'),fP('Heute darf Nora die Rechnung nicht ausdrucken.',false,'Bedeutung: Niemand verbietet es.') ]},
-    {sit:'Frau Melnyk sagt zu Pawel: „Die Teilnahme morgen ist freiwillig.“',o:[fP('Pawel muss morgen nicht kommen.',true,'Nicht müssen = freiwillig.'),fP('Pawel darf morgen nicht kommen.',false,'Bedeutung: Das wäre ein Verbot.'),fP('Pawel müsst morgen nicht kommen.',false,'Form: Pawel = er, also muss.') ]},
-    {sit:'Nora spricht mit Pawel und Finn. Frau Melnyk hat beiden den Auftrag gegeben, die Namensschilder zu holen.',o:[fP('Ihr sollt die Namensschilder holen.',true,'Auftrag = sollen; ihr sollt.'),fP('Ihr müsst die Namensschilder holen.','mid','Das kann ebenfalls einen Auftrag ausdrücken, betont aber die Notwendigkeit.'),fP('Ihr soll die Namensschilder holen.',false,'Form: ihr sollt.') ]},
-    {sit:'Ein freundlicher Besucher bestellt bei Petra einen Kaffee.',o:[fP('Ich möchte bitte einen Kaffee haben.',true,'Höflicher Wunsch, richtige Form und Stellung.'),fP('Ich möchte bitte haben einen Kaffee.',false,'Stellung: haben gehört ans Ende.'),fP('Ich möchtest bitte einen Kaffee haben.',false,'Form: ich möchte.') ]},
-    {sit:'Nora kann dem Kunden erst morgen antworten.',o:[fP('Morgen kann sie dem Kunden Bescheid geben.',true,'Position 2: kann. Ende: Bescheid geben.'),fP('Morgen können sie dem Kunden Bescheid geben.',false,'Form: Nora allein = sie kann.'),fP('Morgen sie kann dem Kunden Bescheid geben.',false,'Stellung: Morgen steht schon auf Position 1.') ]}
-  ],true);
-})();
-
-/* ---------- 5 HÖFLICH BITTEN ---------- */
-mcList('hDu','hDuStat',[
- {sit:'Pawel trägt Kisten ins Lager. Nora braucht den Schlüssel für den Schrank. Sie sagt:',o:[['Pawel, kannst du mir kurz den Schlüssel geben?',true,'Freundlich und normal unter Kollegen.'],['Pawel, könntest du mir eventuell vielleicht bitte den Schlüssel geben?',"mid",'Die Form stimmt. Aber so viel Höflichkeit klingt unter Kollegen fast ironisch. Pawel schaut misstrauisch.'],['Pawel, gib mir den Schlüssel!',false,'Das ist ein Befehl.'+W+'Pawel gibt ihr den Schlüssel. Danach spricht er bis Freitag nur noch mit dem Gabelstapler.'+E]]},
- {sit:'Finn sitzt neben Frau Lenz am Empfang. Der Drucker zeigt einen Fehler. Finn fragt:',o:[['Kannst du mir bitte helfen?',true,'Freundlich, mit „bitte“.'],['Hilfst du mir?',"mid",'Das geht. Es klingt aber etwas knapp. Mit „Kannst du … bitte“ ist es freundlicher.'],['Du musst mir helfen!',false,'„müssen“ klingt hier nach Notfall.'+W+'Frau Lenz springt auf und ruft: „Brennt es?“ Es war nur ein Papierstau.'+E]]},
- {sit:'Jonas hat morgen eine Präsentation. Nora hat die Folien. Jonas fragt:',o:[['Könntest du mir bitte die Folien schicken?',true,'Sehr höflich.'],['Kannst du mir bitte die Folien schicken?',true,'Freundlich. Unter Kollegen ganz normal.'],['Schick mir die Folien.',false,'Ohne Frage und ohne „bitte“ ist das ein Befehl.'+W+'Nora schickt die Folien. Alle 87. Einzeln.'+E]]}
-],true);
-mcList('hSie','hSieStat',[
- {sit:'Ein Besucher steht am Empfang. Petra braucht seinen Namen. Sie sagt:',o:[['Können Sie mir bitte Ihren Namen sagen?',true,'Höflich und klar.'],['Könnten Sie mir bitte Ihren Namen sagen?',true,'Sehr höflich. Auch sehr gut.'],['Sagen Sie mir Ihren Namen!',false,'Das klingt wie bei der Polizei.'+W+'Der Besucher sagt seinen Namen. Dann fragt er nach dem Beschwerdeformular.'+E]]},
- {sit:'Frau Melnyk hat viel Stress. Nora braucht noch eine Unterschrift. Sie sagt:',o:[['Könnten Sie das bitte noch unterschreiben?',true,'Sehr höflich. Bei der Chefin im Stress genau richtig.'],['Können Sie das bitte noch unterschreiben?',"mid",'Das ist auch höflich. „Könnten“ ist aber noch etwas weicher.'],['Sie müssen das unterschreiben.',false,'Das stimmt vielleicht. Aber es klingt wie ein Befehl an die Chefin.'+W+'Frau Melnyk unterschreibt. Eine Woche lang fragt sie bei jedem Papier: „Muss ich das auch?“'+E]]},
- {sit:'Herr Sommer von Brandt Verpackungen ruft an. Er spricht sehr schnell. Petra versteht nichts. Sie sagt:',o:[['Könnten Sie das bitte noch einmal langsam sagen?',true,'Höflich. So fragt man am Telefon nach.'],['Sprechen Sie langsam!',false,'Das ist ein Befehl.'+W+'Herr Sommer spricht jetzt sehr langsam. Und sehr laut. Und sehr beleidigt.'+E],['Können Sie bitte langsam?',false,'Hier fehlt das zweite Verb. Richtig: Können Sie bitte langsamer sprechen?']]}
-],true);
-mcList('hDarf','hDarfStat',[
- {sit:'Finn hat seinen ersten Tag am Empfang. Er möchte das Telefon benutzen. Er fragt Frau Lenz:',o:[['Darf ich das Telefon benutzen?',true,'Finn fragt um Erlaubnis.'],['Kann ich das Telefon benutzen?',"mid",'Im Alltag sagt man das oft. Mit „darf“ fragt Finn aber klar um Erlaubnis.'],['Muss ich das Telefon benutzen?',false,'Das heißt: Ist das meine Pflicht?'+W+'Frau Lenz: „Na ja … du sitzt am Empfang. Eigentlich schon.“ Finn schaut das Telefon an wie einen Tiger.'+E]]},
- {sit:'Nora ist bei einem Kunden. Im Büro ist es sehr warm. Nora möchte frische Luft. Sie fragt:',o:[['Darf ich das Fenster aufmachen?',true,'Nora ist Gast. Sie fragt um Erlaubnis.'],['Ich will das Fenster aufmachen.',false,'Das ist keine Frage, das ist ein Plan.'+W+'Der Kunde macht das Fenster selbst auf. Den Vertrag unterschreibt er lieber nächste Woche.'+E],['Muss ich das Fenster aufmachen?',false,'Das heißt: Ist das meine Pflicht? Aber Nora möchte frische Luft.']]},
- {sit:'Ein Besucher wartet am Empfang. Petra möchte ihm etwas anbieten. Sie fragt:',o:[['Darf ich Ihnen einen Kaffee bringen?',true,'Ein freundliches Angebot.'],['Möchten Sie einen Kaffee?',true,'Auch sehr höflich.'],['Wollen Sie Kaffee?',"mid",'Im Alltag hört man das. Am Empfang klingt „Möchten Sie …?“ oder „Darf ich …?“ aber freundlicher.']]},
- {sit:'Finn hat eine Frage an Frau Melnyk. Er siezt sie. Sie telefoniert gerade. Jetzt ist sie fertig. Finn sagt:',o:[['Darf ich Sie kurz etwas fragen?',true,'Höflich. Finn fragt, ob er stören darf.'],['Kann ich Sie kurz etwas fragen?',"mid",'Das geht auch. „Darf ich“ ist bei der Chefin noch etwas höflicher.'],['Ich muss Sie etwas fragen.',false,'Das klingt dringend.'+W+'Frau Melnyk legt erschrocken den Hörer weg: „Was ist passiert?“ Finn wollte nur wissen, wo die Kaffeetassen sind.'+E]]}
-],true);
-mcList('hBecker1',null,[
- {sit:'Lesen Sie Petras Zettel noch einmal.',s:'Wer möchte, dass Frau Melnyk anruft?',o:[['Herr Becker. Er möchte einen Rückruf.',true,'Genau. „Sie möchten bitte …“ ist hier sein Wunsch, nicht der Wunsch von Frau Melnyk.'],['Frau Melnyk. Sie hat Lust zu telefonieren.',false,'Das ist die Becker-Falle!'+W+'Frau Melnyk liest den Zettel: „Ich möchte? Ich möchte gar nichts.“ Sie legt den Zettel weg. Jonas wartet in Köln bis zum Abend.'+E],['Petra. Sie möchte telefonieren.',false,'Petra schreibt nur die Nachricht. Sie ist die Botin.']]}
-],true);
-document.querySelector('#hBecker1').addEventListener('click',()=>{if(document.querySelector('#hBecker1 .q').dataset.done)$('hBeckerRegel').hidden=false});
-mcList('hBecker2','hBecker2Stat',[
- {sit:'Frau Haddad ist nicht im Büro. Petra sagt am Telefon zu einem Kunden:',s:'„Frau Haddad lässt ausrichten: Sie möchten bitte morgen noch einmal anrufen.“',o:[['Frau Haddad möchte, dass der Kunde morgen anruft.',true,'Genau. Es ist Frau Haddads Bitte.'],['Der Kunde hat Lust, morgen anzurufen.',false,'Das ist die Becker-Falle. Der Kunde wird gebeten.'],['Petra möchte morgen anrufen.',false,'Petra gibt nur die Nachricht weiter.']]},
- {sit:'Frau Melnyk sagt zu Petra: „Herr Sommer soll mich bitte zurückrufen.“ Petra schreibt Herrn Sommer eine E-Mail.',s:'Was schreibt Petra?',o:[['Sie möchten bitte Frau Melnyk zurückrufen.',true,'Höflich. Der Kunde versteht: Frau Melnyk bittet darum.'],['Sie sollen Frau Melnyk zurückrufen.',"mid",'Das ist richtig. Für einen Kunden klingt es aber etwas direkt.'],['Sie wollen Frau Melnyk zurückrufen.',false,'„wollen“ ist der eigene Plan von Herrn Sommer.'+W+'Herr Sommer antwortet: „Will ich das? Davon weiß ich nichts.“'+E]]},
- {sit:'Nora findet einen Zettel auf ihrem Tisch:',s:'„Nora, Pawel hat angerufen. Du möchtest bitte ins Lager kommen.“',o:[['Pawel möchte, dass Nora ins Lager kommt.',true,'Genau. Auch mit „du“ gibt es die Becker-Falle.'],['Nora hat Lust, ins Lager zu gehen.',false,'Nora wird gebeten. Es ist Pawels Wunsch.'],['Pawel möchte ins Lager kommen.',false,'Pawel ist schon im Lager. Er möchte, dass Nora kommt.']]}
-],true);
-slotTask('hSlot',[
- {ins:'helfen',w:['Könnten','Sie','mir','bitte'],end:'?',ok:[4],no:'Da nicht. Auch in der höflichen Frage steht das zweite Verb am Ende.',e:'Könnten Sie mir bitte helfen?'},
- {ins:'zeigen',w:['Kannst','du','mir','das','noch einmal'],end:'?',ok:[5],no:'Da nicht. Das zweite Verb geht ganz ans Ende.',e:'Kannst du mir das noch einmal zeigen?'},
- {ins:'aufmachen',w:['Darf','ich','das Fenster'],end:'?',ok:[3],no:'Da nicht. Das zweite Verb geht ganz ans Ende. „aufmachen“ bleibt ein Wort.',e:'Darf ich das Fenster aufmachen?'},
- {ins:'zurückrufen',w:['Sie','möchten','Herrn Becker','bitte'],ok:[4],no:'Da nicht. „möchten“ steht auf Position 2, das zweite Verb ganz am Ende.',e:'Sie möchten Herrn Becker bitte zurückrufen.'},
- {ins:'unterschreiben',w:['Könnten','Sie','das','heute noch'],end:'?',ok:[4],no:'Da nicht. Das zweite Verb geht ganz ans Ende.',e:'Könnten Sie das heute noch unterschreiben?'}
-],'Wohin kommt');
-mcList('hMix','hMixStat',[
- {sit:'Ein Kunde ruft an. Petra versteht den Namen nicht.',o:[['Könnten Sie Ihren Namen bitte buchstabieren?',true,'Höflich, und das zweite Verb steht am Ende.'],['Könnten Sie bitte buchstabieren Ihren Namen?',false,'Die Höflichkeit stimmt. Aber „buchstabieren“ gehört ans Ende.'],['Buchstabieren Sie!',false,'Das ist ein Befehl. Der Kunde ist dann vielleicht beleidigt.']]},
- {sit:'Finn möchte früher gehen. Er hat einen Arzttermin. Er fragt Frau Lenz:',o:[['Darf ich heute eine Stunde früher gehen?',true,'Finn fragt um Erlaubnis.'],['Muss ich heute eine Stunde früher gehen?',false,'Das heißt: Ist das meine Pflicht?'+W+'Frau Lenz: „Nein, natürlich nicht!“ Finn bleibt. Der Arzttermin auch, aber ohne Finn.'+E],['Kann ich heute eine Stunde früher gehen?',"mid",'Im Alltag sagt man das oft. Mit „darf“ fragt Finn aber klar um Erlaubnis.']]},
- {sit:'Auf Noras Tisch liegt ein Zettel: „Herr Brückner hat angerufen. Sie möchten ihn bitte zurückrufen.“',s:'Was macht Nora?',o:[['Sie ruft Herrn Brückner zurück.',true,'Herr Brückner möchte das.'],['Nichts. Sie hat keine Lust.',false,'Becker-Falle! „Sie möchten“ ist hier nicht Noras Wunsch, sondern Herrn Brückners Bitte.'],['Sie wartet, bis Herr Brückner noch einmal anruft.',false,'Herr Brückner wartet auf ihren Anruf.']]},
- {sit:'Pawel und Nora duzen sich. Nora braucht Hilfe.',o:[['Kannst du mir bitte helfen?',true,'Freundlich und richtig.'],['Können Sie mir bitte helfen?',"mid",'Höflich, aber Pawel und Nora duzen sich. Pawel denkt: Ist sie sauer auf mich?'],['Kannst du mir bitte?',false,'Das zweite Verb fehlt: Kannst du mir bitte helfen?']]}
-],true);
+Lehrwerk.abschluss();
 </script>
-<script src="../assets/navi.js" defer></script>
-</body></html>
+</body>
+</html>

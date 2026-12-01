@@ -574,3 +574,38 @@ input.luecke.umformen-eingabe { display: block; width: 100%; box-sizing: border-
 .umformen-bilanzliste li { margin: 0.2rem 0; }
 .umformen .knopf.umformen-vonvorn { margin-left: auto; }
 .umformen .knopf.umformen-vonvorn--scharf { border-color: var(--rose-tief); background: var(--rose); }
+
+/* Auswahl mit Ampel (situation, geht, hinweise, spalte) */
+.frage .situation { margin: 0 0 0.25rem; font-size: 0.92rem; color: var(--tinte-weich); }
+.wahl.wahl--spalte { display: flex; flex-direction: column; align-items: stretch; }
+.wahl.wahl--spalte button { text-align: left; }
+.wahl button.geht { background: #FDE9CF; border-color: #D9A54A; }
+.rueckmeldung .folge { display: block; margin-top: 0.4rem; padding-top: 0.4rem; border-top: 1px dashed #E7B7B7; }
+
+/* Lückenklick (Lehrwerk.lueckenklick) */
+.lueckenklick-satz { font-family: var(--display); font-size: 1.25rem; line-height: 2.2; margin: 0.3rem 0; }
+.lueckenklick-slot { display: inline-block; min-width: 1.9rem; margin: 0 0.15rem; padding: 0 0.4rem; border: 2px dashed #B9D3C2; border-radius: 8px; background: #fff; color: #8FB39C; font: 700 0.95rem/1.7 var(--mono, monospace); cursor: pointer; vertical-align: middle; }
+.lueckenklick-slot:hover { background: var(--karte); }
+.lueckenklick-slot.falsch { border-color: var(--rose-tief); background: var(--rose); }
+.lueckenklick-slot.richtig { border-style: solid; border-color: var(--salbei-tief); background: var(--salbei); color: var(--tinte); font: 700 1.2rem/1.7 var(--display); cursor: default; }
+
+/* Würfelbude (Lehrwerk.wuerfelbude) */
+.wuerfelbude { margin: 1rem 0 1.5rem; padding: 1rem 1.1rem; background: var(--karte); border: 1px solid var(--linie); border-radius: 8px; }
+.wuerfelbude-satz { font-family: var(--display); font-size: 1.3rem; margin: 0.2rem 0 0.6rem; }
+.wuerfelbude-stand { font-size: 0.85rem; color: var(--tinte-weich); margin: 0.4rem 0 0; }
+
+/* Vergleichsfelder, Checkliste, Ampel-Legende (modalverben-grundlagen) */
+.lw-zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin: 0.8rem 0; }
+.lw-zwei-feld { border-radius: 10px; padding: 0.8rem 1rem; background: #EAF0F7; }
+.lw-zwei-feld--gut { background: #E3F1E8; }
+.lw-zwei-feld--stop { background: #FBE3E3; }
+.lw-zwei-kopf { font-family: var(--display); font-size: 1.2rem; margin: 0 0 0.3rem; }
+.kann-ich { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.kann-ich li { background: var(--karte); border: 1px solid var(--linie); border-radius: 8px; padding: 0.6rem 0.9rem; }
+.kann-ich li::before { content: "✓ "; color: var(--salbei-tief); font-weight: 700; }
+.ampel-legende { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; }
+.ampel { border-radius: 999px; padding: 0.1rem 0.7rem; }
+.ampel--gruen { background: var(--salbei); } .ampel--gelb { background: #FDE9CF; } .ampel--rot { background: var(--rose); }
+.vorlage-zeile { font-family: var(--display); font-size: 1.15rem; }
+.kasten.notiz { background: #FFFBE8; font-family: var(--display); font-size: 1.15rem; max-width: 34rem; }
+.klein { font-size: 0.88rem; color: var(--tinte-weich); }

@@ -305,28 +305,76 @@ window.Lehrwerk = (function () {
   }
 
   /* fragen: [{ id, text, optionen: [], richtig: [] , erklaerung }]
-     richtig ist IMMER eine Liste – auch bei nur einer Lösung. */
-  function auswahl(zielId, fragen) {
+     richtig ist IMMER eine Liste – auch bei nur einer Lösung.
+
+     Erweitert (Ampel, seit 1.12.2026 – erster Einsatz modalverben-grundlagen):
+       situation: Satz über der Aufgabe (wer, wo, was ist los)
+       geht:      Optionen, die auch gehen (gelb) – zählen als gelöst
+       hinweise:  { 'Option': 'Rückmeldung genau zu dieser Option' } (HTML erlaubt, z. B. Fehler mit Folgen)
+       nochmal:   true – eine falsche Option wird nur gesperrt, man darf weiter wählen
+       spalte:    true – Optionen untereinander (lange Sätze)
+     optionen.aufdecken: Element-ID, die sichtbar wird, sobald alle Fragen gelöst sind. */
+  function auswahl(zielId, fragen, optionen) {
     const box = document.getElementById(zielId);
     if (!box) return;
     M.teile.push({ art: 'auswahl', name: zielId, fragen: fragen, blatt: blattVon(zielId) });
+    const aufdecken = optionen && optionen.aufdecken ? document.getElementById(optionen.aufdecken) : null;
+    function pruefeAufdecken() {
+      if (!aufdecken) return;
+      if (fragen.every(f => { const w = M.stand[zielId + ':' + f.id]; return w && (f.richtig.includes(w) || (f.geht || []).includes(w)); })) aufdecken.hidden = false;
+    }
 
     fragen.forEach(f => {
       const div = document.createElement('div');
       div.className = 'frage';
-      div.innerHTML = '<p>' + f.text + '</p>';
+      div.innerHTML = (f.situation ? '<p class="situation">' + f.situation + '</p>' : '') + (f.text ? '<p>' + f.text + '</p>' : '');
 
       const wahl = document.createElement('div');
-      wahl.className = 'wahl';
+      wahl.className = 'wahl' + (f.spalte ? ' wahl--spalte' : '');
       const rueck = document.createElement('p');
       rueck.className = 'rueckmeldung';
       rueck.hidden = true;
+      const ampel = !!(f.geht || f.hinweise || f.nochmal);
 
       f.optionen.forEach(opt => {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = opt;
         b.addEventListener('click', () => {
+          if (ampel) {
+            const richtig = f.richtig.includes(opt), geht = (f.geht || []).includes(opt);
+            const hinweis = (f.hinweise || {})[opt];
+            rueck.hidden = false;
+            if (richtig || geht) {
+              wahl.querySelectorAll('button').forEach(x => {
+                x.disabled = true;
+                if (f.richtig.includes(x.textContent)) x.classList.add('richtig');
+              });
+              if (geht) {
+                b.classList.add('geht');
+                rueck.innerHTML = '<strong>Geht auch.</strong> ' + (hinweis || '') + (f.erklaerung ? ' ' + f.erklaerung : '');
+              } else {
+                const andere = f.richtig.filter(r => r !== opt);
+                rueck.innerHTML = '<strong>' + (f.geht || f.hinweise ? 'Passt am besten.' : 'Richtig.') + '</strong> ' +
+                  (hinweis || f.erklaerung || '') + (andere.length ? ' Ebenso möglich: ' + andere.join(' · ') : '');
+              }
+              M.stand[zielId + ':' + f.id] = opt;
+              speichern();
+              standZeigen();
+              pruefeAufdecken();
+            } else {
+              b.classList.add('falsch');
+              b.disabled = true;
+              rueck.innerHTML = '<strong>Passt hier nicht.</strong> ' + (hinweis || 'Versuchen Sie es noch einmal.');
+              if (!f.nochmal) {
+                wahl.querySelectorAll('button').forEach(x => { x.disabled = true; if (f.richtig.includes(x.textContent)) x.classList.add('richtig'); });
+                M.stand[zielId + ':' + f.id] = opt;
+                speichern();
+                standZeigen();
+              }
+            }
+            return;
+          }
           const ok = f.richtig.includes(opt);
           wahl.querySelectorAll('button').forEach(x => x.disabled = true);
           b.classList.add(ok ? 'richtig' : 'falsch');
@@ -357,6 +405,7 @@ window.Lehrwerk = (function () {
         const t = [...wahl.querySelectorAll('button')].find(x => x.textContent === M.stand[zielId + ':' + f.id]);
         if (t) t.click();
       }
+      pruefeAufdecken();
     });
   }
 
@@ -1387,6 +1436,116 @@ window.Lehrwerk = (function () {
     zeichnen();
   }
 
+  /* Lückenklick: Ein Wort ist gegeben, die Lernenden klicken die Lücke an, in die es gehört.
+     config: { frage: 'Wohin kommt', aufgaben: [{ id, einsetzen, woerter: [...], ende: '.', richtig: [Lückennummer],
+               hinweis: 'Meldung bei falscher Lücke', erklaerung: 'ganzer Satz' }] }
+     Lücke 0 steht vor dem ersten Wort, Lücke n nach dem letzten. */
+  function lueckenklick(zielId, config) {
+    const box = document.getElementById(zielId);
+    const aufgaben = (config && config.aufgaben) || [];
+    if (!box || !aufgaben.length) return;
+    M.teile.push({ art: 'lueckenklick', name: zielId, anzahl: aufgaben.length, blatt: blattVon(zielId) });
+    box.classList.add('lueckenklick');
+    function zaehlen() {
+      M.stand['_' + zielId] = aufgaben.filter(a => M.stand['lk:' + zielId + ':' + a.id]).length;
+      speichern(); standZeigen();
+    }
+    aufgaben.forEach(a => {
+      const div = document.createElement('div');
+      div.className = 'frage';
+      const kopf = document.createElement('p');
+      kopf.className = 'situation';
+      kopf.innerHTML = (config.frage || 'Wohin kommt') + ' <strong class="verb">' + a.einsetzen + '</strong>?';
+      const satz = document.createElement('p');
+      satz.className = 'lueckenklick-satz';
+      const rueck = document.createElement('p');
+      rueck.className = 'rueckmeldung';
+      rueck.hidden = true;
+      const slots = [];
+      function slot(k) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'lueckenklick-slot'; b.textContent = '+';
+        b.setAttribute('aria-label', 'Lücke ' + (k + 1));
+        b.addEventListener('click', () => treffen(k, b));
+        slots.push(b);
+        return b;
+      }
+      function treffen(k, b) {
+        if (div.dataset.fertig) return;
+        rueck.hidden = false;
+        if (a.richtig.includes(k)) {
+          div.dataset.fertig = '1';
+          slots.forEach(x => { if (x !== b) x.replaceWith(document.createTextNode(' ')); });
+          b.textContent = a.einsetzen; b.classList.add('richtig'); b.disabled = true;
+          rueck.innerHTML = '<strong>Richtig.</strong> ' + (a.erklaerung || '');
+          M.stand['lk:' + zielId + ':' + a.id] = k;
+          zaehlen();
+        } else {
+          b.classList.add('falsch');
+          rueck.innerHTML = a.hinweis || 'Da nicht. Versuchen Sie eine andere Lücke.';
+        }
+      }
+      a.woerter.forEach((w, k) => { satz.appendChild(slot(k)); satz.appendChild(document.createTextNode(' ' + w + ' ')); });
+      satz.appendChild(slot(a.woerter.length));
+      satz.appendChild(document.createTextNode(a.ende || '.'));
+      div.appendChild(kopf); div.appendChild(satz); div.appendChild(rueck);
+      box.appendChild(div);
+      const gespeichert = M.stand['lk:' + zielId + ':' + a.id];
+      if (gespeichert !== undefined && slots[gespeichert]) treffen(gespeichert, slots[gespeichert]);
+    });
+    zaehlen();
+  }
+
+  /* Würfelbude: Der Zufall setzt Person, Verb und Aufgabe zusammen; die Lernenden wählen die richtige Form.
+     config: { verben: [['müssen', ['muss','musst','muss','müssen','müsst','müssen']], …],
+               personen: [['Ich', 0, 'ich'], …],   // Anzeige, Formnummer 0–5, Erklärung
+               aktionen: ['den Drucker hypnotisieren', …] }
+     Ohne Lernstand: Es ist ein Spiel ohne Ende. */
+  function wuerfelbude(zielId, config) {
+    const box = document.getElementById(zielId);
+    if (!box || !config) return;
+    box.classList.add('wuerfelbude');
+    box.innerHTML = '<p class="situation"></p><p class="wuerfelbude-satz" aria-live="polite"></p><div class="wahl"></div>' +
+      '<p class="rueckmeldung" hidden aria-live="polite"></p><div class="knopfreihe"><button type="button" class="knopf">Würfeln 🎲</button></div><p class="wuerfelbude-stand"></p>';
+    const info = box.querySelector('.situation'), satz = box.querySelector('.wuerfelbude-satz'),
+      wahl = box.querySelector('.wahl'), rueck = box.querySelector('.rueckmeldung'),
+      knopf = box.querySelector('.knopf'), stand = box.querySelector('.wuerfelbude-stand');
+    const zufall = liste => liste[Math.floor(Math.random() * liste.length)];
+    let letzte = '', fertig = false, versucht = false, gesamt = 0, erste = 0;
+    function wuerfeln() {
+      let p, v, a, schluessel;
+      do { p = zufall(config.personen); v = zufall(config.verben); a = zufall(config.aktionen); schluessel = p[0] + v[0] + a; } while (schluessel === letzte);
+      letzte = schluessel; fertig = false; versucht = false;
+      const form = v[1][p[1]];
+      info.textContent = 'Modalverb: ' + v[0] + (p[0] === 'Sie' ? ' · höfliche Anrede' : '');
+      satz.textContent = p[0] + ' ___ ' + a + '.';
+      rueck.hidden = true; wahl.replaceChildren();
+      mischen([...new Set(v[1])]).forEach(f => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = f;
+        b.addEventListener('click', () => {
+          if (fertig) return;
+          rueck.hidden = false;
+          if (f === form) {
+            fertig = true; gesamt++; if (!versucht) erste++;
+            b.classList.add('richtig'); wahl.querySelectorAll('button').forEach(x => x.disabled = true);
+            satz.textContent = p[0] + ' ' + form + ' ' + a + '.';
+            rueck.textContent = 'Richtig! ' + p[2] + ' → ' + form + '.';
+            stand.textContent = 'Beim ersten Versuch gelöst: ' + erste + ' von ' + gesamt;
+            knopf.disabled = false;
+          } else {
+            versucht = true; b.classList.add('falsch'); b.disabled = true;
+            rueck.textContent = 'Noch nicht. Die Person ist ' + p[2] + '. Welche Form passt dazu?';
+          }
+        });
+        wahl.appendChild(b);
+      });
+      knopf.disabled = true;
+    }
+    knopf.addEventListener('click', wuerfeln);
+    wuerfeln();
+  }
+
   /* Externer Lernbaustein: Quizlet, Kahoot oder ein Video.
      Gemeinsam sind Platzhalter, bewusster Klick und Ausweichlink.
      Die Einbettungsadresse baut jeder Anbieter anders, deshalb steht die
@@ -1518,7 +1677,7 @@ window.Lehrwerk = (function () {
   function teilStand(t) {
     if (t.art === 'auswahl') {
       return {
-        richtig: t.fragen.filter(f => M.stand[t.name + ':' + f.id] && f.richtig.includes(M.stand[t.name + ':' + f.id])).length,
+        richtig: t.fragen.filter(f => M.stand[t.name + ':' + f.id] && (f.richtig.includes(M.stand[t.name + ':' + f.id]) || (f.geht || []).includes(M.stand[t.name + ':' + f.id]))).length,
         gesamt: t.fragen.length
       };
     }
@@ -1801,5 +1960,5 @@ window.Lehrwerk = (function () {
     return html;
   }
 
-  return { bereich, modul, reiter, auswahl, luecken, wortbank, zuordnen, gruppieren, satzfolge, umformen, extern, frei, abstimmung, ergebnis, abschluss, szene };
+  return { bereich, modul, reiter, auswahl, luecken, wortbank, zuordnen, gruppieren, satzfolge, umformen, lueckenklick, wuerfelbude, extern, frei, abstimmung, ergebnis, abschluss, szene };
 })();

@@ -515,6 +515,29 @@ Antwort automatisch die übrigen Möglichkeiten („Ebenso möglich: denn“).
 Eine Aufgabe, bei der zwei Antworten sprachlich korrekt sind, aber nur eine
 gewertet wird, gilt als Fehler.
 
+**Ampel-Erweiterung (seit 1.12.2026, erster Einsatz `modalverben-grundlagen.html`)** – alle Felder optional, ohne sie verhält sich `auswahl` wie bisher:
+
+```js
+{ id: 'w2',
+  situation: 'Frau Melnyk hat zu Nora gesagt: „Bringen Sie bitte die Post zu Petra.“',  // Zeile über der Aufgabe
+  text: 'Ich ___ die Post zu Petra bringen.',
+  optionen: ['muss', 'will', 'soll'],
+  richtig: ['soll'],
+  geht: ['muss'],                       // gelb: geht auch, zählt als gelöst
+  hinweise: { 'will': 'Es ist nicht Noras Plan …', 'muss': 'Mit „soll“ hört Pawel aber …' },  // HTML erlaubt (Fehler mit Folgen: <span class="folge">…</span>)
+  nochmal: true,                        // falsche Option wird nur gesperrt, weiter wählen
+  spalte: true }                        // lange Optionen untereinander
+```
+Dritter Parameter: `Lehrwerk.auswahl('box', fragen, { aufdecken: 'element-id' })` – das Element (z. B. eine Regel mit `hidden`) erscheint, sobald alle Fragen gelöst sind.
+
+### Datenformat Lückenklick
+
+`Lehrwerk.lueckenklick('box', { frage: 'Wohin kommt', aufgaben: [{ id, einsetzen: 'anrufen', woerter: ['Ich', 'muss', 'Pawel', 'heute'], ende: '.', richtig: [4], hinweis: 'Da nicht. …', erklaerung: 'Ich muss Pawel heute anrufen.' }] })` – Lücke 0 steht vor dem ersten Wort, Lücke n nach dem letzten. Klassen: `.lueckenklick-satz`, `.lueckenklick-slot`.
+
+### Datenformat Würfelbude
+
+`Lehrwerk.wuerfelbude('box', { verben: [['müssen', ['muss','musst','muss','müssen','müsst','müssen']]], personen: [['Ich', 0, 'ich']], aktionen: ['den Drucker hypnotisieren'] })` – Zufallssatz, Form wählen; ohne Lernstand (Spiel ohne Ende).
+
 ### Datenformat Lückentext
 
 ```js

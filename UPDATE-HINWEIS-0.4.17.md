@@ -9,3 +9,7 @@ Grammatisch richtige Alternativen werden akzeptiert (Objekt auf Position 1, Name
 **Passiv Reiter 1:** vier gemeinsame Beispiele vor dem Glücksrad (Befund 30.11.).
 
 **Alle Seiten:** `lehrwerk.js?v=20261201a`.
+
+**Modalverben: die Grundlagen ins Bausteinsystem überführt (1.12.):** Inhalte unverändert (alle Situationen, Ampel grün/gelb/rot, Fehler mit Folgen, Regeln zum Aufdecken, Lückenklicks, Satzbauer, Würfelbude). Jetzt mit Plattform-Rahmen, Lernstand, Kursurteil. Neue Bausteine `lueckenklick` und `wuerfelbude`; `auswahl` mit optionalen Feldern `situation`, `geht`, `hinweise`, `nochmal`, `spalte` und `{ aufdecken }`. Wordwall-Spiele und Reiter 6 „Jetzt sprechen Sie!“ folgen mit den Einbettungscodes.
+
+**Alle Seiten:** `lehrwerk.js?v=20261201b`, `aufgaben.css?v=20261201b`.
