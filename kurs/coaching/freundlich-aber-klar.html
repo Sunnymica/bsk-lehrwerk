@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yuliia · Freundlich, aber klar</title>
 <style>
-:root{--ink:#24324d;--amber:#96506e;--pale:#f8ecf1;--sky:#eaf0f7;--cream:#fdfaf7;--line:#e5dbe0;--muted:#6b6f7a;--ok:#2e6b4a;--bad:#b03030}
+:root{--ink:#24324d;--amber:#96506e;--pale:#f8ecf1;--sky:#eaf0f7;--cream:#fdfaf7;--line:#e5dbe0;--muted:#6b6f7a;--ok:#2e6b4a;--bad:#b03030;--nv:#b5651d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 button,textarea,input{font:inherit;color:inherit}
@@ -111,24 +111,43 @@ table.feld .k{color:var(--bad);font-weight:700}
 .leiter .gut{background:#d8eedf;border:2px solid var(--ok)}
 .leiter .hart{background:#fbd5d5;margin-left:12%}
 button.so{font-size:19px}
+/* aus „Schnell und richtig“ (zusammengeführt 3.12.2026) */
+.merk{font:23px/1.4 Georgia,serif;background:#fff3e0;border-left:6px solid var(--nv);border-radius:10px;padding:16px 22px;margin:16px 0}
+.kon{color:var(--bad);font-weight:700}
+.end{color:var(--nv);font-weight:700}
+table.feld tr.sep td{border-top:3px solid var(--line)}
+.leiter .st .rnum{margin:0}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#fff}
+.q .s{font:22px/1.4 Georgia,serif;margin-bottom:8px}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap}
+.q .opts.col{flex-direction:column;align-items:stretch}
+.q .opts.col button{text-align:left}
+.q .fb{margin-top:10px;font-size:17px;border-radius:10px;padding:10px 14px}
+.q .fb.ok{background:#e3f1e8}
+.q .fb.no{background:#fbe3e3}
+.gap{display:inline-block;min-width:90px;border-bottom:2px solid var(--amber)}
+.apline{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:20px}
+.ua{background:var(--sky);border-radius:10px;padding:10px 14px;font-size:18px}
 </style>
 </head><body>
 <header>
   <a href="../einzelcoaching.html" style="display:inline-block;margin-bottom:10px;color:inherit;font-size:15px">← Einzelcoaching</a>
   <div class="eyebrow">Einzelcoaching · Yuliia</div>
   <h1>Freundlich, aber klar</h1>
-  <p class="sub">Jemand steht ohne Termin am Empfang und will sofort zur Beraterin. Du bleibst ruhig, sagst Nein und bietest trotzdem etwas an. Danach übergibst du sachlich an die Kollegin.</p>
+  <p class="sub">Zuerst erzählst du von deiner Arbeit, und wir machen deine Sätze sauber. Dann steht jemand ohne Termin am Empfang und will sofort zur Beraterin. Du bleibst ruhig, sagst Nein und bietest trotzdem etwas an. Danach übergibst du sachlich an die Kollegin.</p>
 </header>
 <div class="wrap">
 <nav>
   <button data-tab="t1" class="active">1 · Mein Arbeitsplatz</button>
-  <button data-tab="t2">2 · Ohne Termin</button>
-  <button data-tab="t3">3 · Freundlich, aber klar</button>
-  <button data-tab="t4">4 · Bootcamp</button>
-  <button data-tab="t5">5 · Du bist dran</button>
-  <button data-tab="t6">6 · Rollenspiel</button>
-  <button data-tab="t7">7 · Die Übergabe</button>
-  <button data-tab="t8">8 · Das kann ich</button>
+  <button data-tab="r1">2 · Deine Fehler – erklärt</button>
+  <button data-tab="r2">3 · Deine Sätze – trainiert</button>
+  <button data-tab="t2">4 · Ohne Termin</button>
+  <button data-tab="t3">5 · Freundlich, aber klar</button>
+  <button data-tab="t4">6 · Bootcamp Frau Winter</button>
+  <button data-tab="t5">7 · Du bist dran</button>
+  <button data-tab="t6">8 · Rollenspiel</button>
+  <button data-tab="t7">9 · Die Übergabe</button>
+  <button data-tab="t8">10 · Das kann ich</button>
 </nav>
 <main>
 
@@ -146,6 +165,7 @@ button.so{font-size:19px}
       <div class="card"><div class="num">5</div>Was ist manchmal schwierig?<details><summary>Satzanfänge</summary>Schwierig ist es, wenn … · Dann muss ich … · Manchmal darf ich nicht …</details><textarea class="ap" data-k="ap5" placeholder="Hier schreiben …" style="margin-top:8px"></textarea></div>
       <div class="card"><div class="num">6</div>Was gefällt dir an deiner Arbeit?<details><summary>Satzanfänge</summary>Mir gefällt, dass … · Ich mag es, wenn … · Am liebsten …</details><textarea class="ap" data-k="ap6" placeholder="Hier schreiben …" style="margin-top:8px"></textarea></div>
     </div>
+    <div class="hint"><b>Fertig?</b> In Reiter 2 schauen wir uns deine Sätze genau an und machen sie sauber.</div>
   </div>
   <div class="panel">
     <h2>Mein Tag in fünf Sätzen</h2>
@@ -160,6 +180,167 @@ button.so{font-size:19px}
     </table>
     <div class="pair"><div class="no">✗ Zuerst ich öffne die Post.</div><div class="yes">✓ Zuerst öffne ich die Post.</div></div>
     <div class="hint"><b>Jetzt du:</b> Zuerst … · Um … Uhr … · Danach … · Am Nachmittag … · Zum Schluss …</div>
+  </div>
+</section>
+
+<!-- 2 DEINE FEHLER – ERKLÄRT (aus „Schnell und richtig“) -->
+<section id="r1" hidden>
+  <div class="panel">
+    <h2>Deine Fehler – erklärt</h2>
+    <p>In Reiter 1 hast du von deiner Arbeit erzählt. Jetzt machen wir deine Sätze sauber. Immer zuerst: Warum ist es falsch? Dann gleich ausprobieren.</p>
+    <div class="hint">Du sprichst schnell und hast viele Wörter. Die Fehler kommen fast immer vom Tempo, nicht vom Wissen.</div>
+  </div>
+  <div class="panel">
+    <h2>Das Verb wandert ans Ende</h2>
+    <p>Das kennst du schon: Nach <span class="kon">weil, wenn, dass</span> steht das Verb am Ende. <b>Neu:</b> Das passiert auch nach zwei anderen Wörtern.</p>
+    <table class="feld">
+      <tr><th>Hauptsatz</th><th>Wort</th><th>Mitte</th><th class="e">Ende<br><small>Verb</small></th></tr>
+      <tr><td>Ich rufe an,</td><td class="k">weil</td><td>ich eine Frage</td><td class="e">habe.</td></tr>
+      <tr class="sep"><td>Ich frage,</td><td class="k">was</td><td>ich für Sie tun</td><td class="e">kann.</td></tr>
+      <tr><td>Der Betreuer entscheidet,</td><td class="k">wie viel Geld</td><td>der Klient abholen</td><td class="e">darf.</td></tr>
+      <tr class="sep"><td>Wir betreuen Menschen,</td><td class="k">die</td><td>Schwierigkeiten im Leben</td><td class="e">haben.</td></tr>
+      <tr><td>Zu uns kommen Leute,</td><td class="k">die</td><td>Sozialleistungen</td><td class="e">bekommen.</td></tr>
+    </table>
+    <div class="merk">Fragewort am Satzanfang mit „?“ → Verb auf Platz 2.<br>Fragewort <b>mitten im Satz</b> → Verb ans Ende.<br>„die“ nach einem Nomen → Verb ans Ende.</div>
+    <div class="pair"><div class="no">✗ Ich frage, was kann ich tun.</div><div class="yes">✓ Was kann ich tun? · Ich frage, was ich tun kann.</div></div>
+    <div class="pair"><div class="no">✗ Wir betreuen Menschen, die haben Schwierigkeiten.</div><div class="yes">✓ Wir betreuen Menschen, die Schwierigkeiten haben.</div></div>
+  </div>
+  <div class="panel">
+    <h2>Gleich ausprobieren</h2>
+    <p>Welcher Satz ist richtig?</p>
+    <div id="sr_q1Box"></div>
+    <p class="stat" id="sr_q1Stat"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Die Leute kommen</h2>
+    <p>„Leute“ gibt es nur in der Mehrzahl. Es gibt kein „ein Leut“. Darum steht das Verb immer in der Mehrzahl, wie bei „sie“ (Mehrzahl).</p>
+    <table class="feld">
+      <tr><th>Einzahl</th><th>Mehrzahl</th></tr>
+      <tr><td>Ein Mensch <span class="verb">kommt</span>. · Jemand <span class="verb">kommt</span>.</td><td>Die Leute <span class="verb">kommen</span>. · Sie <span class="verb">kommen</span>.</td></tr>
+      <tr><td>Die Klientin <span class="verb">hat</span> eine Frage.</td><td>Viele Leute <span class="verb">haben</span> eine Frage.</td></tr>
+    </table>
+    <div class="merk">Achtung, Falle: Wenn „Leute“ <b>hinter</b> dem Verb steht, vergisst man es leicht.<br>Zu uns <span class="verb">kommen</span> meistens Leute.</div>
+    <div class="pair"><div class="no">✗ Zu uns kommt meistens Leute.</div><div class="yes">✓ Zu uns kommen meistens Leute.</div></div>
+    <div class="hint"><b>Trick:</b> Erst den Satz bis zum Ende denken, dann das Verb anpassen. Oder im Kopf „Leute“ durch „sie“ ersetzen: Sie kommen.</div>
+  </div>
+  <div class="panel">
+    <h2>Gleich ausprobieren</h2>
+    <p>Welche Form passt?</p>
+    <div id="sr_q2Box"></div>
+    <p class="stat" id="sr_q2Stat"></p>
+  </div>
+
+  <div class="panel">
+    <h2>richtig oder richtige?</h2>
+    <p>Dasselbe Wort, einmal mit Endung, einmal ohne. Wann was? Es gibt drei Plätze im Satz.</p>
+    <div class="leiter">
+      <div class="st"><span class="rnum">1</span><div><b>Vor einem Nomen → mit Endung</b><br>eine richtig<span class="end">e</span> Entscheidung · der wichtig<span class="end">e</span> Termin · bei verschieden<span class="end">en</span> Terminen<small>Das Wort beschreibt das Nomen. Es passt sich an: der, die, das, Mehrzahl, Fall.</small></div></div>
+      <div class="st"><span class="rnum">2</span><div><b>Nach „sein“ oder „werden“ → ohne Endung</b><br>Die Entscheidung ist richtig. · Meine Aufgabe ist nicht schwierig.<small>Das Wort beschreibt auch hier das Nomen, steht aber allein hinter dem Verb.</small></div></div>
+      <div class="st"><span class="rnum">3</span><div><b>Beim Verb → ohne Endung</b><br>Sie geht richtig mit Geld um. · Die Anruferin spricht schnell. · Ich erkläre es genau.<small>Das Wort sagt, <b>wie</b> man etwas macht. Dann heißt es Adverb und hat nie eine Endung.</small></div></div>
+    </div>
+    <div class="merk">Fragetest:<br>„Was für eine Entscheidung?“ → eine richtig<span class="end">e</span> Entscheidung (mit Endung)<br>„Wie geht sie mit Geld um?“ → richtig (ohne Endung)</div>
+    <div class="ua"><b>Ukrainisch und Deutsch:</b> Im Ukrainischen ändert sich das Wort: правильний → правильно. Im Deutschen gibt es keine extra Form. Das Adverb ist einfach das Wort <b>ohne Endung</b>: richtig.</div>
+    <div class="pair"><div class="no">✗ Wir helfen, mit Geld richtige umzugehen.</div><div class="yes">✓ Wir helfen, mit Geld richtig umzugehen.</div></div>
+  </div>
+  <div class="panel">
+    <h2>Gleich ausprobieren</h2>
+    <p>Mit Endung oder ohne?</p>
+    <div id="sr_q3Box"></div>
+    <p class="stat" id="sr_q3Stat"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Noch ein paar Stolpersteine</h2>
+    <p>Auch diese Fehler stehen in deinen Antworten aus Reiter 1.</p>
+
+    <h3>1 · Nach „können“: das Verb in der Grundform</h3>
+    <div class="pair"><div class="no">✗ Die Leute können ihren Tag nicht allein organisiert.</div><div class="yes">✓ Die Leute können ihren Tag nicht allein organisieren.</div></div>
+    <div class="box"><b>organisiert, telefoniert</b> sind Partizip II. Im Perfekt steht das Partizip II mit <b>haben</b> oder <b>sein</b>: Ich <span class="verb">habe</span> oft <span class="end">telefoniert</span>. Für jetzt und für „immer so“ nimmst du das Präsens: Ich <span class="verb">telefoniere</span> oft.</div>
+    <div class="pair"><div class="no">✗ Danach oft telefoniert.</div><div class="yes">✓ Danach telefoniere ich oft.</div></div>
+
+    <h3>2 · anrufen: Das „an“ kommt ans Ende</h3>
+    <div class="pair"><div class="no">✗ Gestern ruft das Personalmanagement und redet ohne Pause.</div><div class="yes">✓ Gestern hat das Personalmanagement angerufen und ohne Pause geredet.</div></div>
+    <div class="hint">Wie bei „Bescheid geben“: <span class="verb">Ich rufe</span> morgen <span class="end">an</span>. · <span class="verb">Ich gebe</span> Ihnen morgen <span class="end">Bescheid</span>. Und im Perfekt: hat <span class="end">angerufen</span>.</div>
+
+    <h3>3 · helfen wem? – betreuen wen?</h3>
+    <p>„Leuten“ ist nicht immer falsch. Es kommt auf das Verb an.</p>
+    <table class="feld">
+      <tr><th>Verb</th><th>Frage</th><th>Beispiel</th></tr>
+      <tr><td><b>helfen</b></td><td>wem?</td><td>Wir helfen <b>den Leuten</b>.</td></tr>
+      <tr><td><b>unterstützen, betreuen</b></td><td>wen?</td><td>Wir unterstützen und betreuen <b>die Leute</b>.</td></tr>
+    </table>
+    <div class="pair"><div class="no">✗ Wir helfen, unterstützen, betreuen Leuten.</div><div class="yes">✓ Wir helfen den Menschen und unterstützen und betreuen sie.</div></div>
+    <div class="small">Drei Verben, zwei Fälle – darum ist dieser Satz so schwer. Trick: Nach „helfen“ eine neue Satzhälfte anfangen.</div>
+
+    <h3>4 · der Klient – die Klienten</h3>
+    <div class="box">ein Klient · zwei Klient<b>en</b> · alle Klient<b>en</b> · die Klient<b>en</b>kasse</div>
+    <div class="pair"><div class="no">✗ Alle Klient dürfen Geld abholen.</div><div class="yes">✓ Alle Klienten dürfen Geld abholen.</div></div>
+
+    <h3>5 · Kleine Wörter: an und auf</h3>
+    <div class="pair"><div class="no">✗ Ich gebe Information zu Bezugsbetreuer.</div><div class="yes">✓ Ich gebe die Information an den Bezugsbetreuer weiter.</div></div>
+    <div class="pair"><div class="no">✗ Alle Klient bekommen Geld an eigene Konto.</div><div class="yes">✓ Alle Klienten bekommen das Geld auf ihr eigenes Konto.</div></div>
+    <div class="box">etwas <b>an</b> jemanden weitergeben · Geld <b>auf</b> ein Konto überweisen</div>
+
+    <h3>6 · kriegen oder bekommen?</h3>
+    <div class="box"><b>kriegen</b> ist umgangssprachlich. Unter Kollegen ist das okay. Am Telefon mit dem Amt oder mit dem gesetzlichen Betreuer klingt <b>bekommen</b> oder <b>erhalten</b> besser.<br>
+    Zu uns kommen Leute, die Sozialleistungen <b>bekommen</b>.</div>
+    <div class="small">Wortschatz-Ecke: Termine beim Arzt heißen <b>Arzttermine</b> (nicht „ärztliche Termine“).</div>
+  </div>
+  <div class="panel">
+    <h2>Gleich ausprobieren</h2>
+    <p>Welcher Satz stimmt?</p>
+    <div id="sr_q4Box"></div>
+    <p class="stat" id="sr_q4Stat"></p>
+  </div>
+</section>
+
+<!-- 3 DEINE SÄTZE – TRAINIERT (aus „Schnell und richtig“) -->
+<section id="r2" hidden>
+  <div class="panel">
+    <h2>Bootcamp: deine Sätze</h2>
+    <p>Diese Sätze kommen aus deinen Antworten in Reiter 1. Du siehst Bausteine. Sag sofort den ganzen Satz, laut. Dann kommt die Lösung. Richtig beim ersten Mal? Weiter. Nicht ganz? Die Karte kommt später noch einmal.</p>
+    <div class="hint"><b>Langsam ist erlaubt.</b> Lieber ein sauberer Satz in fünf Sekunden als drei schnelle mit Fehlern. Das Tempo kommt von allein.</div>
+    <div class="controls">
+      <button class="srcat active" data-cat="alle">Alles gemischt</button>
+      <button class="srcat" data-cat="neben">Verb ans Ende</button>
+      <button class="srcat" data-cat="leute">Die Leute kommen</button>
+      <button class="srcat" data-cat="endung">richtig / richtige</button>
+      <button class="srcat" data-cat="artikel">Artikel-Alarm</button>
+      <button class="srcat" data-cat="stolper">Stolpersteine</button>
+    </div>
+    <div id="sr_bcTag" class="tag"></div>
+    <div id="sr_bcPrompt" class="prompt" aria-live="polite"></div>
+    <div id="sr_bcSol" class="solution" aria-live="polite"><span class="small">Erst sprechen. Dann klicken.</span></div>
+    <div class="controls">
+      <button id="sr_bcShow" class="primary">Lösung zeigen</button>
+      <button id="sr_bcOk" disabled>✓ Sofort richtig</button>
+      <button id="sr_bcAgain" disabled>↻ Nochmal – später</button>
+      <span id="sr_bcStat" class="stat"></span>
+    </div>
+    <div class="legend"><span class="pos1">Position 1</span><span class="verb">konjugiertes Verb</span><span class="kon">Konnektor / Fragewort</span><span class="end">Endung</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Mein Arbeitsplatz – repariert</h2>
+    <p>Das sind deine Antworten aus Reiter 1, in sauberem Deutsch. Lies jeden Text zuerst laut. Dann mit Stichworten. Dann frei.</p>
+    <div class="controls">
+      <button class="srlv active" data-lv="text">Ganzer Text</button>
+      <button class="srlv" data-lv="stich">Nur Stichworte</button>
+      <button class="srlv" data-lv="frei">Frei</button>
+    </div>
+    <div id="sr_apBox"></div>
+    <div class="hint"><b>Satz-TÜV nach jedem Durchgang:</b>
+      <div class="tuv"><label><input type="checkbox">Nebensatz: Verb am Ende?</label><label><input type="checkbox">Leute → Mehrzahl?</label><label><input type="checkbox">Artikel da?</label><label><input type="checkbox">richtig ohne Endung?</label></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Bis zum nächsten Mal</h2>
+    <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <div class="box"><span class="rnum">1</span><b>Jeden Tag · 10 Min.</b><br>Bootcamp, alle Karten laut, bis jede einmal „sofort richtig“ ist.</div>
+      <div class="box"><span class="rnum">2</span><b>Zweimal</b><br>„Mein Arbeitsplatz – repariert“ laut lesen, dann frei erzählen. Gern mit Handy aufnehmen und anhören.</div>
+      <div class="box"><span class="rnum">3</span><b>Bei der Arbeit</b><br>Einmal bewusst sagen: „Ich frage, wie ich helfen kann.“</div>
+    </div>
   </div>
 </section>
 
@@ -562,6 +743,148 @@ document.getElementById('rsHelp').onclick=()=>{RH.hidden=!RH.hidden};
 document.querySelectorAll('.md').forEach(b=>b.onclick=()=>{md=b.dataset.md;ri=0;document.querySelectorAll('.md').forEach(x=>x.classList.toggle('active',x===b));rs()});
 rs();
 document.querySelectorAll('textarea.ap').forEach(t=>{try{t.value=localStorage.getItem('yuliia-'+t.dataset.k)||''}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem('yuliia-'+t.dataset.k,t.value)}catch(e){}})});
+</script>
+<script>
+/* aus „Schnell und richtig“, eigener Gültigkeitsbereich */
+(()=>{
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const V=s=>'<span class="verb">'+s+'</span>',K=s=>'<span class="kon">'+s+'</span>',P=s=>'<span class="pos1">'+s+'</span>',E=s=>'<span class="end">'+s+'</span>';
+const G='<span class="gap">&nbsp;</span>';
+
+function mcList(boxId,statId,items,col){
+  let ok=0,done=0;const box=$(boxId);
+  box.innerHTML=items.map((it,i)=>`<div class="q"><div class="s">${it.s}</div><div class="opts${col?' col':''}">${shuffle(it.o.map((o,j)=>[o,j])).map(([o,j])=>`<button data-i="${i}" data-j="${j}">${o[0]}</button>`).join('')}</div><div class="fb" id="${boxId}fb${i}" hidden></div></div>`).join('');
+  const stat=()=>{$(statId).textContent=done===items.length?`Fertig: ${ok} von ${items.length} beim ersten Versuch richtig.`:`Beim ersten Versuch richtig: ${ok} von ${done}`};
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,j=+b.dataset.j,it=items[i],o=it.o[j],fb=$(boxId+'fb'+i),q=b.closest('.q');
+    if(q.dataset.done)return;const first=!q.dataset.tried;q.dataset.tried=1;
+    if(o[1]){q.dataset.done=1;b.classList.add('okb');q.querySelectorAll('button').forEach(x=>x.disabled=x!==b);done++;if(first)ok++;fb.className='fb ok';fb.innerHTML='<b>Richtig.</b> '+(it.e||'')}
+    else{b.classList.add('nob');b.disabled=true;fb.className='fb no';fb.innerHTML='<b>Nicht ganz.</b> '+(o[2]||it.e||'Versuch es noch einmal.')}
+    fb.hidden=false;stat()});
+  stat();
+}
+
+/* 1 */
+mcList('sr_q1Box','sr_q1Stat',[
+ {o:[['Ich frage, wie ich helfen kann.',true],['Ich frage, wie kann ich helfen.',false]],e:'„wie“ steht mitten im Satz. Darum: Verb ans Ende.',s:''},
+ {o:[['Wir betreuen Leute, die Hilfe brauchen.',true],['Wir betreuen Leute, die brauchen Hilfe.',false]],e:'„die“ nach einem Nomen: Verb ans Ende.',s:''},
+ {o:[['Wie viel Geld darf der Klient abholen?',true],['Wie viel Geld der Klient abholen darf?',false]],e:'Hier ist es eine echte Frage mit „?“. Das Fragewort steht am Anfang, das Verb auf Platz 2.',s:''},
+ {o:[['Der Betreuer entscheidet, wie viel Geld der Klient abholen darf.',true],['Der Betreuer entscheidet, wie viel Geld darf der Klient abholen.',false]],e:'Jetzt steht die Frage mitten im Satz. Darum: Verb ans Ende.',s:''},
+ {o:[['Ich mache, was zu meinen Aufgaben gehört.',true],['Ich mache, was gehört zu meinen Aufgaben.',false]],e:'„was“ mitten im Satz: Verb ans Ende.',s:''},
+ {o:[['Wenn ich nicht helfen kann, gebe ich die Anfrage weiter.',true],['Wenn ich kann nicht helfen, gebe ich die Anfrage weiter.',false]],e:'Nach „wenn“ geht das Verb ans Ende. Und danach: Verb gleich an den Anfang (gebe ich).',s:''},
+ {o:[['Zu uns kommen Menschen, die in eine schwierige Situation geraten sind.',true],['Zu uns kommen Menschen, die sind in eine schwierige Situation geraten.',false]],e:'Auch im Perfekt: Nach „die“ steht das konjugierte Verb (sind) ganz am Ende.',s:''},
+ {o:[['Ich habe ihn nicht verstanden, weil er sehr schnell gesprochen hat.',true],['Ich habe ihn nicht verstanden, weil er hat sehr schnell gesprochen.',false]],e:'Nach „weil“: konjugiertes Verb (hat) ganz ans Ende.',s:''}
+].map(x=>({...x,s:'Welcher Satz stimmt?'})),true);
+
+/* 2 */
+mcList('sr_q2Box','sr_q2Stat',[
+ {s:'Zu uns '+G+' meistens Leute, die Hilfe brauchen.',o:[['kommen',true],['kommt',false]],e:'Leute = Mehrzahl: kommen. Auch wenn „Leute“ erst hinter dem Verb steht.'},
+ {s:'Die Leute '+G+' oft Probleme mit Ämtern.',o:[['haben',true],['hat',false]],e:'Die Leute = sie (Mehrzahl): haben.'},
+ {s:'Jemand '+G+' am Empfang und hat keinen Termin.',o:[['steht',true],['stehen',false]],e:'„Jemand“ ist Einzahl: steht.'},
+ {s:'Manchmal '+G+' die Leute sehr nervös.',o:[['sind',true],['ist',false]],e:'Die Leute sind. Das Verb steht vorn, das Subjekt danach. Trotzdem Mehrzahl.'},
+ {s:'Viele Leute '+G+' ihren Tag nicht allein organisieren.',o:[['können',true],['kann',false]],e:'Viele Leute können.'},
+ {s:'Die Klientin '+G+' eine Frage zu ihrem Konto.',o:[['hat',true],['haben',false]],e:'Die Klientin = sie (Einzahl): hat.'},
+ {s:'Bei uns '+G+' viele Leute Sozialleistungen.',o:[['bekommen',true],['bekommt',false]],e:'Viele Leute bekommen. Wieder: Subjekt hinter dem Verb, trotzdem Mehrzahl.'},
+ {s:'Die Leute '+G+' oft nicht genau, was sie tun müssen.',o:[['wissen',true],['weiß',false]],e:'Die Leute wissen.'}
+]);
+
+/* 3 */
+mcList('sr_q3Box','sr_q3Stat',[
+ {s:'Wir helfen, mit Geld '+G+' umzugehen.',o:[['richtig',true],['richtige',false]],e:'Wie geht man mit Geld um? Beim Verb: ohne Endung.'},
+ {s:'Das war eine '+G+' Entscheidung.',o:[['richtige',true],['richtig',false]],e:'Vor einem Nomen (Entscheidung): mit Endung.'},
+ {s:'Die Entscheidung war '+G+'.',o:[['richtig',true],['richtige',false]],e:'Nach „sein“ (war): ohne Endung.'},
+ {s:'Die Anruferin spricht sehr '+G+'.',o:[['schnell',true],['schnelle',false]],e:'Wie spricht sie? Beim Verb: ohne Endung.'},
+ {s:'Wir brauchen eine '+G+' Antwort.',o:[['schnelle',true],['schnell',false]],e:'Vor einem Nomen (Antwort): mit Endung.'},
+ {s:'Bitte erklären Sie es mir '+G+'.',o:[['genau',true],['genaue',false]],e:'Wie soll sie es erklären? Ohne Endung.'},
+ {s:'Meine Aufgabe ist nicht '+G+'.',o:[['schwierig',true],['schwieriger',false],['schwierige',false]],e:'Nach „sein“: ohne Endung. Und „schwieriger“ bedeutet etwas anderes: Das vergleicht zwei Dinge.'},
+ {s:'Wir unterstützen die Leute bei '+G+' Terminen.',o:[['verschiedenen',true],['verschieden',false],['verschiedene',false]],e:'Vor einem Nomen, Dativ Mehrzahl: bei verschiedenen Terminen.'},
+ {s:'Sie organisiert ihren Tag sehr '+G+'.',o:[['gut',true],['gute',false]],e:'Wie organisiert sie? Ohne Endung.'},
+ {s:'Wir haben eine '+G+' Atmosphäre im Team.',o:[['kollegiale',true],['kollegial',false]],e:'Vor einem Nomen: mit Endung.'}
+]);
+
+
+/* 4 Stolpersteine */
+mcList('sr_q4Box','sr_q4Stat',[
+ {o:[['Die Leute können ihren Tag nicht allein organisieren.',true],['Die Leute können ihren Tag nicht allein organisiert.',false]],e:'Nach „können“ steht am Ende die Grundform: organisieren.',s:''},
+ {o:[['Nach der Aufnahme telefoniere ich oft mit dem Betreuer.',true],['Nach der Aufnahme oft mit dem Betreuer telefoniert.',false,'Hier fehlen „ich“ und das konjugierte Verb. Präsens: Ich telefoniere.']],e:'Es geht um „immer so“: Präsens, ich telefoniere.',s:''},
+ {o:[['Gestern hat das Personalmanagement angerufen.',true],['Gestern ruft das Personalmanagement.',false,'„rufen“ allein heißt: laut nach jemandem rufen. Am Telefon heißt es „anrufen“.']],e:'anrufen → hat angerufen. Das „an“ steht vorn am Partizip.',s:''},
+ {o:[['Wir helfen den Leuten.',true],['Wir helfen die Leute.',false,'helfen → wem? Dann: den Leuten.']],e:'helfen → wem? → den Leuten.',s:''},
+ {o:[['Wir betreuen die Leute.',true],['Wir betreuen den Leuten.',false,'betreuen → wen? Dann: die Leute.']],e:'betreuen → wen? → die Leute.',s:''},
+ {o:[['Alle Klienten haben ein eigenes Konto.',true],['Alle Klient haben ein eigenes Konto.',false]],e:'Mehrzahl: die Klienten.',s:''},
+ {o:[['Ich gebe die Anfrage an den Bezugsbetreuer weiter.',true],['Ich gebe die Anfrage zu dem Bezugsbetreuer weiter.',false]],e:'etwas an jemanden weitergeben.',s:''},
+ {o:[['Der Betreuer überweist das Geld auf das Konto.',true],['Der Betreuer überweist das Geld an das Konto.',false]],e:'Geld auf ein Konto überweisen.',s:''},
+ {o:[['„Ich habe Ihren Brief bekommen.“',true],['„Ich habe Ihren Brief gekriegt.“',false,'Nicht falsch, aber zu locker fürs Amt. Besser: bekommen oder erhalten.']],e:'Am Telefon mit dem Amt: bekommen oder erhalten.',s:''}
+].map((x,i)=>({...x,s:i===8?'Du telefonierst mit dem Amt. Was passt besser?':'Welcher Satz stimmt?'})),true);
+/* 4 BOOTCAMP */
+const BC=[
+ ['stolper','die Leute · ihren Tag · nicht allein · organisieren · können','Die Leute '+V('können')+' ihren Tag nicht allein '+E('organisieren')+'. <span class="small">Nach „können“: Grundform am Ende.</span>'],
+ ['stolper','danach · ich · oft · telefonieren (Präsens) → Beginne mit „Danach“',P('Danach')+' '+V('telefoniere')+' ich oft.'],
+ ['stolper','gestern · das Personalmanagement · anrufen (Perfekt) → Beginne mit „Gestern“',P('Gestern')+' '+V('hat')+' das Personalmanagement '+E('angerufen')+'.'],
+ ['stolper','wir · die Menschen · helfen · und · sie · unterstützen','Wir '+V('helfen')+' <b>den</b> Menschen und '+V('unterstützen')+' sie. <span class="small">helfen → wem? · unterstützen → wen?</span>'],
+ ['stolper','alle Klient… · ein eigenes Konto · haben','Alle Klient<b>en</b> '+V('haben')+' ein eigenes Konto.'],
+ ['stolper','ich · die Information · an … Bezugsbetreuer · weitergeben','Ich '+V('gebe')+' die Information <b>an den</b> Bezugsbetreuer '+E('weiter')+'.'],
+ ['stolper','der Betreuer · das Geld · auf … Konto · überweisen','Der Betreuer '+V('überweist')+' das Geld <b>auf das</b> Konto.'],
+ ['stolper','Am Telefon mit dem Amt: „Ich habe Ihren Brief gekriegt.“ → offizieller','Ich habe Ihren Brief <b>bekommen</b>. · Ich habe Ihren Brief <b>erhalten</b>.'],
+ ['neben','Wir betreuen Menschen … · Sie haben Schwierigkeiten im Leben. → die','Wir betreuen Menschen, '+K('die')+' Schwierigkeiten im Leben '+V('haben')+'.'],
+ ['neben','Zu uns kommen Leute … · Sie bekommen Sozialleistungen. → die','Zu uns kommen Leute, '+K('die')+' Sozialleistungen '+V('bekommen')+'.'],
+ ['neben','Ich frage: „Was kann ich für Sie tun?“ → Ich frage, was …','Ich frage, '+K('was')+' ich für Sie tun '+V('kann')+'.'],
+ ['neben','Ich frage: „Wie kann ich helfen?“ → Ich frage, wie …','Ich frage, '+K('wie')+' ich helfen '+V('kann')+'.'],
+ ['neben','Ich mache das. · Es gehört zu meinen Aufgaben. → Ich mache, was …','Ich mache, '+K('was')+' zu meinen Aufgaben '+V('gehört')+'.'],
+ ['neben','Ich kann nicht helfen. · Ich gebe die Anfrage an den Bezugsbetreuer weiter. → Beginne mit „Wenn“',K('Wenn')+' ich nicht helfen '+V('kann')+', '+V('gebe')+' ich die Anfrage an den Bezugsbetreuer weiter.'],
+ ['neben','Ich kann nicht helfen. · Ich halte Rücksprache mit der Kollegin. → Beginne mit „Wenn“',K('Wenn')+' ich nicht helfen '+V('kann')+', '+V('halte')+' ich Rücksprache mit der Kollegin.'],
+ ['neben','Der Bezugsbetreuer entscheidet … · Wie viel Geld darf der Klient abholen?','Der Bezugsbetreuer entscheidet, '+K('wie viel Geld')+' der Klient abholen '+V('darf')+'.'],
+ ['neben','Das Telefonat war schwierig … · Ich konnte den Anrufer nicht gut verstehen. → weil','Das Telefonat war schwierig, '+K('weil')+' ich den Anrufer nicht gut verstehen '+V('konnte')+'.'],
+ ['neben','Ich erkläre … · Was meine ich genau?','Ich erkläre, '+K('was')+' ich genau '+V('meine')+'.'],
+ ['leute','zu uns · meistens Leute · kommen → Beginne mit „Zu uns“',P('Zu uns')+' '+V('kommen')+' meistens Leute.'],
+ ['leute','viele Leute · Probleme mit Ämtern · haben','Viele Leute '+V('haben')+' Probleme mit Ämtern.'],
+ ['leute','manchmal · die Leute · sehr nervös · sein → Beginne mit „Manchmal“',P('Manchmal')+' '+V('sind')+' die Leute sehr nervös.'],
+ ['leute','die Leute · ihren Tag · nicht allein organisieren · können','Die Leute '+V('können')+' ihren Tag nicht allein organisieren.'],
+ ['endung','wir · helfen · mit Geld · richtig? richtige? · umgehen (zu)','Wir helfen, mit Geld '+E('richtig')+' umzugehen. <span class="small">Wie? → ohne Endung.</span>'],
+ ['endung','meine Aufgabe · nicht schwierig? schwierige? · sein','Meine Aufgabe ist nicht '+E('schwierig')+'. <span class="small">Nach „sein“ → ohne Endung.</span>'],
+ ['endung','wir · die Leute · bei verschieden… Termin… · unterstützen','Wir unterstützen die Leute bei verschieden'+E('en')+' Termin'+E('en')+'. <span class="small">Vor dem Nomen → Endung. Und Termin in der Mehrzahl.</span>'],
+ ['endung','die Anruferin · sehr schnell? schnelle? · sprechen (Perfekt)','Die Anruferin hat sehr '+E('schnell')+' gesprochen. <span class="small">Wie? → ohne Endung.</span>'],
+ ['endung','im Team · wir · eine kollegial… Atmosphäre · haben → Beginne mit „Im Team“',P('Im Team')+' '+V('haben')+' wir eine kollegial'+E('e')+' Atmosphäre.'],
+ ['artikel','🚨 „Wir sind Einrichtung in Sozialbereich.“ → mit Artikeln','Wir sind <b>eine</b> Einrichtung <b>im</b> Sozialbereich.'],
+ ['artikel','🚨 „Viele Menschen kommen in schwierige Situation.“ → mit Artikel','Viele Menschen kommen in <b>eine</b> schwierige Situation.'],
+ ['artikel','🚨 Ein Klient möchte Geld abholen. „Bezugsbetreuer entscheidet, wie viel Geld Klient abholen darf.“ → mit Artikeln','<b>Der</b> Bezugsbetreuer entscheidet, wie viel Geld <b>der</b> Klient abholen darf. <span class="small">Der Klient ist schon genannt. Und er hat genau einen Bezugsbetreuer.</span>'],
+ ['artikel','🚨 Eine Klientin braucht Bargeld. „Für Bargeld hat sie bei uns eigenes Konto.“ → mit Artikel','Für Bargeld hat sie bei uns <b>ein</b> eigenes Konto. <span class="small">Das Konto wird hier zum ersten Mal genannt.</span>'],
+ ['neben','Jeder Klient hat ein Konto. · Der gesetzliche Betreuer verwaltet es. → das','Jeder Klient hat ein Konto, '+K('das')+' der gesetzliche Betreuer '+V('verwaltet')+'.'],
+ ['artikel','🚨 „Ich arbeite mit gesetzlichem Betreuer zusammen.“ → mit Artikel','Ich arbeite mit <b>dem</b> gesetzlichen Betreuer zusammen. <span class="small">Auch richtig, ganz allgemein: mit gesetzlichen Betreuern (Mehrzahl, ohne Artikel).</span>']
+];
+const catName={stolper:'Stolpersteine',neben:'Verb ans Ende',leute:'Die Leute kommen',endung:'richtig / richtige',artikel:'Artikel-Alarm'};
+let bcRep=new Set(),bcQ=[],bcCur=null,bcOkN=0,bcTotal=0;
+function bcStart(cat){bcQ=shuffle(BC.filter(x=>cat==='alle'||x[0]===cat));bcTotal=bcQ.length;bcOkN=0;bcRep=new Set();bcNext()}
+function bcNext(){const pr=$('sr_bcPrompt'),so=$('sr_bcSol');$('sr_bcOk').disabled=true;$('sr_bcAgain').disabled=true;$('sr_bcShow').disabled=false;
+  if(!bcQ.length){bcCur=null;$('sr_bcTag').textContent='Geschafft';pr.textContent=bcOkN===bcTotal?'Alle Karten sofort richtig. Stark! 💪':'Geschafft! '+bcOkN+' von '+bcTotal+' Karten sofort richtig.';so.innerHTML='<span class="small">Noch eine Runde? Oben eine Kategorie wählen.</span>';$('sr_bcShow').disabled=true;bcStat();return}
+  bcCur=bcQ.shift();$('sr_bcTag').textContent=catName[bcCur[0]];pr.textContent=bcCur[1];so.innerHTML='<span class="small">Erst sprechen. Dann klicken.</span>';bcStat()}
+function bcStat(){$('sr_bcStat').textContent='Sofort richtig: '+bcOkN+' von '+bcTotal}
+$('sr_bcShow').onclick=()=>{if(!bcCur)return;$('sr_bcSol').innerHTML=bcCur[2];$('sr_bcOk').disabled=false;$('sr_bcAgain').disabled=false;$('sr_bcShow').disabled=true};
+$('sr_bcOk').onclick=()=>{if(!bcRep.has(bcCur))bcOkN++;bcNext()};
+$('sr_bcAgain').onclick=()=>{bcRep.add(bcCur);bcQ.splice(Math.min(3,bcQ.length),0,bcCur);bcNext()};
+document.querySelectorAll('.srcat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.srcat').forEach(x=>x.classList.toggle('active',x===b));bcStart(b.dataset.cat)});
+bcStart('alle');
+
+/* 5 ARBEITSPLATZ */
+const AP=[
+ ['Wo arbeite ich?','Einrichtung im Sozialbereich · Menschen helfen, die … · Sucht, Behinderung · schwierige Situation',
+  'Ich arbeite in einer Einrichtung im Sozialbereich. Wir helfen und unterstützen Menschen, '+K('die')+' Schwierigkeiten im Leben '+V('haben')+', zum Beispiel wegen einer Sucht oder einer Behinderung. Zu uns kommen Menschen, '+K('die')+' in eine schwierige Situation geraten '+V('sind')+'.'],
+ ['Wer kommt zu uns?','Leute, die Sozialleistungen … · Alltag nicht allein · Arzttermine, Amt · mit Geld richtig umgehen',
+  'Zu uns '+V('kommen')+' meistens Leute, '+K('die')+' Sozialleistungen '+V('bekommen')+'. Viele '+V('können')+' ihren Alltag nicht allein organisieren. Wir unterstützen sie bei Arztterminen und bei Terminen beim Amt. Manchmal helfen wir auch dabei, mit Geld '+E('richtig')+' umzugehen.'],
+ ['Jemand kommt herein.','begrüßen · fragen, wie … · machen, was … · wenn nicht helfen kann → weitergeben',
+  'Zuerst begrüße ich die Person. Dann frage ich, '+K('wie')+' ich helfen '+V('kann')+'. Ich mache, '+K('was')+' zu meinen Aufgaben '+V('gehört')+'. '+K('Wenn')+' ich nicht helfen '+V('kann')+', '+V('gebe')+' ich die Anfrage an den Bezugsbetreuer oder an die Geschäftsleitung weiter.'],
+ ['Was erledige ich?','Papierkram · neue Aufnahmen · telefonieren · gesetzliche Betreuer · Konto für Miete · Konto für Bargeld bei uns · entscheidet, wie viel Geld …',
+  'Ich erledige den Papierkram: Ich bearbeite neue Aufnahmen und telefoniere danach oft. Ich arbeite mit den gesetzlichen Betreuern zusammen und kümmere mich um die Klientenkasse. Jeder Klient hat ein Konto, '+K('das')+' der gesetzliche Betreuer '+V('verwaltet')+'. Von diesem Konto '+V('gehen')+' zum Beispiel die Miete und andere Rechnungen ab. Für Bargeld '+V('haben')+' die Klienten bei uns ein eigenes Konto. Der gesetzliche Betreuer überweist Geld darauf, und der Bezugsbetreuer entscheidet, '+K('wie viel Geld')+' der Klient abholen '+V('darf')+'.'],
+ ['Was ist schwierig?','Kommunikation · gestern: Anruf, ohne Pause geredet · nicht gut verstanden, weil … · erklären, was ich meine',
+  'Schwierig ist manchmal die Kommunikation. Gestern hat zum Beispiel jemand von einer Zeitarbeitsfirma angerufen und ohne Pause geredet. Ich habe ihn nicht gut verstanden, '+K('weil')+' er sehr '+E('schnell')+' gesprochen '+V('hat')+'. Dann muss ich nachfragen und genau erklären, '+K('was')+' ich '+V('meine')+'.'],
+ ['Was gefällt mir?','eigentlich alles · kommunizieren, Deutsch lernen · Aufgaben nicht schwierig · kollegiale Atmosphäre',
+  'Mir gefällt eigentlich alles. Ich kann kommunizieren und dabei Deutsch lernen. Meine Aufgaben sind nicht '+E('schwierig')+'. Und im Team haben wir eine kollegial'+E('e')+' Atmosphäre.']
+];
+let lv='text';
+function apDraw(){$('sr_apBox').innerHTML=AP.map((x,i)=>`<div class="apline"><span class="rnum">${i+1}</span><div><b>${x[0]}</b><br>${lv==='text'?x[2]:lv==='stich'?'<i>'+x[1]+'</i>':'<span class="small">… (du sprichst)</span>'}</div></div>`).join('')}
+document.querySelectorAll('.srlv').forEach(b=>b.onclick=()=>{lv=b.dataset.lv;document.querySelectorAll('.srlv').forEach(x=>x.classList.toggle('active',x===b));apDraw()});
+apDraw();
+})();
 </script>
 <script src="../../assets/navi.js" defer></script>
 </body></html>
