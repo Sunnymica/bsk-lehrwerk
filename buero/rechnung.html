@@ -120,8 +120,29 @@
     <p>zweitausendachthundertsechsundfünfzig Euro · achtundvierzig Cent · zweiundvierzig Cent · neunzehn Prozent · vierhundertsechsundfünfzig Euro · fünftausend Stück · zwei null zwei sechs Strich vierhundertachtzehn · am elften Elften zweitausendsechsundzwanzig · zwei Prozent Skonto · zweihundertneunundvierzig Euro neunzig</p>
   </details>
 
-  <div class="auftrag"><span class="auftrag-marke">2. Rechnen · zu zweit</span><p>Was müsste auf der Rechnung stehen? Rechnen Sie mit der Menge vom Lieferschein und dem Preis aus der E-Mail.</p></div>
-  <div id="quiz-rechnen"></div>
+  <details class="kasten">
+    <summary><strong>Alle drei Belege auf einen Blick</strong></summary>
+    <table>
+      <tr><th></th><th>E-Mail</th><th>Lieferschein</th><th>Rechnung</th></tr>
+      <tr><td>Menge</td><td>500 Stück</td><td>500 Stück</td><td>5.000 Stück</td></tr>
+      <tr><td>Einzelpreis</td><td>0,42 €</td><td>–</td><td>0,48 €</td></tr>
+      <tr><td>Datum</td><td>03.11.2026</td><td>11.11.2026</td><td>11.11.2026</td></tr>
+    </table>
+  </details>
+
+  <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Prüfen</strong>
+    <h2>Was stimmt – und was muss geändert werden?</h2>
+  </div>
+  <div class="auftrag"><span class="auftrag-marke">2. Prüfen · zu zweit</span><p>Richtig oder falsch? Sagen Sie jede falsche Aussage danach richtig, laut und in einem ganzen Satz.</p></div>
+  <div id="quiz-pruefen"></div>
+
+  <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Genau formulieren</strong>
+    <h2>Um oder auf?</h2>
+    <p>Zwei kleine Wörter, ein großer Unterschied. <strong>auf</strong> nennt das Ergebnis: Danach kostet es 42 Cent. <strong>um</strong> nennt den Unterschied: 6 Cent weniger als vorher.</p>
+  </div>
+  <div id="quiz-um-auf"></div>
 
   <div class="merker">
     <span class="marke-merker">So beschreiben Sie den Fall neutral</span>
@@ -478,10 +499,20 @@ Lehrwerk.zuordnen('z-rechnung',{
     {id:'r6',links:'Skonto',rechts:'ein Abzug, wenn man schnell zahlt'}
   ]
 });
-Lehrwerk.auswahl('quiz-rechnen',[
-  {id:'re-q1',text:'500 Stück × 0,42 € = ? (netto)',optionen:['210,00 €','2.100,00 €','240,00 €'],richtig:['210,00 €'],erklaerung:'500 × 0,42 € = 210,00 €.'},
-  {id:'re-q2',text:'210,00 € + 19 % Umsatzsteuer = ?',optionen:['249,90 €','229,00 €','250,00 €'],richtig:['249,90 €'],erklaerung:'19 % von 210,00 € sind 39,90 €. 210,00 € + 39,90 € = 249,90 €.'},
-  {id:'re-q3',text:'Wie viel zu viel steht auf der Rechnung? (brutto)',optionen:['2.606,10 €','2.400,00 €','606,10 €'],richtig:['2.606,10 €'],erklaerung:'2.856,00 € − 249,90 € = 2.606,10 €. Nicht schlecht für „eine Null zu viel“ und sechs Cent.'}
+Lehrwerk.auswahl('quiz-pruefen',[
+  {id:'pr-q1',text:'Es wurden 5.000 Prospekte bestellt.',optionen:['richtig','falsch'],richtig:['falsch'],erklaerung:'Bestellt wurden 500 Prospekte. Berechnet wurden 5.000.'},
+  {id:'pr-q2',text:'Der vereinbarte Einzelpreis beträgt 42 Cent.',optionen:['richtig','falsch'],richtig:['richtig'],erklaerung:'So steht es in der E-Mail vom 03.11.2026.'},
+  {id:'pr-q3',text:'Es wurden 500 Prospekte berechnet.',optionen:['richtig','falsch'],richtig:['falsch'],erklaerung:'Berechnet wurden 5.000 Prospekte. Geliefert wurden 500.'},
+  {id:'pr-q4',text:'Die Ware wurde vollständig geliefert.',optionen:['richtig','falsch'],richtig:['richtig'],erklaerung:'Auf dem Lieferschein steht: „Ware vollständig und unbeschädigt erhalten“.'},
+  {id:'pr-q5',text:'Auf der Rechnung steht der vereinbarte Einzelpreis.',optionen:['richtig','falsch'],richtig:['falsch'],erklaerung:'Auf der Rechnung stehen 48 Cent. Vereinbart waren 42 Cent.'},
+  {id:'pr-q6',text:'Die Lieferung muss korrigiert werden.',optionen:['richtig','falsch'],richtig:['falsch'],erklaerung:'Die Lieferung stimmt. Die Rechnung muss korrigiert werden.'},
+  {id:'pr-q7',text:'Die Rechnung muss korrigiert werden.',optionen:['richtig','falsch'],richtig:['richtig'],erklaerung:'Menge und Einzelpreis stimmen nicht.'}
+]);
+Lehrwerk.auswahl('quiz-um-auf',[
+  {id:'ua-q1',text:'Der Einzelpreis muss ___ 42 Cent gesenkt werden.',optionen:['auf','um'],richtig:['auf'],erklaerung:'Das Ergebnis: Danach kostet ein Prospekt 42 Cent.'},
+  {id:'ua-q2',text:'Der Einzelpreis muss ___ 6 Cent gesenkt werden.',optionen:['auf','um'],richtig:['um'],erklaerung:'Der Unterschied: 48 Cent minus 6 Cent.'},
+  {id:'ua-q3',text:'Der Rechnungsbetrag muss ___ 249,90 Euro korrigiert werden.',optionen:['auf','um'],richtig:['auf'],erklaerung:'Das Ergebnis: Danach stehen 249,90 Euro auf der Rechnung.'},
+  {id:'ua-q4',text:'Der Rechnungsbetrag muss ___ 2.606,10 Euro reduziert werden.',optionen:['auf','um'],richtig:['um'],erklaerung:'Der Unterschied: So viel steht zu viel auf der Rechnung.'}
 ]);
 
 /* ---- 2 · Finn entdeckt den Fehler ---- */
