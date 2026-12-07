@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Das Passiv · Folge 2 – Berufssprachkurs</title>
+<link rel="stylesheet" href="../assets/basis.css?v=20261103d">
+<link rel="stylesheet" href="../assets/platform.css?v=20261103d">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261129a">
+<link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
+<script src="../data/homework.js" defer></script>
+<script src="../assets/platform.js?v=20261103d"></script>
+</head>
+<body data-page="module" data-bereich="grammatik" data-root="../">
+
+<header class="hero bereich-kopf">
+  <div class="innen">
+    <a class="zurueck" href="../grammatik.html">← Grammatik</a>
+    <h1>Das <em>Passiv</em> · Folge 2</h1>
+    <p class="anleitung">Was ist passiert? Frau Melnyk war drei Tage weg – und will jetzt wissen, was erledigt wurde. Das Passiv in der Vergangenheit: Präteritum, Perfekt und der Unterschied zwischen „wird repariert“ und „ist repariert“.</p>
+  </div>
+</header>
+
+<main class="innen modul">
+
+  <div class="reiter" role="tablist" aria-label="Lernabschnitte">
+    <button type="button" id="tab-passiert" role="tab" aria-selected="true" data-blatt="passiert">1 · Was ist passiert?</button>
+    <button type="button" id="tab-praeteritum" role="tab" aria-selected="false" data-blatt="praeteritum">2 · Präteritum: wurde</button>
+    <button type="button" id="tab-perfekt" role="tab" aria-selected="false" data-blatt="perfekt">3 · Perfekt: ist … worden</button>
+    <button type="button" id="tab-zustand" role="tab" aria-selected="false" data-blatt="zustand">4 · Wird oder ist?</button>
+    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">5 · Bei Ihnen im Betrieb</button>
+  </div>
+
+  <!-- ============ 1 · WAS IST PASSIERT? ============ -->
+  <section class="blatt" id="blatt-passiert" role="tabpanel" aria-labelledby="tab-passiert">
+    <p class="stand-hinweis">etwa 15 Minuten · lesen, sortieren, die drei Zeiten kennenlernen</p>
+    <p>Montagmorgen bei KONTOR. Frau Melnyk war drei Tage auf Dienstreise in Hamburg. Jetzt ist sie wieder da und fragt Nora, was passiert ist.</p>
+
+    <h2>Wieder im Büro</h2>
+    <div id="dialog-zurueck"></div>
+
+    <h2>Sortieren Sie die Sätze</h2>
+    <p class="anleitung">Alle Sätze kommen aus dem Gespräch. Wann passiert es? Klicken Sie einen Satz an und dann die passende Gruppe.</p>
+    <div id="sortieren-zeiten"></div>
+    <div class="knopfreihe"><button class="knopf" id="sortieren-zeiten-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sortieren-zeiten-rueck" hidden></p>
+
+    <div class="merker">
+      <span class="marke-merker">Das Passiv hat auch eine Vergangenheit</span>
+      <table>
+        <thead><tr><th>Zeit</th><th>So bilden Sie es</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td>Präsens</td><td>wird / werden + Partizip II</td><td class="satzbau">Die Kaffeemaschine <span class="verb">wird</span> <span class="verb">repariert</span>.</td></tr>
+          <tr><td>Präteritum</td><td>wurde / wurden + Partizip II</td><td class="satzbau">Die Kaffeemaschine <span class="verb">wurde</span> <span class="verb">repariert</span>.</td></tr>
+          <tr><td>Perfekt</td><td>ist / sind + Partizip II + worden</td><td class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> <span class="verb">repariert worden</span>.</td></tr>
+        </tbody>
+      </table>
+      <p>Präteritum und Perfekt bedeuten hier dasselbe: Es ist schon passiert. Im Büro hören und lesen Sie beide Formen. In den nächsten Reitern üben Sie jede Form einzeln.</p>
+    </div>
+
+    <h2>Jetzt oder schon passiert?</h2>
+    <div id="quiz-zeit"></div>
+  </section>
+
+  <!-- ============ 2 · PRÄTERITUM ============ -->
+  <section class="blatt" id="blatt-praeteritum" role="tabpanel" aria-labelledby="tab-praeteritum" hidden>
+    <p class="stand-hinweis">etwa 25 Minuten · wurde oder wurden, Satzklammer, Präsens → Präteritum</p>
+
+    <div class="regel">
+      <h3>Aus „wird“ wird „wurde“</h3>
+      <p class="satzbau">Präsens: Die Ware <span class="verb">wird</span> <span class="verb">geliefert</span>. → Präteritum: Die Ware <span class="verb">wurde</span> <span class="verb">geliefert</span>.</p>
+      <p class="satzbau">Präsens: Die Pakete <span class="verb">werden</span> <span class="verb">verpackt</span>. → Präteritum: Die Pakete <span class="verb">wurden</span> <span class="verb">verpackt</span>.</p>
+      <p><strong>Singular: wurde. Plural: wurden.</strong> Das Partizip II bleibt gleich. „wurde“ oder „wurden“ steht auf Position 2, das Partizip II am Ende.</p>
+    </div>
+
+    <h2>Schritt 1 · „wurde“ oder „wurden“?</h2>
+    <p class="anleitung">Schreiben Sie das richtige Wort in die Lücke.</p>
+    <p class="lueckentext">
+      1. Die Ware <input class="luecke" id="wu1" size="8" autocomplete="off" aria-label="Lücke 1"> am Montag geliefert.<br><br>
+      2. Die Kartons <input class="luecke" id="wu2" size="8" autocomplete="off" aria-label="Lücke 2"> ins Lager gebracht.<br><br>
+      3. Der Fehler <input class="luecke" id="wu3" size="8" autocomplete="off" aria-label="Lücke 3"> sofort entdeckt.<br><br>
+      4. Die Rechnungen <input class="luecke" id="wu4" size="8" autocomplete="off" aria-label="Lücke 4"> am Freitag bezahlt.<br><br>
+      5. Die Kaffeemaschine <input class="luecke" id="wu5" size="8" autocomplete="off" aria-label="Lücke 5"> endlich repariert.<br><br>
+      6. Die Bewerber <input class="luecke" id="wu6" size="8" autocomplete="off" aria-label="Lücke 6"> zum Gespräch eingeladen.<br><br>
+      7. Das Protokoll <input class="luecke" id="wu7" size="8" autocomplete="off" aria-label="Lücke 7"> an alle verschickt.<br><br>
+      8. Die Preise <input class="luecke" id="wu8" size="8" autocomplete="off" aria-label="Lücke 8"> im November angepasst.
+    </p>
+    <div class="knopfreihe">
+      <button class="knopf" id="wu-pruefen" type="button">Prüfen</button>
+      <button class="knopf" id="wu-tipp" type="button">Tipp</button>
+    </div>
+    <p class="rueckmeldung" id="wu-rueck" hidden></p>
+    <p class="rueckmeldung" id="wu-hinweis" hidden>Fragen Sie: eine Sache oder viele? „Die Kartons“, „die Rechnungen“, „die Bewerber“ und „die Preise“ sind Plural.</p>
+
+    <h2>Schritt 2 · Die Satzklammer</h2>
+    <p class="anleitung">Bauen Sie den Satz. „wurde“ oder „wurden“ auf Position 2, das Partizip II am Ende.</p>
+    <div id="satzfolge-praeteritum"></div>
+
+    <h2>Schritt 3 · Jetzt läuft's: Präsens → Präteritum</h2>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Das ist heute passiert. Schreiben Sie: Das ist schon passiert.</p></div>
+    <div id="training-praeteritum"></div>
+  </section>
+
+  <!-- ============ 3 · PERFEKT ============ -->
+  <section class="blatt" id="blatt-perfekt" role="tabpanel" aria-labelledby="tab-perfekt" hidden>
+    <p class="stand-hinweis">etwa 30 Minuten · ist oder sind, „worden“ statt „geworden“, Präteritum → Perfekt</p>
+
+    <div class="regel">
+      <h3>Das Perfekt: ist / sind … worden</h3>
+      <p class="satzbau">Präteritum: Die Ware <span class="verb">wurde</span> <span class="verb">geliefert</span>. → Perfekt: Die Ware <span class="verb">ist</span> <span class="verb">geliefert worden</span>.</p>
+      <p class="satzbau">Präteritum: Die Pakete <span class="verb">wurden</span> <span class="verb">verpackt</span>. → Perfekt: Die Pakete <span class="verb">sind</span> <span class="verb">verpackt worden</span>.</p>
+      <p><strong>Das Passiv bildet das Perfekt mit „sein“:</strong> Singular „ist“, Plural „sind“. Am Ende stehen zwei Verben: zuerst das Partizip II, dann „worden“.</p>
+    </div>
+    <div class="merker">
+      <span class="marke-merker">worden oder geworden?</span>
+      <p class="satzbau">Die Ware <span class="verb">ist</span> geliefert <span class="verb">worden</span>. → Passiv: <strong>worden</strong>, ohne „ge-“.</p>
+      <p class="satzbau">Finn <span class="verb">ist</span> Azubi <span class="verb">geworden</span>. → „werden“ allein, ohne Partizip: <strong>geworden</strong>.</p>
+      <p>Steht schon ein Partizip II im Satz, heißt es „worden“.</p>
+    </div>
+
+    <h2>Schritt 1 · worden oder geworden?</h2>
+    <div id="quiz-worden"></div>
+
+    <h2>Schritt 2 · „ist“ oder „sind“?</h2>
+    <p class="anleitung">Singular: „ist“. Plural: „sind“. Schreiben Sie das richtige Wort in die Lücke.</p>
+    <p class="lueckentext">
+      1. Die Ware <input class="luecke" id="is1" size="8" autocomplete="off" aria-label="Lücke 1"> geliefert worden.<br><br>
+      2. Die Pakete <input class="luecke" id="is2" size="8" autocomplete="off" aria-label="Lücke 2"> verpackt worden.<br><br>
+      3. Der Vertrag <input class="luecke" id="is3" size="8" autocomplete="off" aria-label="Lücke 3"> unterschrieben worden.<br><br>
+      4. Die Gäste <input class="luecke" id="is4" size="8" autocomplete="off" aria-label="Lücke 4"> eingeladen worden.<br><br>
+      5. Die Kaffeemaschine <input class="luecke" id="is5" size="8" autocomplete="off" aria-label="Lücke 5"> repariert worden.<br><br>
+      6. Die E-Mails <input class="luecke" id="is6" size="8" autocomplete="off" aria-label="Lücke 6"> beantwortet worden.
+    </p>
+    <div class="knopfreihe">
+      <button class="knopf" id="is-pruefen" type="button">Prüfen</button>
+      <button class="knopf" id="is-tipp" type="button">Tipp</button>
+    </div>
+    <p class="rueckmeldung" id="is-rueck" hidden></p>
+    <p class="rueckmeldung" id="is-hinweis" hidden>Eine Sache: „ist“. Viele Sachen oder Personen: „sind“. „Die Pakete“, „die Gäste“ und „die E-Mails“ sind Plural.</p>
+
+    <h2>Schritt 3 · Zwei Verben am Ende</h2>
+    <p class="anleitung">Bauen Sie den Satz. „ist“ oder „sind“ auf Position 2. Am Ende: Partizip II, dann „worden“.</p>
+    <div id="satzfolge-perfekt"></div>
+
+    <h2>Schritt 4 · Jetzt läuft's: Präteritum → Perfekt</h2>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Schreiben Sie den Satz im Perfekt. So erzählen Sie es einer Kollegin.</p></div>
+    <div id="training-perfekt"></div>
+  </section>
+
+  <!-- ============ 4 · WIRD ODER IST? ============ -->
+  <section class="blatt" id="blatt-zustand" role="tabpanel" aria-labelledby="tab-zustand" hidden>
+    <p class="stand-hinweis">etwa 30 Minuten · Vorgang und Zustand unterscheiden, Feierabend-Check</p>
+
+    <div class="regel">
+      <h3>Passiert gerade etwas – oder ist es schon fertig?</h3>
+      <p class="satzbau">Die Kaffeemaschine <span class="verb">wird</span> <span class="verb">repariert</span>. → Herr Bayer arbeitet gerade daran. Das ist ein <strong>Vorgang</strong>: werden + Partizip II.</p>
+      <p class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> <span class="verb">repariert</span>. → Sie funktioniert wieder. Das ist ein <strong>Zustand</strong>, das Ergebnis: sein + Partizip II.</p>
+      <p>Fragen Sie: Was passiert gerade? → „wird“. Wie ist es jetzt? → „ist“.</p>
+    </div>
+    <table>
+      <thead><tr><th>Vorgang: Es passiert etwas.</th><th>Zustand: So ist es jetzt.</th></tr></thead>
+      <tbody>
+        <tr><td class="satzbau">Die Tür <span class="verb">wird</span> geschlossen.</td><td class="satzbau">Das Büro <span class="verb">ist</span> geschlossen.</td></tr>
+        <tr><td class="satzbau">Der Antrag <span class="verb">wird</span> geprüft.</td><td class="satzbau">Der Antrag <span class="verb">ist</span> genehmigt.</td></tr>
+        <tr><td class="satzbau">Die Rechnung <span class="verb">wird</span> bezahlt.</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> bezahlt.</td></tr>
+      </tbody>
+    </table>
+    <div class="merker">
+      <span class="marke-merker">Achtung, Verwechslungsgefahr</span>
+      <p class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> repariert <span class="verb">worden</span>. → Perfekt: Jemand hat sie repariert. Ein Vorgang in der Vergangenheit.</p>
+      <p class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> repariert. → Zustand: Sie funktioniert jetzt.</p>
+      <p>Der Unterschied ist ein Wort: <strong>worden</strong>.</p>
+    </div>
+
+    <h2>Vorgang oder Zustand?</h2>
+    <p class="anleitung">Klicken Sie einen Satz an und dann die passende Gruppe.</p>
+    <div id="sortieren-zustand"></div>
+    <div class="knopfreihe"><button class="knopf" id="sortieren-zustand-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sortieren-zustand-rueck" hidden></p>
+
+    <h2>Was passt zur Situation?</h2>
+    <div id="quiz-zustand"></div>
+
+    <h2>Feierabend-Check</h2>
+    <p>18 Uhr. Herr Bayer macht seine Runde und fragt: „Ist alles erledigt?“</p>
+    <div class="auftrag"><span class="auftrag-marke">Reihum · 10 Minuten</span><p>Antworten Sie Herrn Bayer. Sagen Sie, wie es jetzt ist: „Ja, die Fenster sind geschlossen.“</p></div>
+    <div class="kasten">
+      <p class="satz">die Fenster – schließen · die Kaffeemaschine – ausschalten · die Computer – herunterfahren · die Post – sortieren · die Tür – abschließen · das Licht – ausschalten</p>
+    </div>
+    <details class="kasten">
+      <summary><strong>So geht es</strong> (erst nach dem Sprechen öffnen)</summary>
+      <p class="satzbau">Die Fenster <span class="verb">sind</span> geschlossen. · Die Kaffeemaschine <span class="verb">ist</span> ausgeschaltet. · Die Computer <span class="verb">sind</span> heruntergefahren. · Die Post <span class="verb">ist</span> sortiert. · Die Tür <span class="verb">ist</span> abgeschlossen. · Das Licht <span class="verb">ist</span> ausgeschaltet.</p>
+    </details>
+    <p class="marke">Herr Bayer fragt noch einmal nach der Kaffeemaschine. Sicher ist sicher.</p>
+  </section>
+
+  <!-- ============ 5 · BEI IHNEN IM BETRIEB ============ -->
+  <section class="blatt" id="blatt-betrieb" role="tabpanel" aria-labelledby="tab-betrieb" hidden>
+    <p class="stand-hinweis">etwa 25 Minuten · einen Wochenbericht schreiben, über die eigene Arbeit sprechen</p>
+
+    <h2>Ihr Wochenbericht</h2>
+    <p>Freitagnachmittag. Ihre Chefin möchte wissen: Was ist diese Woche bei Ihnen erledigt worden? Wer was gemacht hat, ist nicht wichtig.</p>
+    <div class="kasten">
+      <h3>Diese Satzanfänge helfen</h3>
+      <p class="satzbau">Am Montag <span class="verb">wurde</span> … · Diese Woche <span class="verb">wurden</span> … · … <span class="verb">ist</span> schon … worden. · … <span class="verb">sind</span> … worden. · Jetzt <span class="verb">ist</span> / <span class="verb">sind</span> … (fertig: erledigt, bezahlt, verschickt …)</p>
+    </div>
+    <div class="auftrag"><span class="auftrag-marke">Einzelarbeit · 10 Minuten</span><p>Schreiben Sie fünf Sätze über Ihren Betrieb, Ihr Praktikum oder Ihren Wunscharbeitsplatz. Benutzen Sie Präteritum (wurde), Perfekt (ist … worden) und mindestens einmal den Zustand (ist + Partizip II).</p></div>
+    <textarea class="feld" id="wochenbericht" rows="7" data-ergebnis-label="Mein Wochenbericht"></textarea>
+
+    <h2>Und jetzt erzählen</h2>
+    <div class="auftrag"><span class="auftrag-marke">Zu zweit · 10 Minuten</span><p>Erzählen Sie Ihrer Partnerin oder Ihrem Partner, ohne abzulesen. Sie oder er fragt nach: „Und wann ist das gemacht worden?“ – „Ist das jetzt fertig?“</p></div>
+  </section>
+</main>
+
+<footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
+
+<script src="../assets/lehrwerk.js?v=20261201b"></script>
+<script>
+Lehrwerk.modul('passiv-vergangenheit');
+Lehrwerk.reiter();
+const T = (id, text, typ) => ({ id: id, text: text, typ: typ });
+
+/* ---- 1 · Was ist passiert? ---- */
+Lehrwerk.szene('dialog-zurueck', [
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Guten Morgen, Nora! Drei Tage Hamburg, jetzt bin ich wieder da. Was ist hier passiert, während ich weg war?' },
+  { wer: 'nora', name: 'Nora', text: 'Guten Morgen, Frau Melnyk! Eine ganze Menge. Am Dienstag wurde die neue Druckerei beauftragt.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Sehr gut. Und die Prospekte für die Messe?' },
+  { wer: 'nora', name: 'Nora', text: 'Die Prospekte wurden am Mittwoch geliefert. Und die Angebote für die Messe sind inzwischen verschickt worden.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Wunderbar. Und warum riecht es hier so gut nach Kaffee?' },
+  { wer: 'nora', name: 'Nora', text: 'Die Kaffeemaschine ist repariert worden. Von Herrn Bayer.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Von Herrn Bayer? Hat er vorher den Strom abgeschaltet?' },
+  { wer: 'nora', name: 'Nora', text: 'Das wurde leider nicht protokolliert.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Typisch. Und was steht heute an?' },
+  { wer: 'nora', name: 'Nora', text: 'Heute werden die neuen Bestellungen bearbeitet.', b: true }
+]);
+Lehrwerk.gruppieren('sortieren-zeiten', {
+  pruefen: 'sortieren-zeiten-pruefen',
+  rueck: 'sortieren-zeiten-rueck',
+  gruppen: [
+    { id: 'praesens', titel: 'Jetzt: wird / werden',
+      woerter: ['Heute werden die neuen Bestellungen bearbeitet.'] },
+    { id: 'praeteritum', titel: 'Schon passiert: wurde / wurden',
+      woerter: ['Am Dienstag wurde die neue Druckerei beauftragt.', 'Die Prospekte wurden am Mittwoch geliefert.', 'Das wurde leider nicht protokolliert.'] },
+    { id: 'perfekt', titel: 'Schon passiert: ist / sind … worden',
+      woerter: ['Die Angebote für die Messe sind inzwischen verschickt worden.', 'Die Kaffeemaschine ist repariert worden.'] }
+  ]
+});
+Lehrwerk.auswahl('quiz-zeit', [
+  { id: 'zt1', text: 'Die Ware wird geliefert.', optionen: ['jetzt oder später', 'schon passiert'], richtig: ['jetzt oder später'], erklaerung: '„wird“: Präsens.' },
+  { id: 'zt2', text: 'Die Ware wurde geliefert.', optionen: ['jetzt oder später', 'schon passiert'], richtig: ['schon passiert'], erklaerung: '„wurde“: Präteritum. Das ist schon passiert.' },
+  { id: 'zt3', text: 'Die Ware ist geliefert worden.', optionen: ['jetzt oder später', 'schon passiert'], richtig: ['schon passiert'], erklaerung: '„ist … worden“: Perfekt. Das ist schon passiert.' },
+  { id: 'zt4', text: 'Die Pakete werden verpackt.', optionen: ['jetzt oder später', 'schon passiert'], richtig: ['jetzt oder später'], erklaerung: '„werden“: Präsens.' },
+  { id: 'zt5', text: 'Die Pakete sind verpackt worden.', optionen: ['jetzt oder später', 'schon passiert'], richtig: ['schon passiert'], erklaerung: '„sind … worden“: Perfekt.' },
+  { id: 'zt6', text: 'Die Pakete wurden verpackt.', optionen: ['jetzt oder später', 'schon passiert'], richtig: ['schon passiert'], erklaerung: '„wurden“: Präteritum, Plural.' }
+]);
+
+/* ---- 2 · Präteritum ---- */
+Lehrwerk.luecken('wu', {
+  felder: {"wu1": ["wurde"], "wu2": ["wurden"], "wu3": ["wurde"], "wu4": ["wurden"], "wu5": ["wurde"], "wu6": ["wurden"], "wu7": ["wurde"], "wu8": ["wurden"]},
+  pruefen: 'wu-pruefen', rueck: 'wu-rueck', tipp: 'wu-tipp', hinweis: 'wu-hinweis', eindeutig: true
+});
+Lehrwerk.satzfolge('satzfolge-praeteritum', {
+  frage: 'Bauen Sie den Satz im Präteritum.',
+  aufgaben: [
+    { id: 'sp1', anfang: '', ende: '.', teile: [T('s', 'Die Ware', 'subjekt'), T('v', 'wurde', 'verb'), T('z', 'am Montag', 'temporal'), T('p', 'geliefert', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']], erklaerung: 'Die Ware · wurde · am Montag · geliefert. Auch richtig: Am Montag wurde die Ware geliefert.' },
+    { id: 'sp2', anfang: '', ende: '.', teile: [T('s', 'Die Kartons', 'subjekt'), T('v', 'wurden', 'verb'), T('l', 'ins Lager', 'direktiv'), T('p', 'gebracht', 'verb')],
+      loesungen: [['s', 'v', 'l', 'p'], ['l', 'v', 's', 'p']], erklaerung: 'Die Kartons · wurden · ins Lager · gebracht. Plural: wurden.' },
+    { id: 'sp3', anfang: '', ende: '.', teile: [T('s', 'Der Fehler', 'subjekt'), T('v', 'wurde', 'verb'), T('z', 'sofort', 'temporal'), T('p', 'entdeckt', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']], erklaerung: 'Der Fehler · wurde · sofort · entdeckt.' },
+    { id: 'sp4', anfang: '', ende: '.', teile: [T('s', 'Die Gäste', 'subjekt'), T('v', 'wurden', 'verb'), T('z', 'gestern', 'temporal'), T('p', 'eingeladen', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']], erklaerung: 'Die Gäste · wurden · gestern · eingeladen. Auch richtig: Gestern wurden die Gäste eingeladen.' },
+    { id: 'sp5', anfang: '', ende: '.', teile: [T('s', 'Die Rechnung', 'subjekt'), T('v', 'wurde', 'verb'), T('z', 'am Freitag', 'temporal'), T('p', 'bezahlt', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p'], ['z', 'v', 's', 'p']], erklaerung: 'Die Rechnung · wurde · am Freitag · bezahlt.' }
+  ]
+});
+Lehrwerk.umformen('training-praeteritum', {
+  anweisung: 'Schreiben Sie den Satz im Präteritum.',
+  meldungen: {
+    subjekt: 'Das Subjekt bleibt gleich. Beginnen Sie damit.',
+    hilfsverb: '„wurde“ oder „wurden“? Singular: wurde. Plural: wurden.',
+    partizip: 'Das Partizip II bleibt gleich. Nur „wird“ oder „werden“ ändert sich.',
+    stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge: „wurde“ oder „wurden“ auf Position 2, das Partizip II am Ende.',
+    zuviel: 'Da steht ein Wort zu viel.'
+  },
+  aufgaben: [{"id": "pt1", "satz": "Die Ware wird geliefert.", "loesung": "Die Ware wurde geliefert.", "teile": [{"text": "Die Ware", "rolle": "subjekt"}, {"text": "wurde", "rolle": "hilfsverb"}, {"text": "geliefert", "rolle": "partizip"}], "fallen": [{"text": "Die Ware wurden geliefert.", "meldung": "Ein Subjekt im Singular: „wurde“."}]}, {"id": "pt2", "satz": "Die Pakete werden verpackt.", "loesung": "Die Pakete wurden verpackt.", "teile": [{"text": "Die Pakete", "rolle": "subjekt"}, {"text": "wurden", "rolle": "hilfsverb"}, {"text": "verpackt", "rolle": "partizip"}], "fallen": [{"text": "Die Pakete wurde verpackt.", "meldung": "Ein Subjekt im Plural: „wurden“."}]}, {"id": "pt3", "satz": "Der Termin wird bestätigt.", "loesung": "Der Termin wurde bestätigt.", "teile": [{"text": "Der Termin", "rolle": "subjekt"}, {"text": "wurde", "rolle": "hilfsverb"}, {"text": "bestätigt", "rolle": "partizip"}], "fallen": [{"text": "Der Termin wurden bestätigt.", "meldung": "Ein Subjekt im Singular: „wurde“."}]}, {"id": "pt4", "satz": "Die Rechnungen werden geprüft.", "loesung": "Die Rechnungen wurden geprüft.", "teile": [{"text": "Die Rechnungen", "rolle": "subjekt"}, {"text": "wurden", "rolle": "hilfsverb"}, {"text": "geprüft", "rolle": "partizip"}], "fallen": [{"text": "Die Rechnungen wurde geprüft.", "meldung": "Ein Subjekt im Plural: „wurden“."}]}, {"id": "pt5", "satz": "Der Drucker wird repariert.", "loesung": "Der Drucker wurde repariert.", "teile": [{"text": "Der Drucker", "rolle": "subjekt"}, {"text": "wurde", "rolle": "hilfsverb"}, {"text": "repariert", "rolle": "partizip"}], "fallen": [{"text": "Der Drucker wurden repariert.", "meldung": "Ein Subjekt im Singular: „wurde“."}]}, {"id": "pt6", "satz": "Die Kunden werden informiert.", "loesung": "Die Kunden wurden informiert.", "teile": [{"text": "Die Kunden", "rolle": "subjekt"}, {"text": "wurden", "rolle": "hilfsverb"}, {"text": "informiert", "rolle": "partizip"}], "fallen": [{"text": "Die Kunden wurde informiert.", "meldung": "Ein Subjekt im Plural: „wurden“."}]}, {"id": "pt7", "satz": "Der Vertrag wird unterschrieben.", "loesung": "Der Vertrag wurde unterschrieben.", "teile": [{"text": "Der Vertrag", "rolle": "subjekt"}, {"text": "wurde", "rolle": "hilfsverb"}, {"text": "unterschrieben", "rolle": "partizip"}], "fallen": [{"text": "Der Vertrag wurden unterschrieben.", "meldung": "Ein Subjekt im Singular: „wurde“."}]}, {"id": "pt8", "satz": "Die Gäste werden eingeladen.", "loesung": "Die Gäste wurden eingeladen.", "teile": [{"text": "Die Gäste", "rolle": "subjekt"}, {"text": "wurden", "rolle": "hilfsverb"}, {"text": "eingeladen", "rolle": "partizip"}], "fallen": [{"text": "Die Gäste wurde eingeladen.", "meldung": "Ein Subjekt im Plural: „wurden“."}]}, {"id": "pt9", "satz": "Das Protokoll wird geschrieben.", "loesung": "Das Protokoll wurde geschrieben.", "teile": [{"text": "Das Protokoll", "rolle": "subjekt"}, {"text": "wurde", "rolle": "hilfsverb"}, {"text": "geschrieben", "rolle": "partizip"}], "fallen": [{"text": "Das Protokoll wurden geschrieben.", "meldung": "Ein Subjekt im Singular: „wurde“."}]}, {"id": "pt10", "satz": "Die Stühle werden aufgestellt.", "loesung": "Die Stühle wurden aufgestellt.", "teile": [{"text": "Die Stühle", "rolle": "subjekt"}, {"text": "wurden", "rolle": "hilfsverb"}, {"text": "aufgestellt", "rolle": "partizip"}], "fallen": [{"text": "Die Stühle wurde aufgestellt.", "meldung": "Ein Subjekt im Plural: „wurden“."}]}, {"id": "pt11", "satz": "Die Post wird sortiert.", "loesung": "Die Post wurde sortiert.", "teile": [{"text": "Die Post", "rolle": "subjekt"}, {"text": "wurde", "rolle": "hilfsverb"}, {"text": "sortiert", "rolle": "partizip"}], "fallen": [{"text": "Die Post wurden sortiert.", "meldung": "Ein Subjekt im Singular: „wurde“."}]}, {"id": "pt12", "satz": "Die Anfragen werden beantwortet.", "loesung": "Die Anfragen wurden beantwortet.", "teile": [{"text": "Die Anfragen", "rolle": "subjekt"}, {"text": "wurden", "rolle": "hilfsverb"}, {"text": "beantwortet", "rolle": "partizip"}], "fallen": [{"text": "Die Anfragen wurde beantwortet.", "meldung": "Ein Subjekt im Plural: „wurden“."}]}]
+});
+
+/* ---- 3 · Perfekt ---- */
+Lehrwerk.auswahl('quiz-worden', [
+  { id: 'wo1', text: 'Die Ware ist gestern geliefert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„geliefert“ ist ein Partizip II. Also Passiv: worden.' },
+  { id: 'wo2', text: 'Finn ist Azubi bei KONTOR ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Hier steht kein Partizip II. „werden“ allein: Finn ist Azubi geworden.' },
+  { id: 'wo3', text: 'Die Rechnung ist schon korrigiert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„korrigiert“ ist ein Partizip II. Also: worden.' },
+  { id: 'wo4', text: 'Im Büro ist es kalt ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Kein Partizip II: Es ist kalt geworden.' },
+  { id: 'wo5', text: 'Die Kunden sind informiert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„informiert“ ist ein Partizip II. Also: worden.' },
+  { id: 'wo6', text: 'Herr Bayer ist schon 69 ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Kein Partizip II: Herr Bayer ist 69 geworden. Und arbeitet trotzdem weiter.' }
+]);
+Lehrwerk.luecken('is', {
+  felder: {"is1": ["ist"], "is2": ["sind"], "is3": ["ist"], "is4": ["sind"], "is5": ["ist"], "is6": ["sind"]},
+  pruefen: 'is-pruefen', rueck: 'is-rueck', tipp: 'is-tipp', hinweis: 'is-hinweis', eindeutig: true
+});
+Lehrwerk.satzfolge('satzfolge-perfekt', {
+  frage: 'Bauen Sie den Satz im Perfekt.',
+  aufgaben: [
+    { id: 'pk1', anfang: '', ende: '.', teile: [T('s', 'Der Termin', 'subjekt'), T('v', 'ist', 'verb'), T('z', 'gestern', 'temporal'), T('p', 'bestätigt', 'verb'), T('w', 'worden', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p', 'w'], ['z', 'v', 's', 'p', 'w']], erklaerung: 'Der Termin · ist · gestern · bestätigt · worden. Am Ende: erst das Partizip II, dann „worden“.' },
+    { id: 'pk2', anfang: '', ende: '.', teile: [T('s', 'Die Kartons', 'subjekt'), T('v', 'sind', 'verb'), T('l', 'ins Lager', 'direktiv'), T('p', 'gebracht', 'verb'), T('w', 'worden', 'verb')],
+      loesungen: [['s', 'v', 'l', 'p', 'w'], ['l', 'v', 's', 'p', 'w']], erklaerung: 'Die Kartons · sind · ins Lager · gebracht · worden. Plural: sind.' },
+    { id: 'pk3', anfang: '', ende: '.', teile: [T('s', 'Die Rechnung', 'subjekt'), T('v', 'ist', 'verb'), T('z', 'schon', 'temporal'), T('p', 'korrigiert', 'verb'), T('w', 'worden', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p', 'w']], erklaerung: 'Die Rechnung · ist · schon · korrigiert · worden.' },
+    { id: 'pk4', anfang: '', ende: '.', teile: [T('s', 'Die Bewerber', 'subjekt'), T('v', 'sind', 'verb'), T('e', 'zum Gespräch', 'praep'), T('p', 'eingeladen', 'verb'), T('w', 'worden', 'verb')],
+      loesungen: [['s', 'v', 'e', 'p', 'w']], erklaerung: 'Die Bewerber · sind · zum Gespräch · eingeladen · worden.' }
+  ]
+});
+Lehrwerk.umformen('training-perfekt', {
+  anweisung: 'Schreiben Sie den Satz im Perfekt.',
+  meldungen: {
+    subjekt: 'Das Subjekt bleibt gleich. Beginnen Sie damit.',
+    hilfsverb: '„ist“ oder „sind“? Singular: ist. Plural: sind. Das Passiv-Perfekt hat immer „sein“.',
+    partizip: 'Das Partizip II bleibt gleich.',
+    worden: 'Am Ende fehlt noch ein Wort: „worden“.',
+    stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge: „ist“ oder „sind“ auf Position 2, am Ende Partizip II und dann „worden“.',
+    zuviel: 'Da steht ein Wort zu viel.'
+  },
+  aufgaben: [{"id": "pf1", "satz": "Die Ware wurde geliefert.", "loesung": "Die Ware ist geliefert worden.", "teile": [{"text": "Die Ware", "rolle": "subjekt"}, {"text": "ist", "rolle": "hilfsverb"}, {"text": "geliefert", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Die Ware ist geliefert geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Die Ware sind geliefert worden.", "meldung": "Ein Subjekt im Singular: „ist“."}, {"text": "Die Ware hat geliefert worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf2", "satz": "Die Pakete wurden verpackt.", "loesung": "Die Pakete sind verpackt worden.", "teile": [{"text": "Die Pakete", "rolle": "subjekt"}, {"text": "sind", "rolle": "hilfsverb"}, {"text": "verpackt", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Die Pakete sind verpackt geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Die Pakete ist verpackt worden.", "meldung": "Ein Subjekt im Plural: „sind“."}, {"text": "Die Pakete haben verpackt worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf3", "satz": "Der Termin wurde bestätigt.", "loesung": "Der Termin ist bestätigt worden.", "teile": [{"text": "Der Termin", "rolle": "subjekt"}, {"text": "ist", "rolle": "hilfsverb"}, {"text": "bestätigt", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Der Termin ist bestätigt geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Der Termin sind bestätigt worden.", "meldung": "Ein Subjekt im Singular: „ist“."}, {"text": "Der Termin hat bestätigt worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf4", "satz": "Die Rechnungen wurden geprüft.", "loesung": "Die Rechnungen sind geprüft worden.", "teile": [{"text": "Die Rechnungen", "rolle": "subjekt"}, {"text": "sind", "rolle": "hilfsverb"}, {"text": "geprüft", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Die Rechnungen sind geprüft geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Die Rechnungen ist geprüft worden.", "meldung": "Ein Subjekt im Plural: „sind“."}, {"text": "Die Rechnungen haben geprüft worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf5", "satz": "Der Drucker wurde repariert.", "loesung": "Der Drucker ist repariert worden.", "teile": [{"text": "Der Drucker", "rolle": "subjekt"}, {"text": "ist", "rolle": "hilfsverb"}, {"text": "repariert", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Der Drucker ist repariert geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Der Drucker sind repariert worden.", "meldung": "Ein Subjekt im Singular: „ist“."}, {"text": "Der Drucker hat repariert worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf6", "satz": "Die Kunden wurden informiert.", "loesung": "Die Kunden sind informiert worden.", "teile": [{"text": "Die Kunden", "rolle": "subjekt"}, {"text": "sind", "rolle": "hilfsverb"}, {"text": "informiert", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Die Kunden sind informiert geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Die Kunden ist informiert worden.", "meldung": "Ein Subjekt im Plural: „sind“."}, {"text": "Die Kunden haben informiert worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf7", "satz": "Der Vertrag wurde unterschrieben.", "loesung": "Der Vertrag ist unterschrieben worden.", "teile": [{"text": "Der Vertrag", "rolle": "subjekt"}, {"text": "ist", "rolle": "hilfsverb"}, {"text": "unterschrieben", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Der Vertrag ist unterschrieben geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Der Vertrag sind unterschrieben worden.", "meldung": "Ein Subjekt im Singular: „ist“."}, {"text": "Der Vertrag hat unterschrieben worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf8", "satz": "Die Gäste wurden eingeladen.", "loesung": "Die Gäste sind eingeladen worden.", "teile": [{"text": "Die Gäste", "rolle": "subjekt"}, {"text": "sind", "rolle": "hilfsverb"}, {"text": "eingeladen", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Die Gäste sind eingeladen geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Die Gäste ist eingeladen worden.", "meldung": "Ein Subjekt im Plural: „sind“."}, {"text": "Die Gäste haben eingeladen worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf9", "satz": "Das Protokoll wurde geschrieben.", "loesung": "Das Protokoll ist geschrieben worden.", "teile": [{"text": "Das Protokoll", "rolle": "subjekt"}, {"text": "ist", "rolle": "hilfsverb"}, {"text": "geschrieben", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Das Protokoll ist geschrieben geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Das Protokoll sind geschrieben worden.", "meldung": "Ein Subjekt im Singular: „ist“."}, {"text": "Das Protokoll hat geschrieben worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}, {"id": "pf10", "satz": "Die Anfragen wurden beantwortet.", "loesung": "Die Anfragen sind beantwortet worden.", "teile": [{"text": "Die Anfragen", "rolle": "subjekt"}, {"text": "sind", "rolle": "hilfsverb"}, {"text": "beantwortet", "rolle": "partizip"}, {"text": "worden", "rolle": "worden"}], "fallen": [{"text": "Die Anfragen sind beantwortet geworden.", "meldung": "Fast! Im Passiv heißt es „worden“, ohne „ge-“."}, {"text": "Die Anfragen ist beantwortet worden.", "meldung": "Ein Subjekt im Plural: „sind“."}, {"text": "Die Anfragen haben beantwortet worden.", "meldung": "Das Passiv bildet das Perfekt immer mit „sein“: ist oder sind."}]}]
+});
+
+/* ---- 4 · Wird oder ist? ---- */
+Lehrwerk.gruppieren('sortieren-zustand', {
+  pruefen: 'sortieren-zustand-pruefen',
+  rueck: 'sortieren-zustand-rueck',
+  gruppen: [
+    { id: 'vorgang', titel: 'Vorgang: Es passiert gerade etwas (wird)',
+      woerter: ['Die Tür wird geschlossen.', 'Die Heizung wird gerade repariert.', 'Die Briefe werden sortiert.', 'Der Antrag wird geprüft.'] },
+    { id: 'zustand', titel: 'Zustand: So ist es jetzt (ist)',
+      woerter: ['Das Büro ist geschlossen.', 'Die Heizung ist repariert.', 'Die Briefe sind sortiert.', 'Der Antrag ist genehmigt.'] }
+  ]
+});
+Lehrwerk.auswahl('quiz-zustand', [
+  { id: 'zu1', situation: 'Herr Bayer arbeitet noch an der Heizung.', text: 'Die Heizung ___ gerade repariert.', optionen: ['wird', 'ist'], richtig: ['wird'], nochmal: true,
+    erklaerung: 'Es passiert gerade: ein Vorgang. Also „wird“.' },
+  { id: 'zu2', situation: 'Seit heute Morgen ist es im Büro wieder warm.', text: 'Die Heizung ___ repariert.', optionen: ['wird', 'ist'], richtig: ['ist'], nochmal: true,
+    erklaerung: 'Die Arbeit ist fertig. So ist es jetzt: ein Zustand. Also „ist“.' },
+  { id: 'zu3', situation: 'Es ist 19 Uhr. Niemand ist mehr da.', text: 'Das Büro ___ geschlossen.', optionen: ['wird', 'ist'], richtig: ['ist'], nochmal: true,
+    erklaerung: 'So ist es jetzt: Zustand.' },
+  { id: 'zu4', situation: 'Petra liest gerade den Antrag.', text: 'Der Antrag ___ geprüft.', optionen: ['wird', 'ist'], richtig: ['wird'], nochmal: true,
+    erklaerung: 'Petra ist noch nicht fertig: Vorgang.' },
+  { id: 'zu5', situation: 'Alles ist fertig. Die Gäste können kommen.', text: 'Der Besprechungsraum ___ vorbereitet.', optionen: ['wird', 'ist'], richtig: ['ist'], nochmal: true,
+    erklaerung: 'Das Ergebnis: Der Raum ist bereit. Zustand.' },
+  { id: 'zu6', situation: 'Frau Melnyk fragt: „Wann wurde die Rechnung korrigiert?“', text: 'Nora: „Gestern. Die Rechnung ___.“', optionen: ['ist korrigiert worden', 'ist korrigiert'], richtig: ['ist korrigiert worden'], nochmal: true, spalte: true,
+    hinweise: { 'ist korrigiert': 'Frau Melnyk fragt nach dem Vorgang: Wann ist es passiert? Dafür braucht Nora das Perfekt mit „worden“.' },
+    erklaerung: 'Gefragt ist der Vorgang in der Vergangenheit: Perfekt mit „worden“. „Die Rechnung ist korrigiert“ sagt nur, wie sie jetzt ist.' }
+]);
+
+/* ---- 5 · Bei Ihnen im Betrieb ---- */
+Lehrwerk.frei('wochenbericht');
+Lehrwerk.abschluss();
+</script>
+</body>
+</html>

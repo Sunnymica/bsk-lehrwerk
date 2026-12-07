@@ -1099,6 +1099,20 @@
               "status": "teilweise"
             },
             {
+              "titel": "Das Passiv · Folge 2: Was ist passiert?",
+              "beschreibung": "Das Passiv in der Vergangenheit: Präteritum mit wurde, Perfekt mit ist … worden und der Unterschied zwischen Vorgang und Zustand (wird repariert – ist repariert).",
+              "pfad": "passiv-vergangenheit.html",
+              "niveau": "B1",
+              "dauer": "5 Lernabschnitte",
+              "fertigkeiten": [
+                "Üben",
+                "Lesen",
+                "Schreiben",
+                "Sprechen"
+              ],
+              "status": "in-arbeit"
+            },
+            {
               "titel": "Passiv",
               "beschreibung": "Formen und Zeiten, der Agensanschluss mit von, durch und mit, Vorgang gegen Zustand — dazu Dativverben, unpersönliches Passiv und die Frage, wen man weglässt.",
               "pfad": "passiv.html",
