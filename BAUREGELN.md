@@ -57,3 +57,4 @@ Deutsche Anführungszeichen „…“ (unten öffnend, oben schließend), Gedank
 - Ergebnis als **Testfassung** liefern (nicht direkt ins Repo), Claude baut ein, Regina nimmt ab.
 - Am Anfang jeder Lieferung kurz sagen, welche Bausteine benutzt wurden und was neu ist.
 - Wordwalls: Leo baut sie nach exakten Vorgaben (Vorlage, Anzahl, Ablenker), Claude bindet sie über `Lehrwerk.extern` ein.
+- Laufende Qualitätssicherung: siehe `PRUEFAUFTRAG.md`.
