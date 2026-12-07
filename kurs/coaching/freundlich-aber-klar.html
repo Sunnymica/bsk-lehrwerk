@@ -211,6 +211,12 @@ table.feld tr.sep td{border-top:3px solid var(--line)}
     <div id="sr_q1Box"></div>
     <p class="stat" id="sr_q1Stat"></p>
   </div>
+  <div class="panel">
+    <h2>🎮 Profi-Runde: Fragen im Nebensatz</h2>
+    <p>Bring die Wörter in die richtige Reihenfolge. Neu dabei: <b>ob</b> bei Ja-/Nein-Fragen. Und bei zwei Verben steht das konjugierte Verb ganz am Ende.</p>
+    <div id="sr_ww"><button class="primary" id="sr_wwBtn">Spiel laden</button> <span class="small">Das Spiel kommt von Wordwall und lädt erst nach dem Klick.</span></div>
+    <p class="small"><a href="https://wordwall.net/de/embed/73375e9e597b458cb22b07497a86b31c?themeId=45&amp;templateId=72&amp;fontStackId=0" target="_blank" rel="noopener">Im neuen Fenster öffnen</a></p>
+  </div>
 
   <div class="panel">
     <h2>Die Leute kommen</h2>
@@ -743,6 +749,9 @@ document.getElementById('rsHelp').onclick=()=>{RH.hidden=!RH.hidden};
 document.querySelectorAll('.md').forEach(b=>b.onclick=()=>{md=b.dataset.md;ri=0;document.querySelectorAll('.md').forEach(x=>x.classList.toggle('active',x===b));rs()});
 rs();
 document.querySelectorAll('textarea.ap').forEach(t=>{try{t.value=localStorage.getItem('yuliia-'+t.dataset.k)||''}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem('yuliia-'+t.dataset.k,t.value)}catch(e){}})});
+</script>
+<script>
+document.getElementById('sr_wwBtn').onclick=()=>{document.getElementById('sr_ww').innerHTML='<iframe style="width:100%;max-width:760px;height:480px;border:0" src="https://wordwall.net/de/embed/73375e9e597b458cb22b07497a86b31c?themeId=45&templateId=72&fontStackId=0" allowfullscreen title="Wordwall: Fragen im Nebensatz"></iframe>'};
 </script>
 <script>
 /* aus „Schnell und richtig“, eigener Gültigkeitsbereich */
