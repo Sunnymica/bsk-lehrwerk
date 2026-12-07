@@ -278,12 +278,15 @@
     <p>Die Form sieht richtig aus: „wird“ auf Position 2, Partizip II am Ende. Und trotzdem sagt das niemand. Warum?</p>
 
     <div class="merker">
-      <span class="marke-merker">Der Test: Wen oder was?</span>
-      <p>Im Passiv wird etwas <strong>mit einer Person oder Sache gemacht</strong>. Diese Person oder Sache steht im Aktivsatz im Akkusativ. Fragen Sie im Aktivsatz: <strong>Wen oder was?</strong></p>
-      <p class="satzbau">Nora prüft <span class="subj">die Rechnung</span>. → Was prüft Nora? Die Rechnung. → ✓ <span class="subj">Die Rechnung</span> <span class="verb">wird</span> <span class="verb">geprüft</span>.</p>
-      <p class="satzbau">Der Azubi arbeitet im Lager. → Wen oder was arbeitet er? Keine Antwort. → <strong>kein Passiv</strong></p>
-      <p class="satzbau">Die Besprechung findet statt. → Wen oder was? Keine Antwort. → <strong>kein Passiv</strong></p>
-      <p><strong>Gibt es keine Antwort auf „Wen oder was?“, bleibt der Satz im Aktiv.</strong></p>
+      <span class="marke-merker">Der Test: jemand … etwas</span>
+      <p>Im Passiv wird <strong>mit etwas oder mit jemandem etwas gemacht</strong>. Dafür braucht das Verb im Aktiv zwei: eine Person, die etwas macht, und eine Sache oder Person, mit der etwas gemacht wird.</p>
+      <p>Probieren Sie es mit „jemand … etwas“ oder „jemand … jemanden“:</p>
+      <p class="satzbau">jemand prüft <strong>etwas</strong> ✓ → Nora prüft <span class="subj">die Rechnung</span>. → <span class="subj">Die Rechnung</span> <span class="verb">wird</span> <span class="verb">geprüft</span>.</p>
+      <p class="satzbau">jemand arbeitet <strong>jemanden ein</strong> ✓ → <span class="subj">Der Azubi</span> <span class="verb">wird</span> <span class="verb">eingearbeitet</span>.</p>
+      <p class="satzbau">jemand arbeitet <strong>etwas</strong> ✗ → Das sagt man nicht. → <strong>kein Passiv</strong></p>
+      <p class="satzbau">jemand findet <strong>etwas</strong> statt ✗ → Das sagt man nicht. → <strong>kein Passiv</strong></p>
+      <p>Bei „stattfinden“ gibt es nur eins: <span class="subj">die Besprechung</span>. Sie ist schon das Subjekt. Niemand macht etwas mit ihr, sie findet einfach statt. Darum gibt es nichts, was im Passiv zum Subjekt werden kann.</p>
+      <p><strong>Passt „jemand … etwas“ nicht, bleibt der Satz im Aktiv.</strong></p>
     </div>
 
     <div class="kasten">
@@ -295,7 +298,7 @@
     </div>
 
     <h2>Schritt 1 · Geht hier Passiv?</h2>
-    <p class="anleitung">Lesen Sie den Aktivsatz. Fragen Sie: Wen oder was? Gibt es eine Antwort, geht Passiv.</p>
+    <p class="anleitung">Lesen Sie den Aktivsatz. Passt das Verb in „jemand … etwas“ oder „jemand … jemanden“? Dann geht Passiv.</p>
     <div id="grenzen-test"></div>
 
     <h2>Schritt 2 · Richtig oder falsch?</h2>
@@ -303,14 +306,14 @@
     <div id="grenzen-saetze"></div>
 
     <h2>Schritt 3 · Sortieren Sie die Verben</h2>
-    <p class="anleitung">Ziehen Sie jedes Verb in die richtige Gruppe. Bilden Sie im Kopf einen kurzen Satz und fragen Sie: Wen oder was?</p>
+    <p class="anleitung">Ziehen Sie jedes Verb in die richtige Gruppe. Probieren Sie im Kopf: „jemand … etwas“ – geht das?</p>
     <div id="grenzen-sortieren"></div>
     <div class="knopfreihe"><button class="knopf" id="grenzen-sortieren-pruefen" type="button">Prüfen</button></div>
     <p class="rueckmeldung" id="grenzen-sortieren-rueck" hidden></p>
 
     <div class="merker">
       <span class="marke-merker">Achtung: haben und bekommen</span>
-      <p>Bei „haben“ und „bekommen“ gibt es eine Antwort auf „Was?“. Trotzdem gibt es kein Passiv: Mit der Sache wird nichts gemacht.</p>
+      <p>„jemand hat etwas“ und „jemand bekommt etwas“ gehen. Trotzdem gibt es kein Passiv: Mit der Sache wird nichts gemacht.</p>
       <p class="satzbau">Nora bekommt eine E-Mail. → ✗ Eine E-Mail wird bekommen.</p>
       <p class="satzbau">So geht es: Nora bekommt eine E-Mail. Oder: Eine E-Mail <span class="verb">wird</span> an Nora <span class="verb">geschickt</span>.</p>
     </div>
@@ -534,52 +537,52 @@ Lehrwerk.auswahl('detektiv', [
 const PG = ['Passiv geht', 'Kein Passiv'];
 Lehrwerk.auswahl('grenzen-test', [
   { id: 'gt1', text: 'Herr Bayer repariert den Drucker.', optionen: PG, richtig: ['Passiv geht'],
-    erklaerung: 'Was repariert Herr Bayer? Den Drucker. → Der Drucker wird repariert.' },
+    erklaerung: 'jemand repariert etwas ✓ → Der Drucker wird repariert.' },
   { id: 'gt2', text: 'Finn kommt um acht Uhr.', optionen: PG, richtig: ['Kein Passiv'],
-    erklaerung: 'Wen oder was kommt Finn? Keine Antwort. „um acht Uhr“ sagt nur, wann. Kein Passiv.' },
+    erklaerung: 'jemand kommt etwas ✗ – das sagt man nicht. „um acht Uhr“ sagt nur, wann. Kein Passiv.' },
   { id: 'gt3', text: 'Pawel packt die Kartons.', optionen: PG, richtig: ['Passiv geht'],
-    erklaerung: 'Was packt Pawel? Die Kartons. → Die Kartons werden gepackt.' },
+    erklaerung: 'jemand packt etwas ✓ → Die Kartons werden gepackt.' },
   { id: 'gt4', text: 'Der Drucker funktioniert nicht.', optionen: PG, richtig: ['Kein Passiv'],
-    erklaerung: 'Wen oder was funktioniert der Drucker? Keine Antwort. Kein Passiv.' },
+    erklaerung: 'jemand funktioniert etwas ✗ – das sagt man nicht. Kein Passiv.' },
   { id: 'gt5', text: 'Frau Lenz arbeitet den Azubi ein.', optionen: PG, richtig: ['Passiv geht'],
-    erklaerung: 'Wen arbeitet Frau Lenz ein? Den Azubi. → Der Azubi wird eingearbeitet.' },
+    erklaerung: 'jemand arbeitet jemanden ein ✓ → Der Azubi wird eingearbeitet.' },
   { id: 'gt6', text: 'Der Azubi arbeitet im Lager.', optionen: PG, richtig: ['Kein Passiv'],
-    erklaerung: 'Wen oder was arbeitet er? Keine Antwort. „im Lager“ sagt nur, wo. Kein Passiv.' },
+    erklaerung: 'jemand arbeitet etwas ✗ – das sagt man nicht. „im Lager“ sagt nur, wo. Kein Passiv.' },
   { id: 'gt7', text: 'Nora bereitet die Besprechung vor.', optionen: PG, richtig: ['Passiv geht'],
-    erklaerung: 'Was bereitet Nora vor? Die Besprechung. → Die Besprechung wird vorbereitet.' },
+    erklaerung: 'jemand bereitet etwas vor ✓ → Die Besprechung wird vorbereitet.' },
   { id: 'gt8', text: 'Die Besprechung findet um neun Uhr statt.', optionen: PG, richtig: ['Kein Passiv'],
-    erklaerung: 'Wen oder was findet die Besprechung statt? Keine Antwort. Kein Passiv: Jeden Morgen findet eine Besprechung statt.' },
+    erklaerung: 'jemand findet etwas statt ✗ – das sagt man nicht. Die Besprechung ist schon das Subjekt, niemand macht etwas mit ihr. Kein Passiv: Jeden Morgen findet eine Besprechung statt.' },
   { id: 'gt9', text: 'Petra bleibt heute länger im Büro.', optionen: PG, richtig: ['Kein Passiv'],
-    erklaerung: 'Wen oder was bleibt Petra? Keine Antwort. Kein Passiv.' },
+    erklaerung: 'jemand bleibt etwas ✗ – das sagt man nicht. Kein Passiv.' },
   { id: 'gt10', text: 'Jonas holt den Kunden am Bahnhof ab.', optionen: PG, richtig: ['Passiv geht'],
-    erklaerung: 'Wen holt Jonas ab? Den Kunden. → Der Kunde wird am Bahnhof abgeholt.' }
+    erklaerung: 'jemand holt jemanden ab ✓ → Der Kunde wird am Bahnhof abgeholt.' }
 ]);
 const RF = ['Den Satz gibt es', 'Den Satz gibt es nicht'];
 Lehrwerk.auswahl('grenzen-saetze', [
   { id: 'gs1', text: 'Der Azubi wird gearbeitet.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
-    erklaerung: '„arbeiten“ hat keinen Akkusativ. Richtig: Der Azubi arbeitet. Oder, mit einem anderen Verb: Der Azubi wird eingearbeitet.' },
+    erklaerung: 'jemand arbeitet etwas – das sagt man nicht. Richtig: Der Azubi arbeitet. Oder, mit einem anderen Verb: Der Azubi wird eingearbeitet.' },
   { id: 'gs2', text: 'Der Azubi wird eingearbeitet.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Frau Lenz arbeitet den Azubi ein. Wen? Den Azubi. Also geht Passiv.' },
+    erklaerung: 'Frau Lenz arbeitet den Azubi ein: jemand arbeitet jemanden ein ✓. Also geht Passiv.' },
   { id: 'gs3', text: 'Jeden Morgen wird eine Besprechung stattgefunden.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
-    erklaerung: '„stattfinden“ hat keinen Akkusativ. Richtig: Jeden Morgen findet eine Besprechung statt.' },
+    erklaerung: 'jemand findet etwas statt – das sagt man nicht. Die Besprechung findet einfach statt. Richtig: Jeden Morgen findet eine Besprechung statt.' },
   { id: 'gs4', text: 'Die Besprechung wird vorbereitet.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Nora bereitet die Besprechung vor. Was? Die Besprechung. Also geht Passiv.' },
+    erklaerung: 'Nora bereitet die Besprechung vor: jemand bereitet etwas vor ✓. Also geht Passiv.' },
   { id: 'gs5', text: 'Der Kunde wird gekommen.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
-    erklaerung: '„kommen“ hat keinen Akkusativ. Richtig: Der Kunde kommt.' },
+    erklaerung: 'jemand kommt jemanden – das sagt man nicht. Richtig: Der Kunde kommt.' },
   { id: 'gs6', text: 'Der Kunde wird abgeholt.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Jonas holt den Kunden ab. Wen? Den Kunden. Also geht Passiv.' },
+    erklaerung: 'Jonas holt den Kunden ab: jemand holt jemanden ab ✓. Also geht Passiv.' },
   { id: 'gs7', text: 'Der Drucker wird funktioniert.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
-    erklaerung: '„funktionieren“ hat keinen Akkusativ. Richtig: Der Drucker funktioniert. Oder: Der Drucker wird repariert.' },
+    erklaerung: 'jemand funktioniert etwas – das sagt man nicht. Richtig: Der Drucker funktioniert. Oder: Der Drucker wird repariert.' },
   { id: 'gs8', text: 'Die Kartons werden ins Lager gebracht.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Pawel bringt die Kartons ins Lager. Was? Die Kartons. Also geht Passiv.' }
+    erklaerung: 'Pawel bringt die Kartons ins Lager: jemand bringt etwas ✓. Also geht Passiv.' }
 ]);
 Lehrwerk.gruppieren('grenzen-sortieren', {
   pruefen: 'grenzen-sortieren-pruefen',
   rueck: 'grenzen-sortieren-rueck',
   gruppen: [
-    { id: 'akk', titel: 'Wen oder was? – Passiv geht',
+    { id: 'akk', titel: 'jemand … etwas ✓ – Passiv geht',
       woerter: ['prüfen', 'einarbeiten', 'abholen', 'reparieren', 'vorbereiten', 'bestellen'] },
-    { id: 'ohne', titel: 'Keine Antwort – kein Passiv',
+    { id: 'ohne', titel: 'jemand … etwas ✗ – kein Passiv',
       woerter: ['arbeiten', 'stattfinden', 'kommen', 'funktionieren', 'bleiben', 'passieren'] }
   ]
 });
