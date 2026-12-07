@@ -32,7 +32,7 @@
     <button type="button" id="tab-ueben" role="tab" aria-selected="false" data-blatt="ueben">5 · Jetzt sind Sie dran</button>
     <button type="button" id="tab-training" role="tab" aria-selected="false" data-blatt="training">6 · Jetzt läuft's!</button>
     <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">7 · Bei Ihnen im Betrieb</button>
-    <button type="button" id="tab-grenzen" role="tab" aria-selected="false" data-blatt="grenzen">8 · Hier geht kein Passiv</button>
+    <button type="button" id="tab-grenzen" role="tab" aria-selected="false" data-blatt="grenzen">8 · Hier funktioniert kein Passiv</button>
   </div>
 
   <!-- ============ 1 · DER FILM ============ -->
@@ -335,7 +335,7 @@
     </div>
   </section>
 
-  <!-- ============ 8 · HIER GEHT KEIN PASSIV ============ -->
+  <!-- ============ 8 · HIER FUNKTIONIERT KEIN PASSIV ============ -->
   <section class="blatt" id="blatt-grenzen" role="tabpanel" aria-labelledby="tab-grenzen" hidden>
     <p class="stand-hinweis">etwa 20 Minuten · prüfen, entscheiden, sortieren</p>
 
@@ -372,12 +372,12 @@
       <p><strong>So ist es richtig:</strong></p>
       <p class="satzbau">✓ Jeden Morgen <span class="verb">findet</span> eine Besprechung <span class="verb">statt</span>.</p>
       <p class="satzbau">✓ Der Azubi <span class="verb">arbeitet</span> im Lager.</p>
-      <p>Und vielleicht war etwas anderes gemeint: Frau Lenz arbeitet <span class="subj">den Azubi</span> ein. Wen arbeitet sie ein? Den Azubi. Das geht im Passiv:</p>
+      <p>Und vielleicht war etwas anderes gemeint: Frau Lenz arbeitet <span class="subj">den Azubi</span> ein. jemand arbeitet jemanden ein ✓. Das funktioniert im Passiv:</p>
       <p class="satzbau">✓ <span class="subj">Der Azubi</span> <span class="verb">wird</span> <span class="verb">eingearbeitet</span>.</p>
     </div>
 
     <h2>Schritt 1 · Geht hier Passiv?</h2>
-    <p class="anleitung">Lesen Sie den Aktivsatz. Passt das Verb in „jemand … etwas“ oder „jemand … jemanden“? Dann geht Passiv.</p>
+    <p class="anleitung">Lesen Sie den Aktivsatz. Passt das Verb in „jemand … etwas“ oder „jemand … jemanden“? Dann funktioniert Passiv.</p>
     <div id="grenzen-test"></div>
 
     <h2>Schritt 2 · Richtig oder falsch?</h2>
@@ -385,7 +385,7 @@
     <div id="grenzen-saetze"></div>
 
     <h2>Schritt 3 · Sortieren Sie die Verben</h2>
-    <p class="anleitung">Ziehen Sie jedes Verb in die richtige Gruppe. Probieren Sie im Kopf: „jemand … etwas“ – geht das?</p>
+    <p class="anleitung">Ziehen Sie jedes Verb in die richtige Gruppe. Probieren Sie im Kopf: „jemand … etwas“ – kann man das sagen?</p>
     <div id="grenzen-sortieren"></div>
     <div class="knopfreihe"><button class="knopf" id="grenzen-sortieren-pruefen" type="button">Prüfen</button></div>
     <p class="rueckmeldung" id="grenzen-sortieren-rueck" hidden></p>
@@ -542,28 +542,28 @@ Lehrwerk.auswahl('detektiv', [
     erklaerung: '„repariert“ ist das Partizip II von „reparieren“. Sie kennen diese Form schon vom Perfekt: Herr Bayer hat die Kaffeemaschine repariert. Verben auf -ieren bekommen kein „ge-“: reparieren – repariert, informieren – informiert, kontrollieren – kontrolliert.' }
 ]);
 
-/* ---- 8 · Hier geht kein Passiv ---- */
-const PG = ['Passiv geht', 'Kein Passiv'];
+/* ---- 8 · Hier funktioniert kein Passiv ---- */
+const PG = ['Passiv funktioniert', 'Kein Passiv'];
 Lehrwerk.auswahl('grenzen-test', [
-  { id: 'gt1', text: 'Herr Bayer repariert den Drucker.', optionen: PG, richtig: ['Passiv geht'],
+  { id: 'gt1', text: 'Herr Bayer repariert den Drucker.', optionen: PG, richtig: ['Passiv funktioniert'],
     erklaerung: 'jemand repariert etwas ✓ → Der Drucker wird repariert.' },
   { id: 'gt2', text: 'Finn kommt um acht Uhr.', optionen: PG, richtig: ['Kein Passiv'],
     erklaerung: 'jemand kommt etwas ✗ – das sagt man nicht. „um acht Uhr“ sagt nur, wann. Kein Passiv.' },
-  { id: 'gt3', text: 'Pawel packt die Kartons.', optionen: PG, richtig: ['Passiv geht'],
+  { id: 'gt3', text: 'Pawel packt die Kartons.', optionen: PG, richtig: ['Passiv funktioniert'],
     erklaerung: 'jemand packt etwas ✓ → Die Kartons werden gepackt.' },
   { id: 'gt4', text: 'Der Drucker funktioniert nicht.', optionen: PG, richtig: ['Kein Passiv'],
     erklaerung: 'jemand funktioniert etwas ✗ – das sagt man nicht. Kein Passiv.' },
-  { id: 'gt5', text: 'Frau Lenz arbeitet den Azubi ein.', optionen: PG, richtig: ['Passiv geht'],
+  { id: 'gt5', text: 'Frau Lenz arbeitet den Azubi ein.', optionen: PG, richtig: ['Passiv funktioniert'],
     erklaerung: 'jemand arbeitet jemanden ein ✓ → Der Azubi wird eingearbeitet.' },
   { id: 'gt6', text: 'Der Azubi arbeitet im Lager.', optionen: PG, richtig: ['Kein Passiv'],
     erklaerung: 'jemand arbeitet etwas ✗ – das sagt man nicht. „im Lager“ sagt nur, wo. Kein Passiv.' },
-  { id: 'gt7', text: 'Nora bereitet die Besprechung vor.', optionen: PG, richtig: ['Passiv geht'],
+  { id: 'gt7', text: 'Nora bereitet die Besprechung vor.', optionen: PG, richtig: ['Passiv funktioniert'],
     erklaerung: 'jemand bereitet etwas vor ✓ → Die Besprechung wird vorbereitet.' },
   { id: 'gt8', text: 'Die Besprechung findet um neun Uhr statt.', optionen: PG, richtig: ['Kein Passiv'],
     erklaerung: 'jemand findet etwas statt ✗ – das sagt man nicht. Die Besprechung ist schon das Subjekt, niemand macht etwas mit ihr. Kein Passiv: Jeden Morgen findet eine Besprechung statt.' },
   { id: 'gt9', text: 'Petra bleibt heute länger im Büro.', optionen: PG, richtig: ['Kein Passiv'],
     erklaerung: 'jemand bleibt etwas ✗ – das sagt man nicht. Kein Passiv.' },
-  { id: 'gt10', text: 'Jonas holt den Kunden am Bahnhof ab.', optionen: PG, richtig: ['Passiv geht'],
+  { id: 'gt10', text: 'Jonas holt den Kunden am Bahnhof ab.', optionen: PG, richtig: ['Passiv funktioniert'],
     erklaerung: 'jemand holt jemanden ab ✓ → Der Kunde wird am Bahnhof abgeholt.' }
 ]);
 const RF = ['Den Satz gibt es', 'Den Satz gibt es nicht'];
@@ -571,25 +571,25 @@ Lehrwerk.auswahl('grenzen-saetze', [
   { id: 'gs1', text: 'Der Azubi wird gearbeitet.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
     erklaerung: 'jemand arbeitet etwas – das sagt man nicht. Richtig: Der Azubi arbeitet. Oder, mit einem anderen Verb: Der Azubi wird eingearbeitet.' },
   { id: 'gs2', text: 'Der Azubi wird eingearbeitet.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Frau Lenz arbeitet den Azubi ein: jemand arbeitet jemanden ein ✓. Also geht Passiv.' },
+    erklaerung: 'Frau Lenz arbeitet den Azubi ein: jemand arbeitet jemanden ein ✓. Also funktioniert Passiv.' },
   { id: 'gs3', text: 'Jeden Morgen wird eine Besprechung stattgefunden.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
     erklaerung: 'jemand findet etwas statt – das sagt man nicht. Die Besprechung findet einfach statt. Richtig: Jeden Morgen findet eine Besprechung statt.' },
   { id: 'gs4', text: 'Die Besprechung wird vorbereitet.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Nora bereitet die Besprechung vor: jemand bereitet etwas vor ✓. Also geht Passiv.' },
+    erklaerung: 'Nora bereitet die Besprechung vor: jemand bereitet etwas vor ✓. Also funktioniert Passiv.' },
   { id: 'gs5', text: 'Der Kunde wird gekommen.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
     erklaerung: 'jemand kommt jemanden – das sagt man nicht. Richtig: Der Kunde kommt.' },
   { id: 'gs6', text: 'Der Kunde wird abgeholt.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Jonas holt den Kunden ab: jemand holt jemanden ab ✓. Also geht Passiv.' },
+    erklaerung: 'Jonas holt den Kunden ab: jemand holt jemanden ab ✓. Also funktioniert Passiv.' },
   { id: 'gs7', text: 'Der Drucker wird funktioniert.', optionen: RF, richtig: ['Den Satz gibt es nicht'],
     erklaerung: 'jemand funktioniert etwas – das sagt man nicht. Richtig: Der Drucker funktioniert. Oder: Der Drucker wird repariert.' },
   { id: 'gs8', text: 'Die Kartons werden ins Lager gebracht.', optionen: RF, richtig: ['Den Satz gibt es'],
-    erklaerung: 'Pawel bringt die Kartons ins Lager: jemand bringt etwas ✓. Also geht Passiv.' }
+    erklaerung: 'Pawel bringt die Kartons ins Lager: jemand bringt etwas ✓. Also funktioniert Passiv.' }
 ]);
 Lehrwerk.gruppieren('grenzen-sortieren', {
   pruefen: 'grenzen-sortieren-pruefen',
   rueck: 'grenzen-sortieren-rueck',
   gruppen: [
-    { id: 'akk', titel: 'jemand … etwas ✓ – Passiv geht',
+    { id: 'akk', titel: 'jemand … etwas ✓ – Passiv funktioniert',
       woerter: ['prüfen', 'einarbeiten', 'abholen', 'reparieren', 'vorbereiten', 'bestellen'] },
     { id: 'ohne', titel: 'jemand … etwas ✗ – kein Passiv',
       woerter: ['arbeiten', 'stattfinden', 'kommen', 'funktionieren', 'bleiben', 'passieren'] }
