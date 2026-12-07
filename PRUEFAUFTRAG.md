@@ -30,6 +30,12 @@ Startliste ist die technische Inventur vom 25.11.2026 (118 Seiten, 448 Reiter) u
 
 Pro Lieferung höchstens **drei Seiten**, damit Prüfung und Freigabe mitkommen.
 
+**Bereits freigegebene Seiten** werden nicht ohne konkreten Anlass erneut umgebaut (z. B. Fehler aus dem Unterricht, neue Regel, Reginas Wunsch). Die Standards entwickeln sich weiter – das Lehrwerk soll trotzdem keine ewige Baustelle werden.
+
+## Prüfprotokoll
+
+Jede geprüfte Seite steht in `PRUEFPROTOKOLL.md` (eine Zeile pro Seite: Datum, Urteil, Stand). Vor jeder Prüfung dort nachsehen, damit keine Seite doppelt untersucht wird. Dot liefert die Zeilen mit, Claude trägt sie nach Reginas Entscheidung ein.
+
 ## Prüfformat (pro Seite, immer gleich)
 
 ```
@@ -56,4 +62,4 @@ Vorschlag:        konkret, in der Reihenfolge der Wichtigkeit
 
 ## Was Dot nicht kann und nicht muss
 
-Kein Browsertest (macht Claude), keine Bilder (macht Leo), keine Wordwalls erstellen (macht Leo – Dot darf Vorgaben dafür schreiben, mit Vorlage, Anzahl und Ablenkern).
+Keine abschließende technische Abnahme (macht Claude) – die eigenen Testfassungen im Browser auszuprobieren ist aber ausdrücklich erwünscht. Keine Bilder (macht Leo), keine Wordwalls erstellen (macht Leo – Dot darf Vorgaben dafür schreiben, mit Vorlage, Anzahl und Ablenkern).

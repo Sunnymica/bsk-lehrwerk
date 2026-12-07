@@ -2,6 +2,8 @@
 
 Verbindlich für alle, die Seiten bauen oder überarbeiten: Claude, Leo, Dot und alle Neuen. Angelegt am 7.12.2026. Die technischen Einzelheiten stehen in `VORLAGE.md`; hier steht, **was** gebaut wird und **wie es klingen und funktionieren muss**. Regina gibt frei – nichts geht ohne ihre Abnahme live.
 
+> **Über allem: Die Prüfung darf nie strenger sein als die Lehrerin.**
+
 ## 1. Technik in Kürze
 
 - **Immer unser Gerüst.** Jede Seite bindet `assets/basis.css`, `platform.css`, `lehrwerk.css`, `aufgaben.css`, `platform.js` und `lehrwerk.js` ein und baut nach `VORLAGE.md`: `Lehrwerk.modul()`, `Lehrwerk.reiter()`, Reiter als `.blatt`. **Keine eigenständigen Seiten mit eigenem Design, eigener Reiterlogik oder eigenem Prüfskript.**
