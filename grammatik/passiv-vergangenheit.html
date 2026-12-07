@@ -26,8 +26,8 @@
 
   <div class="reiter" role="tablist" aria-label="Lernabschnitte">
     <button type="button" id="tab-passiert" role="tab" aria-selected="true" data-blatt="passiert">1 · Was ist passiert?</button>
-    <button type="button" id="tab-praeteritum" role="tab" aria-selected="false" data-blatt="praeteritum">2 · Präteritum: wurde</button>
-    <button type="button" id="tab-perfekt" role="tab" aria-selected="false" data-blatt="perfekt">3 · Perfekt: ist … worden</button>
+    <button type="button" id="tab-praeteritum" role="tab" aria-selected="false" data-blatt="praeteritum">2 · Berichtsheft: wurde</button>
+    <button type="button" id="tab-perfekt" role="tab" aria-selected="false" data-blatt="perfekt">3 · Am Telefon: ist … worden</button>
     <button type="button" id="tab-zustand" role="tab" aria-selected="false" data-blatt="zustand">4 · Wird oder ist?</button>
     <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">5 · Bei Ihnen im Betrieb</button>
   </div>
@@ -90,6 +90,7 @@
   <!-- ============ 2 · PRÄTERITUM ============ -->
   <section class="blatt" id="blatt-praeteritum" role="tabpanel" aria-labelledby="tab-praeteritum" hidden>
     <p class="stand-hinweis">etwa 25 Minuten · wurde oder wurden, Satzklammer, Präsens → Präteritum</p>
+    <p>Finn ist Azubi bei KONTOR. Jeden Freitag schreibt er in sein Berichtsheft, was in der Woche gemacht wurde. Wer was gemacht hat, ist im Bericht nicht wichtig, deshalb das Passiv. Und weil Finn schreibt, nimmt er das Präteritum: „wurde“.</p>
 
     <div class="regel">
       <h3>Aus „wird“ wird „wurde“</h3>
@@ -122,13 +123,15 @@
     <div id="satzfolge-praeteritum"></div>
 
     <h2>Schritt 3 · Jetzt läuft's: Präsens → Präteritum</h2>
-    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Das ist heute passiert. Schreiben Sie: Das ist schon passiert.</p></div>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Das ist heute passiert. Schreiben Sie es für Finns Berichtsheft: Das ist schon passiert.</p></div>
     <div id="training-praeteritum"></div>
   </section>
 
   <!-- ============ 3 · PERFEKT ============ -->
   <section class="blatt" id="blatt-perfekt" role="tabpanel" aria-labelledby="tab-perfekt" hidden>
     <p class="stand-hinweis">etwa 30 Minuten · ist oder sind, „worden“ statt „geworden“, Präteritum → Perfekt</p>
+    <p>Frau Melnyk ist noch in Hamburg und ruft im Büro an. Finn geht ans Telefon. Im Gespräch hören Sie oft das Perfekt: „ist … worden“. Das Präteritum mit „wurde“ wäre am Telefon genauso richtig.</p>
+    <div id="dialog-telefon"></div>
 
     <div class="regel">
       <h3>Das Perfekt: ist / sind … worden</h3>
@@ -168,7 +171,7 @@
     <div id="satzfolge-perfekt"></div>
 
     <h2>Schritt 4 · Jetzt läuft's: Präteritum → Perfekt</h2>
-    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Schreiben Sie den Satz im Perfekt. So erzählen Sie es einer Kollegin.</p></div>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Schreiben Sie den Satz im Perfekt. So erzählt Finn es Frau Melnyk am Telefon.</p></div>
     <div id="training-perfekt"></div>
   </section>
 
@@ -316,6 +319,15 @@ Lehrwerk.umformen('training-praeteritum', {
 });
 
 /* ---- 3 · Perfekt ---- */
+Lehrwerk.szene('dialog-telefon', [
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Hallo Finn, hier ist Frau Melnyk. Ist die Ware schon geliefert worden?' },
+  { wer: 'finn', name: 'Finn', text: 'Ja, die ist heute Morgen geliefert worden.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Und die Rechnungen?' },
+  { wer: 'finn', name: 'Finn', text: 'Die sind auch schon geprüft worden. Von Petra.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Prima. Und die Kaffeemaschine?' },
+  { wer: 'finn', name: 'Finn', text: 'Äh … die wird gerade repariert. Von Herrn Bayer.', b: true },
+  { wer: 'melnyk', name: 'Frau Melnyk', text: 'Na gut. Bis Montag, Finn!' }
+]);
 Lehrwerk.auswahl('quiz-worden', [
   { id: 'wo1', text: 'Die Ware ist gestern geliefert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„geliefert“ ist ein Partizip II. Also Passiv: worden.' },
   { id: 'wo2', text: 'Finn ist Azubi bei KONTOR ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Hier steht kein Partizip II. „werden“ allein: Finn ist Azubi geworden.' },
