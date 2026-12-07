@@ -31,8 +31,8 @@
     <button type="button" id="tab-klammer" role="tab" aria-selected="false" data-blatt="klammer">4 · Die Satzklammer</button>
     <button type="button" id="tab-ueben" role="tab" aria-selected="false" data-blatt="ueben">5 · Jetzt sind Sie dran</button>
     <button type="button" id="tab-training" role="tab" aria-selected="false" data-blatt="training">6 · Jetzt läuft's!</button>
-    <button type="button" id="tab-grenzen" role="tab" aria-selected="false" data-blatt="grenzen">7 · Hier geht kein Passiv</button>
-    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">8 · Bei Ihnen im Betrieb</button>
+    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">7 · Bei Ihnen im Betrieb</button>
+    <button type="button" id="tab-grenzen" role="tab" aria-selected="false" data-blatt="grenzen">8 · Hier geht kein Passiv</button>
   </div>
 
   <!-- ============ 1 · DER FILM ============ -->
@@ -266,69 +266,7 @@
     <div id="bonus-passiv"></div>
   </section>
 
-  <!-- ============ 7 · HIER GEHT KEIN PASSIV ============ -->
-  <section class="blatt" id="blatt-grenzen" role="tabpanel" aria-labelledby="tab-grenzen" hidden>
-    <p class="stand-hinweis">etwa 20 Minuten · prüfen, entscheiden, sortieren</p>
-
-    <h2>Diese Sätze gibt es nicht</h2>
-    <div class="kasten">
-      <p class="satzbau">✗ Der Azubi <span class="verb">wird</span> <span class="verb">gearbeitet</span>.</p>
-      <p class="satzbau">✗ Jeden Morgen <span class="verb">wird</span> eine Besprechung <span class="verb">stattgefunden</span>.</p>
-    </div>
-    <p>Die Form sieht richtig aus: „wird“ auf Position 2, Partizip II am Ende. Und trotzdem sagt das niemand. Der Grund: <strong>Es gibt Verben, die haben kein Passiv.</strong></p>
-
-    <div class="merker">
-      <span class="marke-merker">Diese Verben haben kein Passiv</span>
-      <p><strong>Etwas passiert einfach:</strong> stattfinden, passieren, funktionieren, klappen, beginnen*, dauern</p>
-      <p><strong>Jemand ist irgendwo oder bewegt sich:</strong> sein, bleiben, kommen, gehen, fahren, fliegen, ankommen</p>
-      <p><strong>Jemand tut etwas, aber nicht mit etwas:</strong> arbeiten, warten, schlafen, lachen, telefonieren</p>
-      <p><strong>Jemand hat etwas:</strong> haben, bekommen</p>
-      <p>* Gemeint ist: „Die Besprechung beginnt um neun.“ Hier gibt es kein Passiv.</p>
-    </div>
-    <p>Sie müssen die Liste nicht auswendig lernen. Ein Test hilft:</p>
-
-    <div class="merker">
-      <span class="marke-merker">Der Test: jemand … etwas</span>
-      <p>Im Passiv wird <strong>mit etwas oder mit jemandem etwas gemacht</strong>. Dafür braucht das Verb im Aktiv zwei: eine Person, die etwas macht, und eine Sache oder Person, mit der etwas gemacht wird.</p>
-      <p>Probieren Sie es mit „jemand … etwas“ oder „jemand … jemanden“:</p>
-      <p class="satzbau">jemand prüft <strong>etwas</strong> ✓ → Nora prüft <span class="subj">die Rechnung</span>. → <span class="subj">Die Rechnung</span> <span class="verb">wird</span> <span class="verb">geprüft</span>.</p>
-      <p class="satzbau">jemand arbeitet <strong>jemanden ein</strong> ✓ → <span class="subj">Der Azubi</span> <span class="verb">wird</span> <span class="verb">eingearbeitet</span>.</p>
-      <p class="satzbau">jemand arbeitet <strong>etwas</strong> ✗ → Das sagt man nicht. → <strong>kein Passiv</strong></p>
-      <p class="satzbau">jemand findet <strong>etwas</strong> statt ✗ → Das sagt man nicht. → <strong>kein Passiv</strong></p>
-      <p>Bei „stattfinden“ gibt es nur eins: <span class="subj">die Besprechung</span>. Sie ist schon das Subjekt. Niemand macht etwas mit ihr, sie findet einfach statt. Darum gibt es nichts, was im Passiv zum Subjekt werden kann.</p>
-      <p><strong>Passt „jemand … etwas“ nicht, bleibt der Satz im Aktiv.</strong></p>
-    </div>
-
-    <div class="kasten">
-      <p><strong>So ist es richtig:</strong></p>
-      <p class="satzbau">✓ Jeden Morgen <span class="verb">findet</span> eine Besprechung <span class="verb">statt</span>.</p>
-      <p class="satzbau">✓ Der Azubi <span class="verb">arbeitet</span> im Lager.</p>
-      <p>Und vielleicht war etwas anderes gemeint: Frau Lenz arbeitet <span class="subj">den Azubi</span> ein. Wen arbeitet sie ein? Den Azubi. Das geht im Passiv:</p>
-      <p class="satzbau">✓ <span class="subj">Der Azubi</span> <span class="verb">wird</span> <span class="verb">eingearbeitet</span>.</p>
-    </div>
-
-    <h2>Schritt 1 · Geht hier Passiv?</h2>
-    <p class="anleitung">Lesen Sie den Aktivsatz. Passt das Verb in „jemand … etwas“ oder „jemand … jemanden“? Dann geht Passiv.</p>
-    <div id="grenzen-test"></div>
-
-    <h2>Schritt 2 · Richtig oder falsch?</h2>
-    <p class="anleitung">Jetzt sehen Sie Passivsätze. Gibt es den Satz, oder gibt es ihn nicht?</p>
-    <div id="grenzen-saetze"></div>
-
-    <h2>Schritt 3 · Sortieren Sie die Verben</h2>
-    <p class="anleitung">Ziehen Sie jedes Verb in die richtige Gruppe. Probieren Sie im Kopf: „jemand … etwas“ – geht das?</p>
-    <div id="grenzen-sortieren"></div>
-    <div class="knopfreihe"><button class="knopf" id="grenzen-sortieren-pruefen" type="button">Prüfen</button></div>
-    <p class="rueckmeldung" id="grenzen-sortieren-rueck" hidden></p>
-
-    <div class="merker">
-      <span class="marke-merker">Achtung: haben und bekommen</span>
-      <p>„jemand hat etwas“ und „jemand bekommt etwas“ – hier passt der Test. Trotzdem gibt es kein Passiv: Mit der Sache wird nichts gemacht. Diese beiden Verben muss man sich merken.</p>
-      <p class="satzbau">✗ Eine E-Mail wird bekommen. → ✓ Nora bekommt eine E-Mail. Oder: Eine E-Mail <span class="verb">wird</span> an Nora <span class="verb">geschickt</span>.</p>
-    </div>
-  </section>
-
-  <!-- ============ 8 · BEI IHNEN IM BETRIEB ============ -->
+  <!-- ============ 7 · BEI IHNEN IM BETRIEB ============ -->
   <section class="blatt" id="blatt-betrieb" role="tabpanel" aria-labelledby="tab-betrieb" hidden>
     <p class="stand-hinweis">etwa 30 Minuten · einen Arbeitsbericht schreiben, über den eigenen Betrieb schreiben und sprechen</p>
 
@@ -394,6 +332,68 @@
       <h3>Wie geht es weiter?</h3>
       <p>Passiv mit „wurde“ – also in der Vergangenheit – üben Sie im Modul <a href="../buero/rechnung.html">Die Rechnung</a>: Dort redet sich Herr Brückner mit dem Passiv heraus.</p>
       <p>Alle Formen auf einen Blick finden Sie in der Grammatik unter <a href="passiv.html">Passiv</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8 · HIER GEHT KEIN PASSIV ============ -->
+  <section class="blatt" id="blatt-grenzen" role="tabpanel" aria-labelledby="tab-grenzen" hidden>
+    <p class="stand-hinweis">etwa 20 Minuten · prüfen, entscheiden, sortieren</p>
+
+    <h2>Diese Sätze gibt es nicht</h2>
+    <div class="kasten">
+      <p class="satzbau">✗ Der Azubi <span class="verb">wird</span> <span class="verb">gearbeitet</span>.</p>
+      <p class="satzbau">✗ Jeden Morgen <span class="verb">wird</span> eine Besprechung <span class="verb">stattgefunden</span>.</p>
+    </div>
+    <p>Die Form sieht richtig aus: „wird“ auf Position 2, Partizip II am Ende. Und trotzdem sagt das niemand. Der Grund: <strong>Es gibt Verben, die haben kein Passiv.</strong></p>
+
+    <div class="merker">
+      <span class="marke-merker">Diese Verben haben kein Passiv</span>
+      <p><strong>Etwas passiert einfach:</strong> stattfinden, passieren, funktionieren, klappen, beginnen*, dauern</p>
+      <p><strong>Jemand ist irgendwo oder bewegt sich:</strong> sein, bleiben, kommen, gehen, fahren, fliegen, ankommen</p>
+      <p><strong>Jemand tut etwas, aber nicht mit etwas:</strong> arbeiten, warten, schlafen, lachen, telefonieren</p>
+      <p><strong>Jemand hat etwas:</strong> haben, bekommen</p>
+      <p>* Gemeint ist: „Die Besprechung beginnt um neun.“ Hier gibt es kein Passiv.</p>
+    </div>
+    <p>Sie müssen die Liste nicht auswendig lernen. Ein Test hilft:</p>
+
+    <div class="merker">
+      <span class="marke-merker">Der Test: jemand … etwas</span>
+      <p>Im Passiv wird <strong>mit etwas oder mit jemandem etwas gemacht</strong>. Dafür braucht das Verb im Aktiv zwei: eine Person, die etwas macht, und eine Sache oder Person, mit der etwas gemacht wird.</p>
+      <p>Probieren Sie es mit „jemand … etwas“ oder „jemand … jemanden“:</p>
+      <p class="satzbau">jemand prüft <strong>etwas</strong> ✓ → Nora prüft <span class="subj">die Rechnung</span>. → <span class="subj">Die Rechnung</span> <span class="verb">wird</span> <span class="verb">geprüft</span>.</p>
+      <p class="satzbau">jemand arbeitet <strong>jemanden ein</strong> ✓ → <span class="subj">Der Azubi</span> <span class="verb">wird</span> <span class="verb">eingearbeitet</span>.</p>
+      <p class="satzbau">jemand arbeitet <strong>etwas</strong> ✗ → Das sagt man nicht. → <strong>kein Passiv</strong></p>
+      <p class="satzbau">jemand findet <strong>etwas</strong> statt ✗ → Das sagt man nicht. → <strong>kein Passiv</strong></p>
+      <p>Bei „stattfinden“ gibt es nur eins: <span class="subj">die Besprechung</span>. Sie ist schon das Subjekt. Niemand macht etwas mit ihr, sie findet einfach statt. Darum gibt es nichts, was im Passiv zum Subjekt werden kann.</p>
+      <p><strong>Passt „jemand … etwas“ nicht, bleibt der Satz im Aktiv.</strong></p>
+    </div>
+
+    <div class="kasten">
+      <p><strong>So ist es richtig:</strong></p>
+      <p class="satzbau">✓ Jeden Morgen <span class="verb">findet</span> eine Besprechung <span class="verb">statt</span>.</p>
+      <p class="satzbau">✓ Der Azubi <span class="verb">arbeitet</span> im Lager.</p>
+      <p>Und vielleicht war etwas anderes gemeint: Frau Lenz arbeitet <span class="subj">den Azubi</span> ein. Wen arbeitet sie ein? Den Azubi. Das geht im Passiv:</p>
+      <p class="satzbau">✓ <span class="subj">Der Azubi</span> <span class="verb">wird</span> <span class="verb">eingearbeitet</span>.</p>
+    </div>
+
+    <h2>Schritt 1 · Geht hier Passiv?</h2>
+    <p class="anleitung">Lesen Sie den Aktivsatz. Passt das Verb in „jemand … etwas“ oder „jemand … jemanden“? Dann geht Passiv.</p>
+    <div id="grenzen-test"></div>
+
+    <h2>Schritt 2 · Richtig oder falsch?</h2>
+    <p class="anleitung">Jetzt sehen Sie Passivsätze. Gibt es den Satz, oder gibt es ihn nicht?</p>
+    <div id="grenzen-saetze"></div>
+
+    <h2>Schritt 3 · Sortieren Sie die Verben</h2>
+    <p class="anleitung">Ziehen Sie jedes Verb in die richtige Gruppe. Probieren Sie im Kopf: „jemand … etwas“ – geht das?</p>
+    <div id="grenzen-sortieren"></div>
+    <div class="knopfreihe"><button class="knopf" id="grenzen-sortieren-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="grenzen-sortieren-rueck" hidden></p>
+
+    <div class="merker">
+      <span class="marke-merker">Achtung: haben und bekommen</span>
+      <p>„jemand hat etwas“ und „jemand bekommt etwas“ – hier passt der Test. Trotzdem gibt es kein Passiv: Mit der Sache wird nichts gemacht. Diese beiden Verben muss man sich merken.</p>
+      <p class="satzbau">✗ Eine E-Mail wird bekommen. → ✓ Nora bekommt eine E-Mail. Oder: Eine E-Mail <span class="verb">wird</span> an Nora <span class="verb">geschickt</span>.</p>
     </div>
   </section>
 
@@ -542,7 +542,7 @@ Lehrwerk.auswahl('detektiv', [
     erklaerung: '„repariert“ ist das Partizip II von „reparieren“. Sie kennen diese Form schon vom Perfekt: Herr Bayer hat die Kaffeemaschine repariert. Verben auf -ieren bekommen kein „ge-“: reparieren – repariert, informieren – informiert, kontrollieren – kontrolliert.' }
 ]);
 
-/* ---- 7 · Hier geht kein Passiv ---- */
+/* ---- 8 · Hier geht kein Passiv ---- */
 const PG = ['Passiv geht', 'Kein Passiv'];
 Lehrwerk.auswahl('grenzen-test', [
   { id: 'gt1', text: 'Herr Bayer repariert den Drucker.', optionen: PG, richtig: ['Passiv geht'],
@@ -596,7 +596,7 @@ Lehrwerk.gruppieren('grenzen-sortieren', {
   ]
 });
 
-/* ---- 8 · Bei Ihnen im Betrieb ---- */
+/* ---- 7 · Bei Ihnen im Betrieb ---- */
 Lehrwerk.frei('betrieb-saetze');
 Lehrwerk.ergebnis({ quelle: 'blatt-betrieb', knopf: 'betrieb-kopieren', titel: 'Passiv im Betrieb' });
 
