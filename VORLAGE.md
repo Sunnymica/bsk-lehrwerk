@@ -1,5 +1,7 @@
 # Modulvorlage – verbindliche Grundlage
 
+> Didaktik, Begriffe und Arbeitsweise: siehe `BAUREGELN.md` (verbindlich für alle, die mitbauen).
+
 Jede Modulseite liegt unter `<bereich>/<thema>.html`, also zum Beispiel `grammatik/passiv.html`.
 Sie enthält **kein eigenes CSS und keine eigene Schrifteinbindung**. Gemeinsame Funktionen liegen in
 `assets/lehrwerk.js`, nicht in der einzelnen Modulseite.
