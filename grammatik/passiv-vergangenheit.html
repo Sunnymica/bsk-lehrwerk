@@ -11,6 +11,47 @@
 <link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
 <script src="../data/homework.js" defer></script>
 <script src="../assets/platform.js?v=20261103d"></script>
+<style>
+/* Nur der Vergleich in Reiter 4 wird auf schmalen Bildschirmen gestapelt. */
+#blatt-zustand .vz-mobil-label { display: none; }
+@media (max-width: 640px) {
+  #blatt-zustand .vorgang-zustand-vergleich {
+    display: block;
+    position: relative;
+  }
+  #blatt-zustand .vorgang-zustand-vergleich thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #blatt-zustand .vorgang-zustand-vergleich tbody,
+  #blatt-zustand .vorgang-zustand-vergleich tr,
+  #blatt-zustand .vorgang-zustand-vergleich td {
+    display: block;
+  }
+  #blatt-zustand .vorgang-zustand-vergleich tbody tr {
+    border: 1px solid var(--linie, #ddd);
+    border-radius: .65rem;
+    margin-block: 0 .75rem;
+  }
+  #blatt-zustand .vorgang-zustand-vergleich td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #blatt-zustand .vorgang-zustand-vergleich td:last-child {
+    border-block-end: 0;
+  }
+  #blatt-zustand .vz-mobil-label {
+    display: block;
+    font: 700 .82rem/1.35 system-ui, sans-serif;
+    margin-block-end: .2rem;
+  }
+}
+</style>
 </head>
 <body data-page="module" data-bereich="grammatik" data-root="../">
 
@@ -193,13 +234,13 @@
       <p class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> <span class="verb">repariert</span>. → Sie funktioniert wieder. Das ist ein <strong>Zustand</strong>, das Ergebnis: sein + Partizip II.</p>
       <p>Fragen Sie: Was passiert gerade? → „wird“. Wie ist es jetzt? → „ist“.</p>
     </div>
-    <table>
-      <thead><tr><th>Vorgang: Es passiert gerade.</th><th>Vorgang: Es ist passiert. (Perfekt)</th><th>Zustand: So ist es jetzt.</th></tr></thead>
-      <tbody>
-        <tr><td class="satzbau">Die Tür <span class="verb">wird</span> geschlossen.</td><td class="satzbau">Die Tür <span class="verb">ist</span> geschlossen <span class="verb">worden</span>.</td><td class="satzbau">Die Tür <span class="verb">ist</span> geschlossen <s>worden</s>.</td></tr>
-        <tr><td class="satzbau">Der Antrag <span class="verb">wird</span> genehmigt.</td><td class="satzbau">Der Antrag <span class="verb">ist</span> genehmigt <span class="verb">worden</span>.</td><td class="satzbau">Der Antrag <span class="verb">ist</span> genehmigt <s>worden</s>.</td></tr>
-        <tr><td class="satzbau">Die Rechnung <span class="verb">wird</span> bezahlt.</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> bezahlt <span class="verb">worden</span>.</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> bezahlt <s>worden</s>.</td></tr>
-        <tr><td class="satzbau">Die Kaffeemaschine <span class="verb">wird</span> repariert.</td><td class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> repariert <span class="verb">worden</span>.</td><td class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> repariert <s>worden</s>.</td></tr>
+    <table class="vorgang-zustand-vergleich" role="table" aria-label="Vorgang und Zustand im Vergleich">
+      <thead role="rowgroup"><tr role="row"><th id="vz-spalte-1" scope="col" role="columnheader">Vorgang: Es passiert gerade.</th><th id="vz-spalte-2" scope="col" role="columnheader">Vorgang: Es ist passiert. (Perfekt)</th><th id="vz-spalte-3" scope="col" role="columnheader">Zustand: So ist es jetzt.</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Tür <span class="verb">wird</span> geschlossen.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Tür <span class="verb">ist</span> geschlossen <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Tür <span class="verb">ist</span> geschlossen <s>worden</s>.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Der Antrag <span class="verb">wird</span> genehmigt.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Der Antrag <span class="verb">ist</span> genehmigt <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Der Antrag <span class="verb">ist</span> genehmigt <s>worden</s>.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Rechnung <span class="verb">wird</span> bezahlt.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Rechnung <span class="verb">ist</span> bezahlt <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Rechnung <span class="verb">ist</span> bezahlt <s>worden</s>.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Kaffeemaschine <span class="verb">wird</span> repariert.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Kaffeemaschine <span class="verb">ist</span> repariert <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Kaffeemaschine <span class="verb">ist</span> repariert <s>worden</s>.</td></tr>
       </tbody>
     </table>
     <p><strong>So entsteht der Zustand:</strong> Nehmen Sie das Perfekt und streichen Sie „worden“. Übrig bleibt das Ergebnis: „Die Tür ist geschlossen worden“ → „Die Tür ist geschlossen.“</p>

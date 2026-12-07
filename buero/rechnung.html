@@ -22,6 +22,16 @@
     .beleg tr.summe td { font-weight:700; border-bottom:none; }
     .beleg__klein { font-size:.85rem; color:#555; }
     .gespraech-text p { margin:.35rem 0; }
+    .rechnungsweg { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.8rem; margin:.9rem 0 0; }
+    .rechnungsweg > section { margin:0; }
+    .rechnungsweg h3 { margin-top:.15rem; }
+    .rech-jump { text-align:left; white-space:normal; }
+    [data-rech-ziel] { scroll-margin-top:1.2rem; }
+    .rechnungsleiter li { padding:.28rem 0; }
+    .rechnungsleiter li > strong { display:block; }
+    .beleg-memo { margin:.6rem 0 0; }
+    .beleg-memo dt { font-weight:700; margin-top:.7rem; }
+    .beleg-memo dd { margin:.2rem 0 .45rem; }
   </style>
 </head>
 <body data-page="module" data-bereich="buero" data-root="../">
@@ -32,6 +42,38 @@
 </div></header>
 
 <main class="innen modul modul--breit">
+
+<details class="kasten" id="rechnungswege" open>
+  <summary><strong>Was machen wir heute? Drei Wege durch den Rechnungsfall</strong></summary>
+  <p>Die Zeiten unten gelten für die ausgewählten Aufgaben. Die längeren Zeitangaben in den Reitern beziehen sich auf den jeweiligen ganzen Reiter.</p>
+  <div class="rechnungsweg">
+    <section class="beleg" aria-labelledby="weg-kern">
+      <h3 id="weg-kern">Kernprogramm · ca. 45 Min.</h3>
+      <p>Am Ende können Sie zwei Rechnungsfehler belegen und schriftlich um eine Korrektur mit Frist bitten.</p>
+      <ol>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="belege" data-rech-sprung="rech-belege">1 · Belege vergleichen</button> (10 Min.): Menge und Preis klären. Sagen Sie zu zweit, wo der richtige Wert steht.</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="finn" data-rech-sprung="rech-finn">2 · Finn meldet den Fehler</button> (7 Min.): Was ist seine Vermutung, was kann er belegen?</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="reklamieren" data-rech-sprung="rech-lindner">3 · Hören und telefonieren</button> (13 Min.): Brückner einmal hören. Danach zweimal drei Minuten <button class="knopf rech-jump" type="button" data-rech-tab="reklamieren" data-rech-sprung="rech-rollenspiel">„Ein neuer Fall“</button>, mit Rollenwechsel. Person C meldet kurz zurück, was verabredet wurde.</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="schriftlich" data-rech-sprung="rech-leiter">4 · Höflich und klar schreiben</button> (15 Min.): Leiter und Belege nutzen. Drei bis fünf Sätze an Herrn Brückner: Fehler, Belege, Bitte und Frist.</li>
+      </ol>
+    </section>
+    <section class="beleg" aria-labelledby="weg-vertiefung">
+      <h3 id="weg-vertiefung">Vertiefung · einzeln wählbar</h3>
+      <ul>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="reklamieren" data-rech-sprung="rech-brueckner">3 · Brückners Sätze bauen</button> (10–15 Min.): Passiv erkennen, dann im Aktiv Namen nennen.</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="schriftlich" data-rech-sprung="rech-modal">4 · Passiv mit Modalverb</button> (10 Min.): Satzklammer im Satzbau festigen; danach die eigene E-Mail prüfen.</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="entscheiden" data-rech-sprung="rech-skonto">5 · Zahlen oder warten?</button> (15 Min.): Skonto abwägen und Frau Melnyk die Entscheidung in drei Sätzen erklären.</li>
+      </ul>
+    </section>
+    <section class="beleg" aria-labelledby="weg-selbst">
+      <h3 id="weg-selbst">Selbsttraining · ca. 25 Min.</h3>
+      <ol>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="reklamieren" data-rech-sprung="rech-nora">3 · Jetzt sind Sie Nora</button> (10 Min.): Drei Telefonstopps. Sprechen Sie erst selbst, hören Sie dann Noras Antwort.</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="schriftlich" data-rech-sprung="rech-mail">4 · E-Mail schreiben</button> (15 Min.): Nutzen Sie die Belegübersicht. Schreiben Sie zuerst selbst, öffnen Sie danach den Vorschlag. Prüfen Sie: Stimmen Menge, Preis und Belege? Ist klar, was bis wann passieren soll?</li>
+      </ol>
+    </section>
+  </div>
+</details>
 
 <div class="reiter" role="tablist" aria-label="Lernabschnitte">
   <button type="button" id="tab-belege" role="tab" aria-selected="true" data-blatt="belege">1 · Die Rechnung ist da</button>
@@ -53,7 +95,7 @@
 
   <div class="differenzierung differenzierung--start">
     <strong class="differenzierung__stufe">Lesen</strong>
-    <h2>Drei Belege</h2>
+    <h2 id="rech-belege" data-rech-ziel tabindex="-1">Drei Belege</h2>
   </div>
 
   <div class="beleg">
@@ -180,7 +222,7 @@
 
   <div class="differenzierung differenzierung--start">
     <strong class="differenzierung__stufe">Hören</strong>
-    <h2>„Ähm, Nora? Hier steht aber etwas anderes …“</h2>
+    <h2 id="rech-finn" data-rech-ziel tabindex="-1">„Ähm, Nora? Hier steht aber etwas anderes …“</h2>
     <figure class="bildgrammatik">
       <audio controls preload="auto" id="ton-finn" src="../assets/audio/rechnung-finn.mp3" style="width:100%">Ihr Browser kann die Audiodatei nicht abspielen. Das Gespräch steht unten zum Nachlesen.</audio>
       <figcaption>Finn und Nora im Einkauf · knapp zwei Minuten</figcaption>
@@ -263,7 +305,7 @@
 
   <div class="differenzierung differenzierung--start">
     <strong class="differenzierung__stufe">Hören</strong>
-    <h2><img class="symbol" src="../assets/symbole/telefon.webp" alt="">Nora ruft die Druckerei an</h2>
+    <h2 id="rech-lindner" data-rech-ziel tabindex="-1"><img class="symbol" src="../assets/symbole/telefon.webp" alt="">Nora ruft die Druckerei an</h2>
     <figure class="bildgrammatik">
       <audio controls preload="auto" id="ton-lindner" src="../assets/audio/rechnung-lindner.mp3" style="width:100%">Ihr Browser kann die Audiodatei nicht abspielen.</audio>
       <figcaption>Nora und Herr Brückner am Telefon · genau zwei Minuten</figcaption>
@@ -300,7 +342,7 @@
 
   <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Üben</strong>
-    <h2>Herr Brückners Sätze bauen</h2>
+    <h2 id="rech-brueckner" data-rech-ziel tabindex="-1">Herr Brückners Sätze bauen</h2>
     <p>Herr Brückner spricht über die Vergangenheit: <strong>wurde</strong> (Singular) oder <strong>wurden</strong> (Plural). Das ist das Passiv im Präteritum. Bauen Sie die Sätze: „wurde“ oder „wurden“ steht auf Platz 2, das Partizip am Ende.</p>
     <p class="satzbau">werden → wurde · wurden: Die Rechnung <span class="verb">wird</span> geschrieben. → Die Rechnung <span class="verb">wurde</span> geschrieben.</p>
     <p>Neu für Sie? Alles zum Passiv in der Vergangenheit finden Sie in <a href="../grammatik/passiv-vergangenheit.html" target="_blank" rel="noopener">Das Passiv · Folge 2: Was ist passiert?</a>.</p>
@@ -322,7 +364,7 @@
 
   <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Sprechen</strong>
-    <h2>Jetzt sind Sie Nora</h2>
+    <h2 id="rech-nora" data-rech-ziel tabindex="-1">Jetzt sind Sie Nora</h2>
     <p>Sie hören Herrn Brückner. <strong>Stopp!</strong> Antworten Sie als Nora: höflich, aber bestimmt. Dann hören Sie, was Nora sagt, und vergleichen.</p>
   </div>
   <div class="kasten">
@@ -354,9 +396,9 @@
 
   <div class="differenzierung differenzierung--herausforderung">
     <strong class="differenzierung__stufe">Rollenspiel</strong>
-    <h2>Ein neuer Fall</h2>
+    <h2 id="rech-rollenspiel" data-rech-ziel tabindex="-1">Ein neuer Fall</h2>
     <div class="auftrag"><span class="auftrag-marke">Partnerarbeit · 15 Minuten</span><p>A ist Nora, B arbeitet beim Bürobedarf Schulte. Jede Person öffnet nur ihre eigene Karte. Dann tauschen Sie die Rollen.</p></div>
-    <p>Bei fünf Personen: ein Paar und eine Dreiergruppe. Person C zählt: Wie oft benutzt B das Passiv, um sich herauszureden? Und bleibt A trotzdem freundlich?</p>
+    <p>Bei fünf Personen: ein Paar und eine Dreiergruppe. Person C hört zu: Wie oft benutzt B das Passiv, um sich herauszureden? Bleibt A trotzdem freundlich und nennt den Beleg? Welche Frist haben A und B vereinbart? Nach dem Rollenwechsel meldet Person C kurz zurück.</p>
   </div>
   <div class="nebeneinander">
     <details class="kasten">
@@ -366,8 +408,17 @@
     </details>
     <details class="kasten">
       <summary><strong>Karte B · Bürobedarf Schulte</strong> (nur B öffnet)</summary>
-      <p>Sie sind freundlich, sagen aber nie „Wir haben einen Fehler gemacht“. Benutzen Sie Sätze wie: „Die Versandkosten werden automatisch berechnet.“ – „Das Angebot wurde vielleicht nicht richtig übernommen.“ – „Das muss erst geprüft werden.“</p>
-      <p><em>Wenn A das Angebot nennt, geben Sie nach. Die korrigierte Rechnung kommt aber erst Ende der Woche, außer A bleibt freundlich hartnäckig.</em></p>
+      <p><em>Ziel: Sie sind freundlich, sagen aber nie „Wir haben einen Fehler gemacht“. Sie verstecken sich hinter dem Passiv. Wenn A das Angebot nennt, geben Sie nach. Die korrigierte Rechnung kommt aber erst Ende der Woche, außer A bleibt freundlich hartnäckig.</em></p>
+      <details>
+        <summary>Redemittel (nur wenn Sie Hilfe brauchen)</summary>
+        <ul>
+          <li>„Die Versandkosten werden automatisch berechnet.“</li>
+          <li>„Das Angebot wurde vielleicht nicht richtig übernommen.“</li>
+          <li>„Das muss erst geprüft werden.“</li>
+          <li>„Könnten Sie mir sagen, was im Angebot steht?“</li>
+          <li>„Die korrigierte Rechnung kann bis … geschickt werden.“</li>
+        </ul>
+      </details>
     </details>
   </div>
 
@@ -404,18 +455,50 @@
   </div>
 
   <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Vom Bürovermerk zur E-Mail</strong>
+    <h2 id="rech-leiter" data-rech-ziel tabindex="-1">Die Leiter: von der Forderung zur höflichen Bitte</h2>
+    <p>Dieselbe Aufgabe und dieselbe Frist. Nur der Ton ändert sich.</p>
+    <ol class="rechnungsleiter">
+      <li><strong>Sachliche Forderung · intern</strong> Die Rechnung muss bis morgen korrigiert werden.</li>
+      <li><strong>Direkte Bitte · an den Lieferanten</strong> Bitte korrigieren Sie die Rechnung bis morgen.</li>
+      <li><strong>Formelle Bitte · im Geschäftsbrief</strong> Wir bitten Sie, die Rechnung bis morgen zu korrigieren.</li>
+      <li><strong>Höfliche Frage · an den Lieferanten</strong> Könnten Sie die Rechnung bitte bis morgen korrigieren?</li>
+    </ol>
+    <div class="auftrag"><span class="auftrag-marke">Erst sprechen</span><p>„Die alte Rechnung muss heute storniert werden.“ Machen Sie daraus erst eine direkte Bitte und dann eine höfliche Frage. Was muss in beiden Sätzen stehen bleiben?</p></div>
+    <details class="kasten">
+      <summary>Vergleichen (erst nach dem Sprechen)</summary>
+      <p>Bitte stornieren Sie die alte Rechnung noch heute.</p>
+      <p>Könnten Sie die alte Rechnung bitte noch heute stornieren?</p>
+      <p><strong>Selbstcheck:</strong> Die alte Rechnung, die Stornierung und die Frist „heute“ bleiben erhalten. Bei der Frage steht „Könnten“ vorn und „stornieren“ am Ende.</p>
+    </details>
+  </div>
+
+
+  <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Üben</strong>
-    <h2>Sätze für die E-Mail</h2>
+    <h2 id="rech-modal" data-rech-ziel tabindex="-1">Sätze für die E-Mail</h2>
   </div>
   <div id="satzfolge-modal"></div>
 
   <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Schreiben</strong>
-    <h2>Noras E-Mail an Herrn Brückner</h2>
+    <h2 id="rech-mail" data-rech-ziel tabindex="-1">Noras E-Mail an Herrn Brückner</h2>
+    <details class="kasten">
+      <summary><strong>Belege für die E-Mail an Herrn Brückner</strong></summary>
+      <dl class="beleg-memo">
+        <dt>Rechnung Nr. 2026-418 vom 11.11.2026 · Was steht falsch drin?</dt>
+        <dd>5.000 Prospekte zu 0,48 € pro Stück. Auf diese Rechnung beziehen Sie sich im Betreff.</dd>
+        <dt>Lieferschein LS-2026-0951 vom 11.11.2026 · Was wurde geliefert?</dt>
+        <dd>500 Prospekte. Dieser Beleg gehört zum Mengenfehler.</dd>
+        <dt>E-Mail vom 03.11.2026 · Welcher Preis war vereinbart?</dt>
+        <dd>0,42 € pro Stück netto. Diese Bestätigung gehört zum Preisfehler.</dd>
+      </dl>
+      <p><strong>Vor dem Abschicken:</strong> Nennen Sie den Lieferschein und die Preisbestätigung im Text und legen Sie beides bei. Bitten Sie wie am Telefon besprochen um die korrigierte Rechnung bis 12.11.2026.</p>
+    </details>
     <div class="auftrag"><span class="auftrag-marke">Einzelarbeit · 15 Minuten</span><p>Sie sind Nora. Schreiben Sie Herrn Brückner. Halten Sie fest, was am Telefon vereinbart wurde.</p></div>
     <p><strong>Eine gute Reklamation hat fünf Teile:</strong> Bezug (Rechnung, Telefonat) · Sachverhalt (was ist falsch?) · Belege (Lieferschein, E-Mail) · Forderung (was muss passieren?) · Frist (bis wann?)</p>
     <p><strong>Start:</strong> alle fünf Teile, je ein Satz.<br><strong>Weiter:</strong> dazu zwei Sätze mit Passiv und Modalverb.<br><strong>Herausforderung:</strong> dazu ein Satz, was passiert, wenn die Frist nicht eingehalten wird.</p>
-    <p class="satz">Betreff: Ihre Rechnung Nr. … · Sehr geehrter Herr Brückner, · wie heute telefonisch besprochen, … · Auf der Rechnung … berechnet, geliefert wurden jedoch … · Laut Ihrer E-Mail vom … · Die Rechnung muss … werden. · Bitte senden Sie uns bis … · Bis dahin kann … · Mit freundlichen Grüßen</p>
+    <p class="satz">Betreff: Ihre Rechnung Nr. … · Sehr geehrter Herr Brückner, · wie heute telefonisch besprochen, … · Auf der Rechnung … berechnet, geliefert wurden jedoch … · Laut Ihrer E-Mail vom … · Bitte korrigieren Sie … / Könnten Sie … bitte …? · Bitte senden Sie uns die korrigierte Rechnung bis … · Bis dahin kann … · Mit freundlichen Grüßen</p>
     <textarea class="feld" id="mail-brueckner" rows="10" data-ergebnis-label="Reklamation an Herrn Brückner"></textarea>
   </div>
   <details class="kasten">
@@ -430,8 +513,8 @@
       <div class="dok-email__text">
         <p>Sehr geehrter Herr Brückner,</p>
         <p>wie heute telefonisch besprochen, enthält Ihre Rechnung Nr. 2026-418 zwei Fehler. Berechnet wurden 5.000 Prospekte zu 0,48 €. Geliefert wurden jedoch 500 Stück, wie Ihr Lieferschein LS-2026-0951 zeigt. Außerdem haben Sie uns mit E-Mail vom 03.11.2026 einen Preis von 0,42 € pro Stück bestätigt. Beide Belege finden Sie im Anhang.</p>
-        <p>Die Rechnung muss deshalb auf 500 Stück zu 0,42 € korrigiert werden, also 210,00 € netto, 249,90 € brutto. Die alte Rechnung soll bitte storniert werden.</p>
-        <p>Bitte senden Sie uns die korrigierte Rechnung bis morgen, 12.11.2026. Der Betrag kann erst nach Eingang der korrigierten Rechnung überwiesen werden. Den Skonto bis zum 19.11.2026 möchten wir gern nutzen.</p>
+        <p>Bitte korrigieren Sie die Rechnung auf 500 Stück zu 0,42 €, also 210,00 € netto und 249,90 € brutto. Die alte Rechnung soll bitte storniert werden.</p>
+        <p>Könnten Sie uns die korrigierte Rechnung bitte bis morgen, 12.11.2026, schicken? Der Betrag kann erst nach Eingang der korrigierten Rechnung überwiesen werden. Den Skonto bis zum 19.11.2026 möchten wir gern nutzen.</p>
         <p>Vielen Dank für Ihre Unterstützung.</p>
         <p>Mit freundlichen Grüßen<br>Nora Seidel<br>Einkauf · KONTOR Büro &amp; Logistik GmbH</p>
       </div>
@@ -449,7 +532,7 @@
 
   <div class="differenzierung differenzierung--start">
     <strong class="differenzierung__stufe">Entscheiden</strong>
-    <h2>Drei Möglichkeiten</h2>
+    <h2 id="rech-skonto" data-rech-ziel tabindex="-1">Drei Möglichkeiten</h2>
     <div class="auftrag"><span class="auftrag-marke">In Gruppen · 15 Minuten</span><p>Diskutieren Sie die drei Möglichkeiten. Einigen Sie sich auf eine. Dann erklärt eine Person Frau Melnyk die Entscheidung, in drei Sätzen und mit Begründung.</p></div>
     <ol>
       <li><strong>Den richtigen Betrag heute überweisen.</strong> 249,90 € minus 2 % Skonto, also 244,90 €, mit dem Vermerk „Rechnung 2026-418, korrigierter Betrag laut Telefonat“.</li>
@@ -499,6 +582,18 @@
 <script src="../assets/lehrwerk.js?v=20261201b"></script><script>
 Lehrwerk.modul('rechnung');
 Lehrwerk.reiter();
+document.getElementById('rechnungswege').addEventListener('click', event => {
+  const jump = event.target.closest('button[data-rech-tab]');
+  if (!jump) return;
+  const tab = document.getElementById('tab-' + jump.dataset.rechTab);
+  const target = document.getElementById(jump.dataset.rechSprung);
+  if (!tab || !target) return;
+  if (tab.getAttribute('aria-selected') !== 'true') tab.click();
+  requestAnimationFrame(() => {
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start', behavior:'instant'});
+  });
+});
 const T = (id, text, typ) => ({ id, text, typ });
 
 /* ---- 1 · Die Rechnung ist da ---- */
@@ -684,3 +779,4 @@ Lehrwerk.abschluss();
 </script>
 </body>
 </html>
+
