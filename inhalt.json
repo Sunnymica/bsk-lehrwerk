@@ -1355,17 +1355,17 @@
               "status": "in-arbeit"
             },
             {
-              "titel": "Satzverdichtung",
-              "beschreibung": "Sechs Stufen von zwei Hauptsätzen bis zum Kompositum, was auf jeder verloren geht, fünf Kontrollfragen — und wie viel Verdichtung welche Textsorte verträgt.",
+              "titel": "Satzverdichtung: Warum fehlt die Freigabe?",
+              "beschreibung": "Einen Grund kurz notieren: von „weil“ und „daher“ über „wegen“ und „aufgrund“ mit Genitiv bis zur Nominalisierung („der Ausfall der Maschine“) – und wann der lange Satz besser ist.",
               "pfad": "satzverdichtung.html",
-              "niveau": "C1",
-              "dauer": "90 Min",
+              "niveau": "B1–B2",
+              "dauer": "8 Lernabschnitte",
               "fertigkeiten": [
                 "Lesen",
                 "Schreiben",
                 "Üben"
               ],
-              "status": "fertig"
+              "status": "teilweise"
             }
           ]
         },
