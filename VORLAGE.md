@@ -235,6 +235,7 @@ Beispielsätze stehen in `<p class="satzbau">`.
 - `.gespraech` mit `.gespraech__zeile` (für die zweite Person zusätzlich `.gespraech__zeile--b`), darin `img.gespraech__bild` und `.gespraech__blase` mit `.gespraech__name` – Gesprächsszene mit festen Figurenporträts aus `assets/figuren/` (nora, lenz, melnyk, haddad, nowak, becker, sommer, bote, vogt). Texte stehen nie im Bild, immer in der Blase.
   Per Skript: `Lehrwerk.szene(zielId, [{ wer:'nora', name:'Nora', text:'…', b:true }])` baut die Szene (b = rechte Seite).
 - `figure.reiter-bild` mit `img` – Szenenbild oben im Reiter, direkt nach `.stand-hinweis`, Dateien in `assets/szenen/`, Bilder ohne Text, mit sprechendem alt
+- `.bildreihe` mit mehreren `figure` (darin `img` und `figcaption`) – Bildserie nebeneinander, z. B. dieselbe Szene in mehreren Zeitstufen; Satz in der `figcaption`, nie im Bild. `.bildreihe--einzeln` für ein einzelnes Bild, z. B. als `situation` in `Lehrwerk.auswahl` (erster Einsatz: `grammatik/passiv-vergangenheit.html`)
 - `.dok-karte` mit `.dok-karte__kopf` (darin `.dok-karte__firma`), `.dok-karte__hinweis` und `dl.dok-karte__felder` – Benachrichtigungskarte, Lieferschein und ähnliche kleine Formulare
 - `.nebeneinander` – zwei Elemente nebeneinander (z. B. Dokument links, Aufgabe rechts; Karte A und Karte B), auf schmalen Bildschirmen untereinander
 - `img.symbol` – kleines rundes Symbol vor einer Überschrift, Dateien in `assets/symbole/` (klemmbrett, kalender, paket, brief, telefon, laptop, ordner, notizzettel), immer mit leerem alt

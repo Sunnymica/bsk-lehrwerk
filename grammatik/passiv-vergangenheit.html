@@ -7,7 +7,7 @@
 <title>Das Passiv · Folge 2 – Berufssprachkurs</title>
 <link rel="stylesheet" href="../assets/basis.css?v=20261103d">
 <link rel="stylesheet" href="../assets/platform.css?v=20261103d">
-<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261129a">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261207a">
 <link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
 <script src="../data/homework.js" defer></script>
 <script src="../assets/platform.js?v=20261103d"></script>
@@ -58,6 +58,16 @@
       </table>
       <p>Präteritum und Perfekt bedeuten hier dasselbe: Es ist schon passiert. Im Büro hören und lesen Sie beide Formen. In den nächsten Reitern üben Sie jede Form einzeln.</p>
     </div>
+
+    <h2>Ein Paket, fünf Sätze</h2>
+    <div class="bildreihe">
+      <figure><img src="../assets/szenen/passiv2-paket-1.webp" alt="Finn legt Luftpolsterfolie in einen offenen Karton." loading="lazy"><figcaption class="satzbau">Das Paket <span class="verb">wird</span> <span class="verb">verpackt</span>.<br><span class="small">Präsens: Es passiert gerade.</span></figcaption></figure>
+      <figure><img src="../assets/szenen/passiv2-paket-2.webp" alt="Finn sitzt nachdenklich vor einem fertigen Paket, daneben ein Kalender mit Pfeil zurück." loading="lazy"><figcaption class="satzbau">Das Paket <span class="verb">wurde</span> gestern <span class="verb">verpackt</span>.<br><span class="small">Präteritum, Singular</span></figcaption></figure>
+      <figure><img src="../assets/szenen/passiv2-paket-3.webp" alt="Finn steht mit verschränkten Armen neben fünf fertigen Paketen, daneben ein Kalender mit Pfeil zurück." loading="lazy"><figcaption class="satzbau">Die Pakete <span class="verb">wurden</span> gestern <span class="verb">verpackt</span>.<br><span class="small">Präteritum, Plural</span></figcaption></figure>
+      <figure><img src="../assets/szenen/passiv2-paket-4.webp" alt="Finn hält stolz den Klebebandabroller, vor ihm das fertige Paket." loading="lazy"><figcaption class="satzbau">Das Paket <span class="verb">ist</span> <span class="verb">verpackt worden</span>.<br><span class="small">Perfekt</span></figcaption></figure>
+      <figure><img src="../assets/szenen/passiv2-paket-5.webp" alt="Finn lehnt sich entspannt zurück, das fertige Paket steht im Mittelpunkt." loading="lazy"><figcaption class="satzbau">Das Paket <span class="verb">ist</span> <span class="verb">verpackt</span>.<br><span class="small">Zustand: Es ist fertig.</span></figcaption></figure>
+    </div>
+    <p>Präteritum und Perfekt bedeuten dasselbe: Es ist schon passiert. Bild 5 zeigt keinen Vorgang mehr, nur das Ergebnis. Mehr dazu in Reiter 4.</p>
 
     <h2>Jetzt oder schon passiert?</h2>
     <div id="quiz-zeit"></div>
@@ -181,6 +191,10 @@
 
     <h2>Was passt zur Situation?</h2>
     <div id="quiz-zustand"></div>
+
+    <h2>Welcher Satz passt am besten?</h2>
+    <p class="anleitung">Sehen Sie sich das Bild an. Welcher Satz passt am besten?</p>
+    <div id="quiz-bilder"></div>
 
     <h2>Feierabend-Check</h2>
     <p>18 Uhr. Herr Bayer macht seine Runde und fragt: „Ist alles erledigt?“</p>
@@ -353,6 +367,25 @@ Lehrwerk.auswahl('quiz-zustand', [
     erklaerung: 'Gefragt ist der Vorgang in der Vergangenheit: Perfekt mit „worden“. „Die Rechnung ist korrigiert“ sagt nur, wie sie jetzt ist.' }
 ]);
 
+Lehrwerk.auswahl('quiz-bilder', [
+  { id: 'bi1', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-1.webp" alt="Finn legt Luftpolsterfolie in einen offenen Karton."></span>', spalte: true, nochmal: true,
+    optionen: ['Das Paket wird verpackt.', 'Das Paket ist verpackt.', 'Das Paket wurde verpackt.'], richtig: ['Das Paket wird verpackt.'],
+    erklaerung: 'Finn packt gerade ein. Es passiert jetzt: „wird“.' },
+  { id: 'bi2', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-3.webp" alt="Finn steht mit verschränkten Armen neben fünf fertigen Paketen, daneben ein Kalender mit Pfeil zurück."></span>', spalte: true, nochmal: true,
+    optionen: ['Die Pakete wurden gestern verpackt.', 'Das Paket wurde gestern verpackt.', 'Das Paket wird gestern verpackt.'], richtig: ['Die Pakete wurden gestern verpackt.'],
+    hinweise: { 'Das Paket wurde gestern verpackt.': 'Zählen Sie die Pakete. Wie viele sind es?' },
+    erklaerung: 'Fünf Pakete: Plural, also „wurden“.' },
+  { id: 'bi3', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-5.webp" alt="Finn lehnt sich entspannt zurück, das fertige Paket steht im Mittelpunkt."></span>', spalte: true, nochmal: true,
+    optionen: ['Das Paket ist verpackt.', 'Das Paket wird verpackt.', 'Die Pakete wurden verpackt.'], richtig: ['Das Paket ist verpackt.'],
+    erklaerung: 'Das Paket ist fertig, Finn hat Feierabend. Das ist der Zustand: „ist verpackt“.' },
+  { id: 'bi4', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-2.webp" alt="Finn sitzt nachdenklich vor einem fertigen Paket, daneben ein Kalender mit Pfeil zurück."></span>', spalte: true, nochmal: true,
+    optionen: ['Das Paket wurde gestern verpackt.', 'Das Paket ist gestern verpackt worden.', 'Die Pakete wurden gestern verpackt.'], richtig: ['Das Paket wurde gestern verpackt.'], geht: ['Das Paket ist gestern verpackt worden.'],
+    hinweise: { 'Das Paket ist gestern verpackt worden.': 'Das Perfekt bedeutet dasselbe wie das Präteritum.' },
+    erklaerung: 'Ein Paket, der Kalender zeigt zurück: gestern. „wurde“ für ein Paket.' },
+  { id: 'bi5', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-4.webp" alt="Finn hält stolz den Klebebandabroller, vor ihm das fertige Paket."></span>', spalte: true, nochmal: true,
+    optionen: ['Das Paket ist verpackt worden.', 'Das Paket wird verpackt.', 'Die Pakete sind verpackt worden.'], richtig: ['Das Paket ist verpackt worden.'],
+    erklaerung: 'Finn ist gerade fertig und zeigt stolz, was er gemacht hat: ein Vorgang in der Vergangenheit, Perfekt mit „worden“.' }
+]);
 /* ---- 5 · Bei Ihnen im Betrieb ---- */
 Lehrwerk.frei('wochenbericht');
 Lehrwerk.abschluss();
