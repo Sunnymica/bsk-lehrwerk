@@ -609,3 +609,34 @@ input.luecke.umformen-eingabe { display: block; width: 100%; box-sizing: border-
 .vorlage-zeile { font-family: var(--display); font-size: 1.15rem; }
 .kasten.notiz { background: #FFFBE8; font-family: var(--display); font-size: 1.15rem; max-width: 34rem; }
 .klein { font-size: 0.88rem; color: var(--tinte-weich); }
+
+/* Etüde: Umformen im Modus 'etuede' (Stangentraining) */
+.etuede .etuede-stand { font-family: var(--mono); font-size: 0.85rem; color: var(--tinte-weich); margin: 0 0 0.9rem; }
+.etuede .etuede-optionen, .etuede .etuede-sprechen { align-items: center; }
+.etuede .etuede-schalter { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.95rem; color: var(--tinte-weich); cursor: pointer; }
+.etuede .etuede-label { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--tinte-weich); }
+.etuede .knopf.etuede-tempo[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+.etuede .knopf.etuede-leise { margin-left: auto; opacity: 0.8; }
+.etuede-ergebnis { border: 1px solid var(--linie); border-left: 5px solid var(--sand-tief); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0 0 1rem; background: var(--papier); }
+.etuede-ergebnis--sauber { border-left-color: var(--salbei-tief); }
+.etuede-ergebnis p { margin: 0.15rem 0; }
+.etuede-ergebnis-titel { font-family: var(--display); font-size: 1.15rem; }
+.etuede-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 0.6rem; font-family: var(--mono); font-size: 0.8rem; color: var(--tinte-weich); }
+.etuede-uhr { font-size: 1.35rem; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.etuede-rueck { min-height: 1.5rem; margin-top: 0.7rem; }
+.etuede-markiert { font-size: 1.1rem; line-height: 1.6; margin: 0 0 0.3rem; }
+.etuede-markiert .et-gut { color: var(--salbei-tief); }
+.etuede-markiert .et-hier { color: var(--rose-tief); text-decoration: underline wavy var(--rose-tief); text-underline-offset: 4px; font-weight: 700; background: var(--rose); border-radius: 3px; padding: 0 0.15rem; }
+.etuede-markiert .et-rest { color: var(--tinte-weich); }
+.etuede-meldung { margin: 0.2rem 0; }
+.etuede-meldung--gut { color: var(--salbei-tief); font-weight: 600; }
+.etuede-loesung { margin: 0.5rem 0 0.1rem; padding: 0.45rem 0.7rem; border-radius: 8px; background: var(--sand); font-size: 1.1rem; }
+.etuede-klein { margin: 0; font-size: 0.85rem; color: var(--tinte-weich); }
+.etuede-takt { height: 0.55rem; background: var(--linie); border-radius: 999px; overflow: hidden; margin: 0.2rem 0 0.9rem; }
+.etuede-takt span { display: block; height: 100%; width: 100%; background: var(--himmel-tief); transform: scaleX(0); transform-origin: left center; }
+.etuede-sprech-loesung { min-height: 2.6rem; font-size: 1.25rem; font-family: var(--display); color: var(--salbei-tief); opacity: 0; transition: opacity 0.2s; margin: 0 0 0.6rem; }
+.etuede-sprech-loesung.sichtbar { opacity: 1; }
+@media (max-width: 34rem) {
+  .etuede .knopf.etuede-leise { margin-left: 0; }
+  .etuede .etuede-sprechen .knopf { flex: 1 1 40%; }
+}

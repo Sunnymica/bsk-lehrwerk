@@ -1763,6 +1763,15 @@
               "status": "fertig"
             },
             {
+              "titel": "Etüden: an die Stange",
+              "beschreibung": "Tägliches Stangentraining: ganze Sätze selbst schreiben und laut im Takt sprechen, vorwärts und rückwärts, bis sie sitzen. Konnektoren, indirekte Fragen, Passiv, Modalverben, Perfekt.",
+              "pfad": "etueden.html",
+              "niveau": "B1/B2",
+              "dauer": "10 Min täglich",
+              "fertigkeiten": ["Schreiben", "Sprechen", "Üben"],
+              "status": "in-arbeit"
+            },
+            {
               "titel": "Grammatik-Meisterschaft",
               "beschreibung": "Quiz in mehreren Runden. Allein oder zu dritt.",
               "pfad": "grammatik-meisterschaft.html",

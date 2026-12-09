@@ -1119,6 +1119,7 @@ window.Lehrwerk = (function () {
      als Artikelfehler ('<rolle>-artikel'). Groß- und Kleinschreibung sowie ae/oe/ue/ss
      statt ä/ö/ü/ß werden als richtig gewertet, aber freundlich angemerkt. */
   function umformen(zielId, config) {
+    if (config && config.modus === 'etuede') return etuede(zielId, config);
     const box = document.getElementById(zielId);
     const aufgaben = (config && config.aufgaben) || [];
     if (!box || !aufgaben.length) return;
@@ -1434,6 +1435,391 @@ window.Lehrwerk = (function () {
     if (S.offen && sprechen) { rueck.hidden = false; rueck.textContent = aktuelleAufgabe() ? aktuelleAufgabe().loesung : ''; }
     speichernStand();
     zeichnen();
+  }
+
+  /* ====== Etüde: Umformen im Modus 'etuede' (Stangentraining) ======
+     Lehrwerk.umformen('ziel-id', { modus: 'etuede', ... })
+     Ganze Sätze selbst schreiben, immer wieder, bis es sitzt. Wer einen Fehler macht,
+     sieht genau die Stelle und schreibt denselben Satz sofort noch einmal. Nach dem
+     zweiten Fehler wird die Lösung gezeigt; sie verschwindet, sobald man tippt.
+     Sätze mit Fehler kommen am Ende des Durchgangs wieder, bis sie sauber sitzen.
+     Eine Stoppuhr läuft sichtbar mit (ohne Ton). Bestzeit zählt nur fehlerfrei.
+     Zweiter Weg: laut sprechen im Takt (ruhig/mittel/zügig), die Lösung erscheint
+     nach Ablauf des Takts.
+
+     config: {
+       anweisung:   Standardauftrag,
+       rueckwaerts: Auftrag für die Gegenrichtung (optional; dann gibt es „Rückwärts“:
+                    Lösung wird Ausgangssatz und umgekehrt),
+       aufgaben: [{ id, satz, loesung, weitere: [..], anweisung, zurueck, fallen: [{ text, meldung }] }]
+     }
+     Kommas zählen (sie gehören zum Satz). Groß-/Kleinschreibung und ae/oe/ue/ss werden
+     als richtig gewertet und freundlich angemerkt. Verbinder wie „deshalb“ dürfen nach
+     Punkt oder Komma stehen; beide Fassungen werden automatisch akzeptiert. */
+  function etuede(zielId, config) {
+    const box = document.getElementById(zielId);
+    const alle = (config && config.aufgaben) || [];
+    if (!box || !alle.length) return;
+    M.teile.push({ art: 'umformen', name: zielId, anzahl: alle.length, blatt: blattVon(zielId) });
+    box.classList.add('umformen', 'etuede');
+    const SCHL = 'et:' + zielId;
+    const D = Object.assign({ durchgaenge: 0, sauber: 0, best: {}, letzte: null }, M.stand[SCHL] || {});
+    if (!D.best) D.best = {};
+    const kannZurueck = !!config.rueckwaerts;
+    const nachId = {};
+    alle.forEach(a => { nachId[a.id] = a; });
+
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    function knopf(text, cls) {
+      const b = el('button', 'knopf' + (cls ? ' ' + cls : ''), text);
+      b.type = 'button';
+      return b;
+    }
+    function zeitText(ms) {
+      const s = Math.round(ms / 1000);
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+
+    /* ---- Vergleich ---- */
+    const VERBINDER = ['deshalb', 'daher', 'deswegen', 'darum', 'trotzdem', 'dennoch', 'außerdem', 'sonst', 'dann', 'danach', 'vorher', 'seitdem', 'jedoch', 'also', 'folglich', 'zudem', 'stattdessen', 'inzwischen', 'anschließend'];
+    function norm(w) {
+      return String(w).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+    }
+    function tokens(text) {
+      return String(text || '').replace(/[„“"‚‘]/g, '').replace(/[.!?]+\s*$/, '')
+        .replace(/([,;:.!?])/g, ' $1 ').split(/\s+/).filter(Boolean);
+    }
+    function varianten(text) {
+      const out = [text];
+      const p = text.match(/^(.*?[^.])\. (\S+)( .*)$/);
+      if (p && VERBINDER.includes(p[2].toLowerCase())) out.push(p[1] + ', ' + p[2].charAt(0).toLowerCase() + p[2].slice(1) + p[3]);
+      const k = text.match(/^(.*?), (\S+)( .*)$/);
+      if (k && VERBINDER.includes(k[2].toLowerCase())) out.push(k[1] + '. ' + k[2].charAt(0).toUpperCase() + k[2].slice(1) + k[3]);
+      return out;
+    }
+    function richtige(a, rw) {
+      const basis = rw ? [a.satz].concat(a.zurueckWeitere || []) : [a.loesung].concat(a.weitere || []);
+      const out = [];
+      basis.forEach(t => varianten(t).forEach(v => { if (!out.includes(v)) out.push(v); }));
+      return out;
+    }
+    function quelle(a, rw) { return rw ? a.loesung : a.satz; }
+    function auftrag(a, rw) { return rw ? (a.zurueck || config.rueckwaerts || '') : (a.anweisung || config.anweisung || ''); }
+    function zeigeLoesung(a, rw) { return rw ? a.satz : a.loesung; }
+
+    function bewerten(text, a, rw) {
+      const ist = tokens(text);
+      if (!ist.length) return { leer: true };
+      let best = null;
+      for (const l of richtige(a, rw)) {
+        const soll = tokens(l);
+        let i = 0;
+        while (i < ist.length && i < soll.length && norm(ist[i]) === norm(soll[i])) i++;
+        if (i === ist.length && i === soll.length) {
+          let notiz = '';
+          if (ist.some((w, j) => w.toLowerCase() !== soll[j].toLowerCase())) notiz = 'Denken Sie an ä, ö, ü und ß.';
+          else if (ist.some((w, j) => w !== soll[j])) notiz = 'Denken Sie an die Großschreibung.';
+          return { ok: true, notiz: notiz };
+        }
+        if (!best || i > best.i) best = { i: i, soll: soll };
+      }
+      const i = best.i, soll = best.soll;
+      const istN = ist.map(norm), sollN = soll.map(norm);
+      const gleich = istN.slice().sort().join(' ') === sollN.slice().sort().join(' ');
+      const falle = !rw && (a.fallen || []).find(f => tokens(f.text).map(norm).join(' ') === istN.join(' '));
+      let meldung;
+      if (falle) meldung = falle.meldung;
+      else if (gleich) meldung = 'Alle Wörter sind richtig. Ab hier stimmt die Reihenfolge nicht.';
+      else if (i === ist.length) meldung = 'Bis hierher richtig. Es fehlt noch etwas.';
+      else if (i === soll.length) meldung = 'Bis hierher richtig. Danach steht zu viel.';
+      else if (soll[i] === ',') meldung = 'Hier fehlt ein Komma.';
+      else if (ist[i] === ',') meldung = 'Hier steht ein Komma zu viel.';
+      else if (soll[i] === '.') meldung = VERBINDER.includes(sollN[i + 1] || '') ? 'Hier fehlt ein Punkt oder ein Komma.' : 'Hier endet der erste Satz. Es fehlt der Punkt.';
+      else if (istN.slice(i + 1).includes(sollN[i])) meldung = 'Das Wort „' + soll[i] + '“ gehört hierher, nicht weiter hinten.';
+      else meldung = 'Ab hier stimmt es nicht.';
+      return { ok: false, i: i, ist: ist, meldung: meldung };
+    }
+
+    function markiert(ist, i) {
+      const p = el('p', 'etuede-markiert');
+      ist.forEach((w, j) => {
+        if (j > 0 && !/^[,;:.!?]$/.test(w)) p.appendChild(document.createTextNode(' '));
+        p.appendChild(el('span', j < i ? 'et-gut' : j === i ? 'et-hier' : 'et-rest', w));
+      });
+      if (i >= ist.length) {
+        p.appendChild(document.createTextNode(' '));
+        p.appendChild(el('span', 'et-hier et-luecke', '…'));
+      }
+      return p;
+    }
+
+    /* ---- Aufbau ---- */
+    const start = el('div', 'etuede-start');
+    const lauf = el('div', 'etuede-lauf');
+    box.appendChild(start);
+    box.appendChild(lauf);
+
+    const kopf = el('div', 'etuede-kopf');
+    const info = el('span', 'etuede-info');
+    const uhr = el('span', 'etuede-uhr', '0:00');
+    uhr.setAttribute('aria-label', 'Stoppuhr');
+    kopf.appendChild(info); kopf.appendChild(uhr);
+    const satzEl = el('p', 'umformen-satz');
+    const auftragEl = el('p', 'umformen-anweisung');
+    const eingabe = el('input', 'luecke umformen-eingabe');
+    eingabe.type = 'text'; eingabe.autocomplete = 'off'; eingabe.spellcheck = false;
+    eingabe.setAttribute('autocapitalize', 'off');
+    eingabe.setAttribute('aria-label', 'Ihr Satz');
+    const zeile = el('div', 'knopfreihe');
+    const pruefen = knopf('Prüfen');
+    const abbrechen = knopf('Abbrechen', 'etuede-leise');
+    zeile.appendChild(pruefen); zeile.appendChild(abbrechen);
+    const rueck = el('div', 'etuede-rueck');
+    rueck.setAttribute('aria-live', 'polite');
+    const takt = el('div', 'etuede-takt');
+    const taktBalken = el('span');
+    takt.appendChild(taktBalken);
+    const loesungEl = el('p', 'etuede-sprech-loesung');
+    const sprechZeile = el('div', 'knopfreihe');
+    const pause = knopf('Pause');
+    const stopp = knopf('Aufhören', 'etuede-leise');
+    sprechZeile.appendChild(pause); sprechZeile.appendChild(stopp);
+    [kopf, satzEl, auftragEl, takt, loesungEl, eingabe, zeile, sprechZeile, rueck].forEach(x => lauf.appendChild(x));
+    lauf.hidden = true;
+
+    /* ---- Startbild ---- */
+    let gemischt = true;
+    let tempo = 7000;
+    let ergebnisText = null;
+    function startZeichnen() {
+      start.innerHTML = '';
+      if (ergebnisText) {
+        const e = el('div', 'etuede-ergebnis' + (ergebnisText.sauber ? ' etuede-ergebnis--sauber' : ''));
+        e.appendChild(el('p', 'etuede-ergebnis-titel', ergebnisText.titel));
+        if (ergebnisText.text) e.appendChild(el('p', '', ergebnisText.text));
+        start.appendChild(e);
+      }
+      const st = el('p', 'etuede-stand');
+      const teile = [alle.length + ' Sätze', D.durchgaenge + (D.durchgaenge === 1 ? ' Durchgang' : ' Durchgänge'), D.sauber + ' fehlerfrei'];
+      if (D.best.v) teile.push('Bestzeit ' + zeitText(D.best.v));
+      if (D.best.r) teile.push('rückwärts ' + zeitText(D.best.r));
+      st.textContent = teile.join(' · ');
+      start.appendChild(st);
+
+      const r1 = el('div', 'knopfreihe');
+      const los = knopf(D.durchgaenge ? 'Noch einmal schreiben' : 'Schreiben – los');
+      los.addEventListener('click', () => schreibenStarten(false));
+      r1.appendChild(los);
+      if (kannZurueck) {
+        const zur = knopf('Rückwärts schreiben');
+        zur.addEventListener('click', () => schreibenStarten(true));
+        r1.appendChild(zur);
+      }
+      start.appendChild(r1);
+
+      const r2 = el('div', 'knopfreihe etuede-optionen');
+      const misch = el('label', 'etuede-schalter');
+      const cb = el('input'); cb.type = 'checkbox'; cb.checked = gemischt;
+      cb.addEventListener('change', () => { gemischt = cb.checked; });
+      misch.appendChild(cb); misch.appendChild(document.createTextNode(' gemischte Reihenfolge'));
+      r2.appendChild(misch);
+      start.appendChild(r2);
+
+      const r3 = el('div', 'knopfreihe etuede-sprechen');
+      r3.appendChild(el('span', 'etuede-label', 'Laut im Takt:'));
+      [['ruhig', 10000], ['mittel', 7000], ['zügig', 5000], ['presto', 3500]].forEach(([name, ms]) => {
+        const b = knopf(name, 'etuede-tempo');
+        b.setAttribute('aria-pressed', ms === tempo ? 'true' : 'false');
+        b.addEventListener('click', () => { tempo = ms; sprechenStarten(false); });
+        r3.appendChild(b);
+      });
+      if (kannZurueck) {
+        const b = knopf('rückwärts', 'etuede-tempo');
+        b.addEventListener('click', () => sprechenStarten(true));
+        r3.appendChild(b);
+      }
+      start.appendChild(r3);
+      start.hidden = false;
+      lauf.hidden = true;
+    }
+
+    /* ---- Schreiben ---- */
+    let R = null;
+    let uhrTakt = null;
+    function uhrZeigen() { if (R && R.start) uhr.textContent = zeitText(Date.now() - R.start); }
+    function folgeNeu(ids) { return gemischt ? mischen(ids) : ids.slice(); }
+
+    function schreibenStarten(rw) {
+      ergebnisText = null;
+      R = { art: 'schreiben', rw: rw, liste: folgeNeu(alle.map(a => a.id)), pos: 0, runde: 0, fehler: 0, fehlerIds: [], versuch: 0, start: null, offen: false };
+      start.hidden = true; lauf.hidden = false;
+      [takt, loesungEl, sprechZeile].forEach(x => { x.hidden = true; });
+      [eingabe, zeile].forEach(x => { x.hidden = false; });
+      uhr.textContent = '0:00';
+      satzZeigen();
+    }
+    function aktuelle() { return nachId[R.liste[R.pos]]; }
+    function infoZeigen() {
+      info.textContent = (R.runde ? 'Wiederholung · ' : '') + 'Satz ' + (R.pos + 1) + ' von ' + R.liste.length +
+        (R.art === 'schreiben' ? ' · ' + R.fehler + (R.fehler === 1 ? ' Fehler' : ' Fehler') : '') + (R.rw ? ' · rückwärts' : '');
+    }
+    function satzZeigen() {
+      const a = aktuelle();
+      R.versuch = 0; R.offen = false;
+      satzEl.textContent = quelle(a, R.rw);
+      auftragEl.textContent = auftrag(a, R.rw);
+      auftragEl.hidden = !auftragEl.textContent;
+      eingabe.value = '';
+      eingabe.readOnly = false;
+      eingabe.classList.remove('richtig', 'falsch');
+      rueck.innerHTML = '';
+      infoZeigen();
+      eingabe.focus();
+    }
+    function pruefenKlick() {
+      if (!R || R.art !== 'schreiben' || R.offen) return;
+      const a = aktuelle();
+      const r = bewerten(eingabe.value, a, R.rw);
+      if (r.leer) { rueck.innerHTML = ''; rueck.appendChild(el('p', 'etuede-meldung', 'Schreiben Sie den ganzen Satz.')); return; }
+      if (!R.start) { R.start = Date.now(); uhrTakt = setInterval(uhrZeigen, 250); }
+      rueck.innerHTML = '';
+      if (r.ok) {
+        R.offen = true;
+        eingabe.classList.add('richtig'); eingabe.classList.remove('falsch');
+        eingabe.readOnly = true;
+        rueck.appendChild(el('p', 'etuede-meldung etuede-meldung--gut', (R.versuch ? 'Jetzt sitzt es.' : 'Sauber.') + (r.notiz ? ' ' + r.notiz : '')));
+        setTimeout(weiterSchreiben, R.versuch ? 900 : 550);
+        return;
+      }
+      R.versuch++;
+      R.fehler++;
+      if (!R.fehlerIds.includes(a.id)) R.fehlerIds.push(a.id);
+      eingabe.classList.add('falsch'); eingabe.classList.remove('richtig');
+      rueck.appendChild(markiert(r.ist, r.i));
+      rueck.appendChild(el('p', 'etuede-meldung', r.meldung + ' Noch einmal.'));
+      if (R.versuch >= 2) {
+        const l = el('p', 'etuede-loesung');
+        l.appendChild(el('span', 'etuede-label', 'So heißt es: '));
+        l.appendChild(document.createTextNode(zeigeLoesung(a, R.rw)));
+        rueck.appendChild(l);
+        rueck.appendChild(el('p', 'etuede-klein', 'Genau anschauen. Sobald Sie tippen, verschwindet die Lösung.'));
+      }
+      eingabe.value = '';
+      infoZeigen();
+      eingabe.focus();
+    }
+    function weiterSchreiben() {
+      if (!R || R.art !== 'schreiben') return;
+      R.pos++;
+      if (R.pos < R.liste.length) { satzZeigen(); return; }
+      const offen = R.fehlerIds.slice();
+      if (offen.length && R.runde < 3) {
+        R.runde++; R.liste = folgeNeu(offen); R.fehlerIds = []; R.pos = 0;
+        satzZeigen();
+        rueck.appendChild(el('p', 'etuede-meldung', offen.length === 1 ? 'Ein Satz kommt noch einmal.' : offen.length + ' Sätze kommen noch einmal.'));
+        return;
+      }
+      schreibenEnde();
+    }
+    function schreibenEnde() {
+      clearInterval(uhrTakt); uhrTakt = null;
+      const zeit = R.start ? Date.now() - R.start : 0;
+      const sauber = R.fehler === 0;
+      const key = R.rw ? 'r' : 'v';
+      D.durchgaenge++;
+      let neu = false;
+      if (sauber) {
+        D.sauber++;
+        if (!D.best[key] || zeit < D.best[key]) { D.best[key] = zeit; neu = true; }
+      }
+      D.letzte = { zeit: zeit, fehler: R.fehler, rw: R.rw };
+      M.stand[SCHL] = D;
+      M.stand['_' + zielId] = alle.length;
+      speichern(); standZeigen();
+      if (sauber) ergebnisText = { sauber: true, titel: 'Fehlerfrei in ' + zeitText(zeit) + (neu ? ' – neue Bestzeit!' : '.'), text: neu ? 'Und gleich noch einmal: schneller.' : 'Die Bestzeit liegt bei ' + zeitText(D.best[key]) + '. Noch einmal?' };
+      else ergebnisText = { sauber: false, titel: R.fehler + (R.fehler === 1 ? ' Fehler' : ' Fehler') + ' in ' + zeitText(zeit) + '.', text: 'Noch einmal von vorn, bis der Durchgang fehlerfrei ist.' };
+      R = null;
+      startZeichnen();
+    }
+    pruefen.addEventListener('click', pruefenKlick);
+    eingabe.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); pruefenKlick(); } });
+    eingabe.addEventListener('input', () => {
+      if (R && !R.offen) {
+        eingabe.classList.remove('richtig', 'falsch');
+        const l = rueck.querySelector('.etuede-loesung');
+        if (l && eingabe.value) { l.remove(); const k = rueck.querySelector('.etuede-klein'); if (k) k.remove(); }
+      }
+    });
+    abbrechen.addEventListener('click', () => { clearInterval(uhrTakt); uhrTakt = null; R = null; ergebnisText = null; startZeichnen(); });
+
+    /* ---- Sprechen im Takt ---- */
+    let taktZeit = null, pausiert = false, phase = null;
+    function sprechenStarten(rw) {
+      ergebnisText = null;
+      R = { art: 'sprechen', rw: rw, liste: folgeNeu(alle.map(a => a.id)), pos: 0, runde: 0, start: Date.now() };
+      start.hidden = true; lauf.hidden = false;
+      [eingabe, zeile].forEach(x => { x.hidden = true; });
+      [takt, loesungEl, sprechZeile].forEach(x => { x.hidden = false; });
+      rueck.innerHTML = '';
+      pausiert = false; pause.textContent = 'Pause';
+      clearInterval(uhrTakt); uhrTakt = setInterval(uhrZeigen, 250);
+      sprechSatz();
+    }
+    function balken(ms) {
+      taktBalken.style.transition = 'none';
+      taktBalken.style.transform = 'scaleX(0)';
+      void taktBalken.offsetWidth;
+      taktBalken.style.transition = 'transform ' + ms + 'ms linear';
+      taktBalken.style.transform = 'scaleX(1)';
+    }
+    function sprechSatz() {
+      const a = aktuelle();
+      satzEl.textContent = quelle(a, R.rw);
+      auftragEl.textContent = auftrag(a, R.rw);
+      auftragEl.hidden = !auftragEl.textContent;
+      loesungEl.textContent = '';
+      loesungEl.classList.remove('sichtbar');
+      infoZeigen();
+      phase = 'sprechen';
+      balken(tempo);
+      taktZeit = setTimeout(sprechAufloesen, tempo);
+    }
+    function sprechAufloesen() {
+      const a = aktuelle();
+      loesungEl.textContent = zeigeLoesung(a, R.rw);
+      loesungEl.classList.add('sichtbar');
+      phase = 'loesung';
+      const ms = Math.max(2500, Math.round(tempo * 0.45));
+      taktBalken.style.transition = 'none';
+      taktZeit = setTimeout(sprechWeiter, ms);
+    }
+    function sprechWeiter() {
+      R.pos++;
+      if (R.pos < R.liste.length) { sprechSatz(); return; }
+      clearInterval(uhrTakt); uhrTakt = null;
+      const zeit = Date.now() - R.start;
+      ergebnisText = { sauber: true, titel: 'Durchgang gesprochen: ' + alle.length + ' Sätze in ' + zeitText(zeit) + '.', text: 'Noch einmal – und dann einen Takt schneller.' };
+      R = null;
+      startZeichnen();
+    }
+    pause.addEventListener('click', () => {
+      if (!R || R.art !== 'sprechen') return;
+      if (!pausiert) {
+        pausiert = true; clearTimeout(taktZeit); pause.textContent = 'Weiter';
+        taktBalken.style.transition = 'none';
+      } else {
+        pausiert = false; pause.textContent = 'Pause';
+        if (phase === 'sprechen') sprechAufloesen(); else sprechWeiter();
+      }
+    });
+    stopp.addEventListener('click', () => { clearTimeout(taktZeit); clearInterval(uhrTakt); uhrTakt = null; R = null; ergebnisText = null; startZeichnen(); });
+
+    startZeichnen();
   }
 
   /* Lückenklick: Ein Wort ist gegeben, die Lernenden klicken die Lücke an, in die es gehört.
