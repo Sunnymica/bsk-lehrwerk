@@ -1495,15 +1495,15 @@ window.Lehrwerk = (function () {
       kisteSchreiben(k);
     }
 
-    /* Strenge Trainerin (zuschaltbar, gilt für alle Übungen) */
+    /* Strenge Trainerin Heike (zuschaltbar, gilt für alle Übungen): streng, nie entmutigend */
     const TRAINERIN = 'lehrwerk-gym-trainerin';
     function streng() { try { return localStorage.getItem(TRAINERIN) === 'streng'; } catch (e) { return false; } }
     const SPRUCH = {
-      fehler1: ['Nochmal.', 'Nein. Nochmal.', 'Das war nichts. Nochmal.', 'Konzentration. Nochmal.', 'Falsch. Nochmal.'],
-      fehler2: ['Immer noch nicht. Ich warte.', 'Wir haben Zeit. Nochmal.', 'Genau hinschauen. Nochmal.', 'Den sehen wir am Ende wieder.'],
-      gut: ['Gut.', 'Weiter.', 'Ja.', 'Ordentlich.', 'Na bitte.'],
-      gutNachFehler: ['Geht doch.', 'Na also.', 'Warum nicht gleich so?'],
-      sauber: ['Fehlerfrei. Und jetzt noch einmal.', 'Sauber. Morgen wieder.', 'Fehlerfrei. Hat ja gedauert.', 'Gut. Das war die Pflicht.']
+      fehler1: ['Nä. Nochmal.', 'Konzentration. Nochmal.', 'Fast. Nochmal.', 'Dat war nix. Nochmal.'],
+      fehler2: ['Ganz in Ruhe. Nochmal.', 'Genau hinschauen – dann klappt dat.', 'Lösung angucken, dann selber schreiben.'],
+      gut: ['Gut.', 'Jawoll.', 'Weiter so.', 'Läuft.'],
+      gutNachFehler: ['Na also! Geht doch!', 'Sehen Se. Geht doch.', 'Siehste – war gar nicht so schwer.'],
+      sauber: ['Fehlerfrei! Jetzt gibt’s Kaffee.', 'Sauber. Morgen wieder.', 'Fehlerfrei. Da kann man nix sagen.']
     };
     function spruch(art) { const l = SPRUCH[art]; return l[Math.floor(Math.random() * l.length)]; }
 
@@ -1674,7 +1674,7 @@ window.Lehrwerk = (function () {
       const tr = el('label', 'etuede-schalter');
       const cb2 = el('input'); cb2.type = 'checkbox'; cb2.checked = streng();
       cb2.addEventListener('change', () => { try { localStorage.setItem(TRAINERIN, cb2.checked ? 'streng' : 'freundlich'); } catch (e) { /* egal */ } });
-      tr.appendChild(cb2); tr.appendChild(document.createTextNode(' strenge Trainerin'));
+      tr.appendChild(cb2); tr.appendChild(document.createTextNode(' Heike trainiert mit (streng, aber herzlich)'));
       r2.appendChild(tr);
       start.appendChild(r2);
 
@@ -1748,7 +1748,7 @@ window.Lehrwerk = (function () {
         eingabe.classList.add('richtig'); eingabe.classList.remove('falsch');
         eingabe.readOnly = true;
         if (R.versuch === 0) kisteRichtig(a);
-        const lob = streng() ? spruch(R.versuch ? 'gutNachFehler' : 'gut') : (R.versuch ? 'Jetzt sitzt es.' : 'Sauber.');
+        const lob = streng() ? 'Heike: ' + spruch(R.versuch ? 'gutNachFehler' : 'gut') : (R.versuch ? 'Jetzt sitzt es.' : 'Sauber.');
         rueck.appendChild(el('p', 'etuede-meldung etuede-meldung--gut', lob + (r.notiz ? ' ' + r.notiz : '')));
         setTimeout(weiterSchreiben, R.versuch ? 900 : 550);
         return;
@@ -1759,7 +1759,7 @@ window.Lehrwerk = (function () {
       kisteFehler(a);
       eingabe.classList.add('falsch'); eingabe.classList.remove('richtig');
       rueck.appendChild(markiert(r.ist, r.i));
-      rueck.appendChild(el('p', 'etuede-meldung', r.meldung + ' ' + (streng() ? spruch(R.versuch > 1 ? 'fehler2' : 'fehler1') : 'Noch einmal.')));
+      rueck.appendChild(el('p', 'etuede-meldung', r.meldung + ' ' + (streng() ? 'Heike: ' + spruch(R.versuch > 1 ? 'fehler2' : 'fehler1') : 'Noch einmal.')));
       if (R.versuch >= 2) {
         const l = el('p', 'etuede-loesung');
         l.appendChild(el('span', 'etuede-label', 'So heißt es: '));
@@ -1800,10 +1800,10 @@ window.Lehrwerk = (function () {
       M.stand['_' + zielId] = alle.length;
       speichern(); standZeigen();
       const erstesMal = sauber && D.sauber === 1;
-      if (sauber && streng()) ergebnisText = { sauber: true, titel: spruch('sauber'), text: 'Zeit: ' + zeitText(zeit) + (neu && !erstesMal ? ' – neue Bestzeit.' : '.') };
+      if (sauber && streng()) ergebnisText = { sauber: true, titel: 'Heike: ' + spruch('sauber'), text: 'Zeit: ' + zeitText(zeit) + (neu && !erstesMal ? ' – neue Bestzeit.' : '.') };
       else if (erstesMal) ergebnisText = { sauber: true, titel: 'Fehlerfrei! Genau das ist das Ziel.', text: 'Ab jetzt läuft die Stoppuhr mit. Wer möchte, wird beim nächsten Mal schneller – sicher bleibt wichtiger als schnell.' };
       else if (sauber) ergebnisText = { sauber: true, titel: 'Wieder fehlerfrei' + (neu ? ' – und neue Bestzeit: ' + zeitText(zeit) + '!' : ', in ' + zeitText(zeit) + '.'), text: neu ? 'Und morgen gleich noch einmal.' : 'Die Bestzeit liegt bei ' + zeitText(D.best[key]) + '. Langsam und sauber zählt genauso.' };
-      else ergebnisText = { sauber: false, titel: streng() ? R.fehler + ' Fehler. Das machen wir nochmal.' : R.fehler + ' Fehler – kein Problem.', text: 'Noch einmal, bis der Durchgang fehlerfrei ist. Das Tempo ist dabei egal. Die Sätze mit Fehler kommen in den nächsten Tagen im Tagestraining wieder.' };
+      else ergebnisText = { sauber: false, titel: streng() ? 'Heike: ' + R.fehler + ' Fehler. Den Durchgang machen wir noch mal.' : R.fehler + ' Fehler – kein Problem.', text: 'Noch einmal, bis der Durchgang fehlerfrei ist. Das Tempo ist dabei egal. Die Sätze mit Fehler kommen in den nächsten Tagen im Tagestraining wieder.' };
       R = null;
       startZeichnen();
     }
