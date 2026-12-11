@@ -1581,6 +1581,7 @@ window.Lehrwerk = (function () {
       else if (i === ist.length) meldung = 'Bis hierher richtig. Es fehlt noch etwas.';
       else if (i === soll.length) meldung = 'Bis hierher richtig. Danach steht zu viel.';
       else if (soll[i] === ',') meldung = 'Hier fehlt ein Komma.';
+      else if (ist[i] === ',' && soll.indexOf(',', i) > i) meldung = 'Hier fehlt noch etwas vor dem Komma.';
       else if (ist[i] === ',') meldung = 'Hier steht ein Komma zu viel.';
       else if (soll[i] === '.') meldung = VERBINDER.includes(sollN[i + 1] || '') ? 'Hier fehlt ein Punkt oder ein Komma.' : 'Hier endet der erste Satz. Es fehlt der Punkt.';
       else if (istN.slice(i + 1).includes(sollN[i])) meldung = 'Das Wort „' + soll[i] + '“ gehört hierher, nicht weiter hinten.';
