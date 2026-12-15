@@ -223,38 +223,16 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) reiterAusAdresse(); });
   }
 
-  /* ---------- Wegenetz Stufe 4: Ausflüge im eigenen Tab ----------
-     Ein Link auf einer Lernseite, der zu einer anderen Lernseite
-     führt (z. B. Messe → Modalverben), öffnet einen neuen Tab.
-     Der Unterricht bleibt im alten Tab genau so stehen, wie er war:
-     Reiter, Scrollposition, Eingaben, Finn-Dialog, offene Kästen.
-     Zurück geht es durch Klick auf den Tab (oder Strg + 1).
-     Unverändert bleiben: Startseite und Bereichsübersichten,
-     Kopfzeile und Menüs (führen zu Übersichten), Anker auf derselben
-     Seite, Links mit „←“ (Rückwege) und alles mit eigenem target. */
-  var KEINE_LERNORDNER = { assets: 1, data: 1, docs: 1, vorschau: 1, experimente: 1, tools: 1 };
-  function lernseite(url) {
-    var wurzel = new URL(WURZEL, location.href);
-    if (url.href.indexOf(wurzel.href) !== 0) return false;
-    var rest = url.pathname.slice(wurzel.pathname.length);
-    var teile = rest.split('/');
-    return teile.length > 1 && !KEINE_LERNORDNER[teile[0]] && /\.html?$/.test(rest);
-  }
-  function ausfluege() {
-    document.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a || a.hasAttribute('target') || a.hasAttribute('download')) return;
-      if (/^\s*←/.test(a.textContent || '')) return;
-      var ziel;
-      try { ziel = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
-      if (ziel.origin !== location.origin || ziel.pathname === location.pathname) return;
-      if (!lernseite(new URL(location.href)) || !lernseite(ziel)) return;
-      a.target = '_blank';
-    });
-  }
+  /* ---------- Wegenetz: Ausflüge im selben Tab (seit 15.12.2026) ----------
+     Früher (Stufe 4, 26.11.) öffneten Links zu anderen Lernseiten einen
+     neuen Tab. Regina am 14.12.: Dann kommt man mit dem Browser-Zurück
+     nicht mehr ins Ausgangsmodul. Deshalb öffnen Lernseiten jetzt im
+     selben Tab; Zurück führt ins Modul, und zwar in den Reiter, in dem
+     man war (der Reiter steht in der Adresse, Eingaben im Speicher).
+     Kein eigener Rücksprung-Knopf. Externe Seiten (Google Doc, Wordwall
+     usw.) behalten ihr target="_blank". */
 
-  function alles() { start(); direktlinks(); ausfluege(); }
+  function alles() { start(); direktlinks(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', alles);
   else alles();
 })();

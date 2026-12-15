@@ -11,6 +11,7 @@ Verbindlich für alle, die Seiten bauen oder überarbeiten: Claude, Leo, Dot und
 - `data/homework.js` gehört nie in ein Update-Paket. Felder brauchen `data-ergebnis-label`, wenn sie in die Ergebnisausgabe sollen.
 - Neue Seiten bekommen in `inhalt.json` zuerst den Status `in-arbeit` (versteckt, Direktlink geht), nach Reginas Abnahme `teilweise`.
 - Bilder: ohne Text im Bild, Sätze stehen im HTML (Bildunterschrift). KONTOR-Porträts aus `assets/figuren/` sind verbindlich; Figuren müssen am Gesicht erkennbar sein.
+- **Links zu anderen Lernseiten öffnen im selben Tab** – kein `target="_blank"`, kein eigener Zurück-Knopf. Mit dem Browser-Zurück kommt man in den Reiter, aus dem man kam (seit 15.12.2026, Regina). Nur externe Seiten (Google Doc, Wordwall, LearningApps) öffnen im neuen Tab.
 - Vor jedem Einbau im Browser durchklicken (alle Reiter, alle Übungen, Handybreite).
 
 ## 2. Begriffe (verbindlich)
