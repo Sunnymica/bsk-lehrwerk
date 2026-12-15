@@ -32,6 +32,29 @@
     .beleg-memo { margin:.6rem 0 0; }
     .beleg-memo dt { font-weight:700; margin-top:.7rem; }
     .beleg-memo dd { margin:.2rem 0 .45rem; }
+    /* Redemittelregal (Reiter Finn, „Da stimmt etwas nicht“) */
+    .regal { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin:1rem 0 .4rem; }
+    .regal-fach { border-radius:var(--radius); padding:.8rem 1rem; border-top:5px solid; }
+    .regal-fach ul { list-style:none; margin:0; padding:0; }
+    .regal-fach li { background:var(--karte); border-radius:6px; padding:.45rem .6rem; margin:.4rem 0; line-height:1.35; }
+    .regal-fach b { color:var(--rose-tief); }
+    .regal-titel { font-weight:700; margin:0 0 .3rem; display:flex; align-items:center; gap:.5rem; }
+    .regal-titel span { display:inline-grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; color:#fff; font-size:.95rem; }
+    .regal-fach--vorsichtig { background:var(--himmel); border-color:var(--himmel-tief); }
+    .regal-fach--vorsichtig .regal-titel span { background:var(--himmel-tief); }
+    .regal-fach--beleg { background:var(--sand); border-color:var(--sand-tief); }
+    .regal-fach--beleg .regal-titel span { background:var(--sand-tief); }
+    .regal-fach--antwort { background:var(--salbei); border-color:var(--salbei-tief); }
+    .regal-fach--antwort .regal-titel span { background:var(--salbei-tief); }
+    .regal-tipp { color:var(--tinte-weich); margin:.2rem 0 1rem; }
+    .regal-tipp b { color:var(--rose-tief); }
+    .regal-runden { margin:.6rem 0 0; }
+    .regal-faelle { padding-left:1.6rem; }
+    .regal-faelle > li { background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:.6rem .9rem; margin:.5rem 0; }
+    .regal-faelle > li p { margin:.1rem 0; }
+    .regal-faelle details summary { cursor:pointer; color:var(--sand-tief); font-size:.95rem; }
+    .regal-faelle details p { background:var(--sand); border-radius:6px; padding:.4rem .6rem; margin-top:.3rem; }
+    @media (max-width: 720px) { .regal { grid-template-columns:1fr; } }
   </style>
 </head>
 <body data-page="module" data-bereich="buero" data-root="../">
@@ -255,15 +278,53 @@
   <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Sprechen</strong>
     <h2>Da stimmt etwas nicht</h2>
-    <div class="auftrag"><span class="auftrag-marke">Reihum · 10 Minuten</span><p>Sie finden einen Fehler. Sagen Sie es Ihrer Kollegin höflich, erst vorsichtig, dann sachlich mit Beleg. Die nächste Person antwortet als Kollegin.</p></div>
-    <ol>
-      <li>Bestellt: 20 Ordner. Geliefert: 20 Ordner. Rechnung: 200 Ordner.</li>
-      <li>Angebot: Lieferung kostenlos. Rechnung: Versand 12,50 €.</li>
-      <li>Rechnung an „KONTOR Büro &amp; Logistik GmbH“, aber die Rechnungsnummer fehlt.</li>
-      <li>Rechnung über Toner, aber der Toner ist noch gar nicht gekommen.</li>
-      <li>Die Rechnung ist doppelt gekommen, mit zwei verschiedenen Nummern.</li>
-    </ol>
+    <div class="auftrag"><span class="auftrag-marke">Reihum · 10 Minuten</span><p>Sie finden einen Fehler und sagen es Ihrer Kollegin. Nehmen Sie einen Satz aus Fach 1, dann einen aus Fach 2. Die nächste Person antwortet mit Fach 3.</p></div>
+    <p class="regal-runden"><strong>Runde 1:</strong> nur Fach 1 und Fach 3. <strong>Runde 2:</strong> mit Fach 2, also mit Beleg.</p>
   </div>
+
+  <div class="regal" aria-label="Redemittelregal">
+    <div class="regal-fach regal-fach--vorsichtig">
+      <p class="regal-titel"><span>1</span> Vorsichtig anfangen</p>
+      <ul>
+        <li>Kurze Frage …</li>
+        <li>Hier steht aber etwas anderes.</li>
+        <li>Ich glaube, da stimmt etwas nicht.</li>
+        <li>Kann es sein, dass hier ein Fehler <b>ist</b>?</li>
+      </ul>
+    </div>
+    <div class="regal-fach regal-fach--beleg">
+      <p class="regal-titel"><span>2</span> Den Beleg nennen</p>
+      <ul>
+        <li>Wir haben … bestellt, aber auf der Rechnung steht …</li>
+        <li>Im Angebot steht …, aber auf der Rechnung …</li>
+        <li>Mir ist aufgefallen, dass … <b>fehlt</b>.</li>
+        <li>Wir haben … noch nicht bekommen.</li>
+      </ul>
+    </div>
+    <div class="regal-fach regal-fach--antwort">
+      <p class="regal-titel"><span>3</span> Als Kollegin antworten</p>
+      <ul>
+        <li>Oh, stimmt! Danke für den Hinweis.</li>
+        <li>Moment, ich schaue nach.</li>
+        <li>Gut gesehen!</li>
+        <li>Ich kläre das mit der Firma.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="regal-tipp">Nach „dass“ steht das Verb am Ende: … dass die Nummer <b>fehlt</b>.</p>
+
+  <ol class="regal-faelle">
+    <li><p>Bestellt: <strong>20 Ordner</strong>. Geliefert: 20 Ordner. Rechnung: <strong>200 Ordner</strong>.</p>
+      <details><summary>Hilfe für Fach 2</summary><p>Wir haben 20 Ordner bestellt, aber auf der Rechnung stehen 200.</p></details></li>
+    <li><p>Angebot: Lieferung <strong>kostenlos</strong>. Rechnung: Versand <strong>12,50 €</strong>.</p>
+      <details><summary>Hilfe für Fach 2</summary><p>Im Angebot steht „Lieferung kostenlos“, aber auf der Rechnung stehen 12,50 € für den Versand.</p></details></li>
+    <li><p>Rechnung an „KONTOR Büro &amp; Logistik GmbH“, aber die <strong>Rechnungsnummer fehlt</strong>.</p>
+      <details><summary>Hilfe für Fach 2</summary><p>Mir ist aufgefallen, dass die Rechnungsnummer fehlt.</p></details></li>
+    <li><p>Rechnung über Toner, aber der Toner ist <strong>noch gar nicht gekommen</strong>.</p>
+      <details><summary>Hilfe für Fach 2</summary><p>Wir haben den Toner noch nicht bekommen, aber die Rechnung ist schon da.</p></details></li>
+    <li><p>Die Rechnung ist <strong>doppelt</strong> gekommen, mit zwei verschiedenen Nummern.</p>
+      <details><summary>Hilfe für Fach 2</summary><p>Die Rechnung ist zweimal gekommen, mit zwei verschiedenen Nummern.</p></details></li>
+  </ol>
 
   <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Sprechen</strong>
