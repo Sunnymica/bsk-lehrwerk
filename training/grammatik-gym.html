@@ -15,6 +15,15 @@
 .etuede-text { color: var(--tinte-weich); margin-top: -0.3rem; }
 .reiter button { white-space: nowrap; }
 .tag-auswahl { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.4rem 0 0.6rem; }
+.bauplan-tabelle{width:auto;border-collapse:collapse;margin:.6rem 0 .2rem;font-size:1.05rem}
+.bauplan-tabelle th{text-align:left;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tinte-weich);font-weight:600;padding:.2rem .9rem .4rem 0}
+.bauplan-tabelle td{white-space:nowrap;padding:.35rem .9rem .35rem 0;border-top:1px solid rgba(0,0,0,.08)}
+.bauplan-tabelle tbody tr:nth-child(4) td{border-top:2px solid rgba(0,0,0,.18)}
+.bauplan-tabelle .pfeil{color:var(--tinte-weich)}
+.kasus{display:inline-block;border-radius:999px;padding:.05rem .7rem;font-size:.9rem;font-weight:600}
+.kasus--genitiv{background:var(--sand);color:var(--sand-tief);border:1px solid var(--sand-tief)}
+@media(max-width:480px){.bauplan-tabelle{font-size:.95rem}.bauplan-tabelle td,.bauplan-tabelle th{padding-right:.45rem}.kasus{padding:.05rem .45rem;font-size:.8rem}.bauplan-tabelle .pfeil,.bauplan-tabelle th:nth-child(2){display:none}.bauplan-tabelle td:nth-child(3){white-space:normal}}
+.kasus--dativ{background:var(--himmel);color:var(--himmel-tief);border:1px solid var(--himmel-tief)}
 </style>
 </head>
 <body data-page="module" data-bereich="training" data-root="../">
@@ -323,7 +332,7 @@
 
 <section class="blatt" id="blatt-praep" role="tabpanel" aria-labelledby="tab-praep" hidden>
 <h2>Präposition oder Satz?</h2>
-<div class="merker"><span class="marke-merker">DER BAUPLAN</span><p>Im Brief steht oft eine Wortgruppe statt eines Satzes. Danach kommt <strong>kein</strong> Verb, sondern ein Nomen:</p><p><span class="kon">weil</span> … → <span class="kon">wegen / aufgrund</span> + Genitiv · <span class="kon">obwohl</span> … → <span class="kon">trotz</span> + Genitiv<br><span class="kon">bevor</span> … → <span class="kon">vor</span> + Dativ · <span class="kon">nachdem</span> … → <span class="kon">nach</span> + Dativ · <span class="kon">während</span> … → <span class="kon">während</span> + Genitiv · <span class="kon">wenn</span> … → <span class="kon">bei</span> + Dativ</p></div>
+<div class="merker"><span class="marke-merker">DER BAUPLAN</span><p>Satz oder Wortgruppe? Nach der Präposition kommt <strong>kein</strong> Verb, sondern ein Nomen.</p><table class="bauplan-tabelle"><thead><tr><th>Satz</th><th></th><th>Präposition</th><th>Kasus</th></tr></thead><tbody><tr><td><span class="kon">weil</span> …</td><td class="pfeil" aria-hidden="true">→</td><td><span class="kon">wegen</span> / <span class="kon">aufgrund</span></td><td><span class="kasus kasus--genitiv">Genitiv</span></td></tr><tr><td><span class="kon">obwohl</span> …</td><td class="pfeil" aria-hidden="true">→</td><td><span class="kon">trotz</span></td><td><span class="kasus kasus--genitiv">Genitiv</span></td></tr><tr><td><span class="kon">während</span> …</td><td class="pfeil" aria-hidden="true">→</td><td><span class="kon">während</span></td><td><span class="kasus kasus--genitiv">Genitiv</span></td></tr><tr><td><span class="kon">bevor</span> …</td><td class="pfeil" aria-hidden="true">→</td><td><span class="kon">vor</span></td><td><span class="kasus kasus--dativ">Dativ</span></td></tr><tr><td><span class="kon">nachdem</span> …</td><td class="pfeil" aria-hidden="true">→</td><td><span class="kon">nach</span></td><td><span class="kasus kasus--dativ">Dativ</span></td></tr><tr><td><span class="kon">wenn</span> …</td><td class="pfeil" aria-hidden="true">→</td><td><span class="kon">bei</span></td><td><span class="kasus kasus--dativ">Dativ</span></td></tr></tbody></table></div>
 <h3 class="etuede-titel" id="ue-pr-wortgruppe">Übung 1 · Nebensatz → Wortgruppe</h3>
 <p class="etuede-text">Das Nomen steht in Klammern. Achten Sie auf den Kasus.</p>
 <div class="muster" aria-label="Muster"><div class="muster-paar"><div class="muster-seite"><span class="muster-label">vorher</span><p><span class="kon">Bevor</span> der Film <span class="verb">beginnt</span>, kaufen wir Popcorn. <small>(vor · der Film)</small></p></div><div class="muster-pfeil" aria-hidden="true">→</div><div class="muster-seite muster-seite--ziel"><span class="muster-label">nachher</span><p><span class="kon">Vor</span> <strong>dem Film</strong> <span class="verb">kaufen</span> wir Popcorn.</p></div></div><p class="muster-regel">Statt eines Satzes eine Wortgruppe. Achten Sie auf den Kasus: vor/nach/bei + Dativ, wegen/trotz/während + Genitiv.</p><p class="muster-achtung"><span class="muster-label">Achtung</span> <s>Vor der Film kaufen wir Popcorn.</s> → Vor dem Film kaufen wir Popcorn.</p></div>
