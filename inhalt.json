@@ -1764,12 +1764,12 @@
             },
             {
               "titel": "Grammatik-Gym: Intensivtraining",
-              "beschreibung": "Üben, bis es sicher sitzt: ganze Sätze selbst schreiben und laut im Takt sprechen, vorwärts und rückwärts. Satzbau, Konnektoren, indirekte Fragen, Passiv, Modalverben, Perfekt. Mit Fehlerkiste und Tagestraining.",
+              "beschreibung": "Üben, bis es sicher sitzt: ganze Sätze selbst schreiben und laut im Takt sprechen, vorwärts und rückwärts. Satzbau, Konnektoren, indirekte Fragen, Passiv, Modalverben, höflich bitten, Perfekt. Mit Fehlerkiste und Tagestraining.",
               "pfad": "grammatik-gym.html",
               "niveau": "B1/B2",
               "dauer": "10 Min täglich",
               "fertigkeiten": ["Schreiben", "Sprechen", "Üben"],
-              "status": "in-arbeit"
+              "status": "teilweise"
             },
             {
               "titel": "Grammatik-Meisterschaft",
