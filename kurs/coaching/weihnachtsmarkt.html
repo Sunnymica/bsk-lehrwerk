@@ -42,6 +42,10 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .prompt small{display:block;font:14px system-ui,sans-serif;color:var(--muted);margin-bottom:6px}
 .small{font-size:15px;color:var(--muted)}
 .end p{margin:6px 0}
+.leiter .card li b{color:var(--red)}
+.grid.leiter{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.grid.leiter{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid.leiter{grid-template-columns:1fr}}
 textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--cream);resize:vertical}
 [hidden]{display:none!important}
 </style></head><body>
@@ -58,6 +62,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
   <button data-tab="t3">3 · Wir planen</button>
   <button data-tab="t4">4 · Karten ziehen</button>
   <button data-tab="t5">5 · Der Plan</button>
+  <button data-tab="t6">6 · Wie war’s?</button>
 </nav>
 <main>
 
@@ -117,6 +122,40 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:1
     <p class="small">Viel Spaß auf dem Weihnachtsmarkt! 🎄</p>
   </div>
 </section>
+
+<section id="t6" hidden>
+  <div class="panel">
+    <h2>„Na, wie war’s?“</h2>
+    <div class="box">Am Montag triffst du deine <b>Nachbarin</b> vor der Schule. Sie war <b>nicht</b> auf dem Weihnachtsmarkt. Sie fragt: „Na, wie war’s am Wochenende?“ Du erzählst.</div>
+    <div class="hint"><b>Regina spielt die Nachbarin.</b> Erzähl Schritt für Schritt: erst, dann, danach, zum Schluss.</div>
+    <div class="grid leiter">
+      <div class="card"><div class="num">1 · Erst</div><ul><li>Erst <b>sind</b> wir mit dem … nach … <b>gefahren</b>.</li><li>Wir <b>haben</b> uns um … Uhr am … <b>getroffen</b>.</li></ul></div>
+      <div class="card"><div class="num">2 · Dann</div><ul><li>Dann <b>haben</b> wir … <b>gegessen</b>.</li><li>Die Kinder <b>haben</b> Kinderpunsch <b>getrunken</b>.</li></ul></div>
+      <div class="card"><div class="num">3 · Danach</div><ul><li>Danach <b>sind</b> die Kinder Karussell <b>gefahren</b>.</li><li>Ich <b>habe</b> … <b>gekauft</b>.</li></ul></div>
+      <div class="card"><div class="num">4 · Zum Schluss</div><ul><li>Zum Schluss <b>sind</b> wir um … Uhr nach Hause <b>gefahren</b>.</li><li>Am schönsten war …</li></ul></div>
+    </div>
+    <h3>Die Verben dazu</h3>
+    <p class="small">mit <b>sein</b>: Bewegung von A nach B</p>
+    <ul class="words"><li>fahren → <b>ist gefahren</b></li><li>gehen → <b>ist gegangen</b></li><li>kommen → <b>ist gekommen</b></li><li>bleiben → <b>ist geblieben</b></li></ul>
+    <p class="small">mit <b>haben</b>: fast alle anderen</p>
+    <ul class="words"><li>essen → <b>hat gegessen</b></li><li>trinken → <b>hat getrunken</b></li><li>kaufen → <b>hat gekauft</b></li><li>sehen → <b>hat gesehen</b></li><li>treffen → <b>hat getroffen</b></li><li>warten → <b>hat gewartet</b></li><li>lachen → <b>hat gelacht</b></li></ul>
+  </div>
+  <div class="panel">
+    <h2>Die Nachbarin fragt nach</h2>
+    <p>Regina zieht eine Frage. Du antwortest mit einem Satz.</p>
+    <div id="karte2" class="prompt" aria-live="polite"><small>Noch keine Frage</small>Los geht's!</div>
+    <div class="controls">
+      <button id="draw2" class="primary">Frage ziehen</button>
+      <button id="help2">Satzanfang zeigen</button>
+      <button id="mix2">Neu mischen</button>
+    </div>
+    <p id="helpText2" class="hint" hidden></p>
+  </div>
+  <div class="panel">
+    <h2>Zum Schluss</h2>
+    <div class="hint">Erzähl den ganzen Ausflug noch einmal <b>am Stück</b>. Schau nur auf die vier Kästchen oben: erst, dann, danach, zum Schluss.</div>
+  </div>
+</section>
 </main></div>
 
 <script>
@@ -164,6 +203,27 @@ document.getElementById('draw').onclick=()=>{hEl.hidden=true;
  cur=stack.pop();kEl.innerHTML=`<small>Karte ${K.length-stack.length} von ${K.length}</small>„${cur[0]}“`;};
 document.getElementById('help').onclick=()=>{if(!cur)return;hEl.textContent=cur[1];hEl.hidden=!hEl.hidden};
 document.getElementById('mix').onclick=mix;
+
+const F=[
+ ['Und, war es sehr voll?','Ja, es war sehr voll. · Nein, es ging.'],
+ ['Was hat dein Sohn am liebsten gemacht?','Am liebsten ist er … gefahren. · Am liebsten hat er …'],
+ ['Wie seid ihr hingekommen?','Wir sind mit dem … gefahren.'],
+ ['Was habt ihr gegessen?','Wir haben … gegessen. Es war lecker.'],
+ ['Hat es geregnet?','Zum Glück nicht. · Ja, leider. Dann sind wir …'],
+ ['Habt ihr etwas gekauft?','Ja, ich habe … gekauft. · Nein, es war zu teuer.'],
+ ['Ich habe gehört, der Zug hatte Verspätung?','Ja, wir haben … Minuten gewartet.'],
+ ['Wann seid ihr nach Hause gekommen?','Wir sind um … Uhr nach Hause gekommen.'],
+ ['Würdest du noch einmal hingehen?','Ja, nächstes Jahr gehen wir wieder hin, weil …']
+];
+let stack2=[],cur2=null;
+const k2=document.getElementById('karte2'),h2=document.getElementById('helpText2');
+const mix2=()=>{stack2=F.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);cur2=null;k2.innerHTML="<small>Neu gemischt</small>Los geht's!";h2.hidden=true};
+mix2();
+document.getElementById('draw2').onclick=()=>{h2.hidden=true;
+ if(!stack2.length){cur2=null;k2.innerHTML='<small>Alle Fragen gezogen</small>Super erzählt!';return}
+ cur2=stack2.pop();k2.innerHTML=`<small>Frage ${F.length-stack2.length} von ${F.length}</small>„${cur2[0]}“`;};
+document.getElementById('help2').onclick=()=>{if(!cur2)return;h2.textContent=cur2[1];h2.hidden=!h2.hidden};
+document.getElementById('mix2').onclick=mix2;
 </script>
 <script src="../../assets/navi.js" defer></script>
 </body></html>
