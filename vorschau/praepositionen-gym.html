@@ -32,16 +32,26 @@
 .paar figcaption{display:flex;flex-direction:column;gap:.25rem;font-size:1.15rem}
 .paar figcaption .bp-frage{color:var(--tinte-weich);font-size:1rem}
 .paar figcaption .kchip{align-self:flex-start}
+.bedeutung{background:var(--sand);border-radius:var(--radius);padding:.4rem 1rem .6rem;margin:.6rem 0}
+.bedeutung ul{margin:.3rem 0;padding-left:1.2rem}
+.warnung{background:var(--rose);border-left:5px solid var(--rose-tief);border-radius:6px;padding:.6rem .9rem;margin:.8rem 0}
+.spick{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.5rem .9rem;margin:.5rem 0}
+.spick summary{cursor:pointer;font-weight:700}
+table.artikel{border-collapse:collapse;margin:.6rem 0;font-size:1.05rem}
+table.artikel th,table.artikel td{padding:.35rem .8rem;border-bottom:1px solid var(--linie);text-align:left}
+table.artikel thead th,table.artikel tbody th{background:transparent} table.artikel tbody td{background:var(--karte)} table.artikel tbody td.dat{background:var(--rose)} table.artikel tbody td.akk{background:var(--himmel)}
+table.artikel thead th.dat{color:var(--rose-tief)} table.artikel thead th.akk{color:var(--himmel-tief)}
 .legende{display:flex;gap:1.2rem;flex-wrap:wrap;color:var(--tinte-weich);font-size:.95rem}
 .legende svg{width:28px;height:20px;vertical-align:middle}
 @media(max-width:700px){.paar{grid-template-columns:1fr}}
+@media(max-width:480px){table.artikel{font-size:.85rem} table.artikel th,table.artikel td{padding:.3rem .35rem}}
 </style>
 </head>
 <body data-page="module" data-bereich="training" data-root="../">
 <header class="hero bereich-kopf"><div class="innen">
   <a class="zurueck" href="../training/grammatik-gym.html">← Grammatik-Gym</a>
   <h1><em>Vorschau:</em> Präpositionen-Gym</h1>
-  <p class="anleitung">Architektur und drei Bildpaare zur gemeinsamen Abnahme durch Regina und Leo (Stand 16.12.2026). Noch keine Übungen.</p>
+  <p class="anleitung">Architektur und alle neun Bildpaare der Wechselpräpositionen (Stand 18.12.2026, mit Leos Ergänzungen). Noch keine Übungen.</p>
 </div></header>
 <main class="innen modul">
 
@@ -53,73 +63,173 @@
 <ol>
 <li>Örtliche Beziehungen anhand von Bildern <span class="format">– Bildpaare wie unten, dann Bild antippen: „Wo ist die Kiste? Unter dem Tisch.“</span></li>
 </ol>
-<p class="gruppe">Feste Kasus</p>
+<p class="gruppe">Feste Kasus – jede Präposition erst mit Bedeutung, dann üben</p>
 <ol start="2">
-<li>Fester Dativ: bei, zu, aus, von, nach, gegenüber <span class="format">– erst Präposition wählen, dann Artikel im Dativ tippen</span></li>
-<li>Fester Akkusativ: durch, um, gegen <span class="format">– gleiches Format</span></li>
+<li>Fester Dativ: bei, zu, aus, von, nach, gegenüber <span class="format">– zuerst Bedeutungskarten (siehe unten), dann Präposition wählen, dann Artikel tippen. <strong>Verschmelzungen gleich hier:</strong> zum, zur, beim, vom</span></li>
+<li>Fester Akkusativ: durch, um, gegen <span class="format">– gleiches Format, Bedeutung mit Bild: durch den Park · um den Tisch herum · gegen die Wand</span></li>
 </ol>
+<div class="bedeutung">
+  <p class="gruppe" style="margin-top:.3rem">Bedeutungskarten Station 2 (Beispiel)</p>
+  <ul>
+    <li><span class="praep">bei</span> – Ich bin <span class="ng ng--dat">beim Arzt</span>. <span class="format">(Ort bei einer Person, Firma)</span></li>
+    <li><span class="praep">zu</span> – Ich gehe <span class="ng ng--dat">zum Arzt</span>. <span class="format">(Ziel: Person, Firma – trotz „Wohin?“ Dativ, weil „zu“ immer Dativ ist)</span></li>
+    <li><span class="praep">von</span> – Ich komme <span class="ng ng--dat">vom Arzt</span>. <span class="format">(Herkunft: Person, Firma)</span></li>
+    <li><span class="praep">aus</span> – Ich komme <span class="ng ng--dat">aus der Arztpraxis</span>. <span class="format">(aus einem Raum, Gebäude, Land heraus)</span></li>
+    <li><span class="praep">nach</span> – Ich fahre <strong>nach</strong> Berlin · <strong>nach</strong> Hause. <span class="format">(Städte, Länder ohne Artikel)</span></li>
+    <li><span class="praep">gegenüber</span> – Der Kiosk ist <span class="ng ng--dat">gegenüber dem Büro</span>.</li>
+  </ul>
+</div>
+<div class="warnung"><strong>Achtung, vor Station 4:</strong> Wo? → Dativ und Wohin? → Akkusativ gilt <strong>nur für die neun Wechselpräpositionen</strong>, wenn sie einen Ort zeigen. Für bei, zu, aus, von, nach gilt es nicht.</div>
 <p class="gruppe">Wechselpräpositionen</p>
 <ol start="4">
-<li>Wo? – nur Dativ <span class="format">– Bild zeigt den Ort, Artikel tippen</span></li>
-<li>Wohin? – nur Akkusativ <span class="format">– Bild mit Pfeil, Artikel tippen</span></li>
+<li>Wo? – nur Dativ <span class="format">– Bild zeigt den Ort, Artikel tippen. Verschmelzungen: im, am</span></li>
+<li>Wohin? – nur Akkusativ <span class="format">– Bild mit Pfeil, Artikel tippen. Verschmelzungen: ins, ans, aufs</span></li>
 <li>Wo oder wohin? <span class="format">– zuerst nur die Frage wählen (Wo?/Wohin?), danach den Artikel</span></li>
 </ol>
+<p class="format">Verben sind in diesen Stationen vorgegeben (stehen/stellen, hängen/hängen). Positionsverben sind nicht das Lernziel.</p>
 <p class="gruppe">Woher und Dreiergruppen</p>
 <ol start="7">
 <li>Woher? – aus oder von?</li>
-<li>Dreiergruppen einschleifen: zum Arzt · beim Arzt · vom Arzt … mit allen Verschmelzungen <span class="format">– Merksatz: „zu“ ist immer Dativ, auch bei Wohin?</span></li>
+<li>Dreiergruppen einschleifen: zum Arzt · beim Arzt · vom Arzt … <span class="format">– systematische Wiederholung aller Verschmelzungen aus Station 2, 4 und 5</span></li>
 </ol>
 <p class="gruppe">Gemischt</p>
 <ol start="9">
 <li>Die passende Präposition finden <span class="format">– nur wählen, Kasus vorgegeben</span></li>
 <li>Präposition und Kasus selbst bestimmen <span class="format">– Etüde: Wortgruppe tippen, gezielte Fallen</span></li>
 </ol>
+<p><strong>Artikel-Spickzettel</strong> in jeder Station oben aufklappbar, mit bestimmten und unbestimmten Artikeln – so wie hier:</p>
+<details class="spick"><summary>Artikel-Spickzettel</summary>
+<table class="artikel"><thead><tr><th></th><th>Nominativ</th><th class="dat">Dativ</th><th class="akk">Akkusativ</th></tr></thead><tbody>
+<tr><th>maskulin</th><td>der · ein</td><td class="dat">dem · einem</td><td class="akk">den · einen</td></tr>
+<tr><th>feminin</th><td>die · eine</td><td class="dat">der · einer</td><td class="akk">die · eine</td></tr>
+<tr><th>neutral</th><td>das · ein</td><td class="dat">dem · einem</td><td class="akk">das · ein</td></tr>
+<tr><th>Plural</th><td>die · –</td><td class="dat">den · – <small>(+ n: den Kisten)</small></td><td class="akk">die · –</td></tr>
+</tbody></table></details>
 <p><strong>Getrennte Schwierigkeiten:</strong> Jede Station hat höchstens zwei Teile: a) Präposition oder Frage wählen, b) Artikel bilden. Erst in Station 10 kommt beides zusammen.</p>
+<p><strong>„in“:</strong> bleibt wie gezeichnet (Regina, 18.12.).</p>
 <p><strong>Farben</strong> wie im ganzen Lehrwerk: <span class="kchip kchip--dat">Dativ</span> rosé, <span class="kchip kchip--akk">Akkusativ</span> blau. Bilder: Ort ohne Pfeil, Ziel mit blauem Pfeil und gestricheltem Zielfeld. Die Farbe steht nie allein, immer mit Wort.</p>
 <p><strong>Wortschatz</strong> aus KONTOR: Tisch, Schrank, Regal, Kiste, Ordner, Drucker, Lager, Büro, Kantine, Empfang. Bilder ohne Text, alle Sätze stehen im HTML.</p>
 <p><strong>Aufbewahrt für später:</strong> <a href="praep-bevor-vor.html">Vorschau „Präposition oder Satz – bevor → vor“</a>.</p>
 </details>
 
-<h2>Drei Bildpaare</h2>
+<h2>Die neun Bildpaare</h2>
 <p class="legende"><span><svg viewBox="0 0 28 20"><rect x="4" y="3" width="20" height="14" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2" opacity=".35"/></svg> blass = Startplatz</span><span><svg viewBox="0 0 28 20"><rect x="4" y="3" width="20" height="14" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="4 3"/></svg> gestrichelt = Ziel</span></p>
 
-<section class="bildpaar" id="paar-unter">
-  <h3><span class="praep">unter</span></h3>
+<section class="bildpaar" id="paar-an">
+  <h3><span class="praep">an</span></h3>
   <div class="paar">
-    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht unter einem Tisch." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="pfeil-86838" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Ein Zettel hängt an einer Pinnwand." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-72279" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
 <line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
-<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g><rect x="158" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="180.0" y1="136" x2="180.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Unter</span> <span class="ng ng--dat">dem Tisch</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
-    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht neben dem Tisch, ein Pfeil zeigt unter den Tisch." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="pfeil-65103" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<rect x="150" y="40" width="100" height="75" rx="3" fill="#D9B68C" stroke="#5C5650" stroke-width="2"/><line x1="163" y1="115" x2="163" y2="170" stroke="#5C5650" stroke-width="4"/><line x1="237" y1="115" x2="237" y2="170" stroke="#5C5650" stroke-width="4"/><line x1="150" y1="170" x2="176" y2="170" stroke="#5C5650" stroke-width="4"/><line x1="224" y1="170" x2="250" y2="170" stroke="#5C5650" stroke-width="4"/><g><rect x="187" y="60" width="26" height="32" fill="#FFF7C2" stroke="#8A7A2A" stroke-width="2"/><line x1="192" y1="72" x2="208" y2="72" stroke="#8A7A2A"/><line x1="192" y1="79" x2="208" y2="79" stroke="#8A7A2A"/><circle cx="200" cy="64" r="3" fill="#5C5650"/></g></svg><figcaption><span class="bp-frage">Wo hängt der Zettel?</span><span class="antwort"><span class="praep">An</span> <span class="ng ng--dat">der Pinnwand</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Ein Zettel ist links neben der Pinnwand, ein Pfeil zeigt an die Pinnwand." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-13629" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
 <line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
-<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g opacity="0.35"><rect x="20" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="42.0" y1="136" x2="42.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="158" y="136" width="44" height="34" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M66,153 L150,153" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-65103)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Unter</span> <span class="ng ng--akk">den Tisch</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+<rect x="150" y="40" width="100" height="75" rx="3" fill="#D9B68C" stroke="#5C5650" stroke-width="2"/><line x1="163" y1="115" x2="163" y2="170" stroke="#5C5650" stroke-width="4"/><line x1="237" y1="115" x2="237" y2="170" stroke="#5C5650" stroke-width="4"/><line x1="150" y1="170" x2="176" y2="170" stroke="#5C5650" stroke-width="4"/><line x1="224" y1="170" x2="250" y2="170" stroke="#5C5650" stroke-width="4"/><g opacity="0.35"><rect x="40" y="60" width="26" height="32" fill="#FFF7C2" stroke="#8A7A2A" stroke-width="2"/><line x1="45" y1="72" x2="61" y2="72" stroke="#8A7A2A"/><line x1="45" y1="79" x2="61" y2="79" stroke="#8A7A2A"/><circle cx="53" cy="64" r="3" fill="#5C5650"/></g><rect x="187" y="60" width="26" height="32" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M70,76 L180,76" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-13629)"/></svg><figcaption><span class="bp-frage">Wohin hängt Finn den Zettel?</span><span class="antwort"><span class="praep">An</span> <span class="ng ng--akk">die Pinnwand</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
   </div>
 </section>
-<section class="bildpaar" id="paar-zwischen">
-  <h3><span class="praep">zwischen</span></h3>
+<section class="bildpaar" id="paar-auf">
+  <h3><span class="praep">auf</span></h3>
   <div class="paar">
-    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht zwischen zwei Schränken." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="pfeil-93421" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht auf einem Tisch." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-84285" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
 <line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
-<rect x="40" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="40" y1="103" x2="110" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="40" y1="136" x2="110" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="68" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="151" width="14" height="4" rx="2" fill="#5C5650"/><rect x="210" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="210" y1="103" x2="280" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="210" y1="136" x2="280" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="238" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="151" width="14" height="4" rx="2" fill="#5C5650"/><g><rect x="138" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="160.0" y1="136" x2="160.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Zwischen</span> <span class="ng ng--dat">den Schränken</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
-    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste schwebt über der Lücke zwischen zwei Schränken, ein Pfeil zeigt nach unten in die Lücke." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="pfeil-7039" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g><rect x="158" y="61" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="180.0" y1="61" x2="180.0" y2="95" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Auf</span> <span class="ng ng--dat">dem Tisch</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht neben dem Tisch auf dem Boden, ein Pfeil zeigt auf den Tisch." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-90409" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
 <line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
-<rect x="40" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="40" y1="103" x2="110" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="40" y1="136" x2="110" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="68" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="151" width="14" height="4" rx="2" fill="#5C5650"/><rect x="210" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="210" y1="103" x2="280" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="210" y1="136" x2="280" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="238" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="151" width="14" height="4" rx="2" fill="#5C5650"/><g opacity="0.35"><rect x="138" y="18" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="160.0" y1="18" x2="160.0" y2="52" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="138" y="136" width="44" height="34" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M160,56 L160,128" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-7039)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Zwischen</span> <span class="ng ng--akk">die Schränke</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g opacity="0.35"><rect x="20" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="42.0" y1="136" x2="42.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="158" y="61" width="44" height="34" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M64,140 C105,140 118,78 150,78" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-90409)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Auf</span> <span class="ng ng--akk">den Tisch</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+  </div>
+</section>
+<section class="bildpaar" id="paar-hinter">
+  <h3><span class="praep">hinter</span></h3>
+  <div class="paar">
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht hinter einem Drucker und ist teilweise verdeckt." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-49946" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<polygon points="10,146 310,146 310,192 10,192" fill="#EFEBE4"/><line x1="10" y1="146" x2="310" y2="146" stroke="#B7AFA4" stroke-width="1.5"/>
+<g><rect x="176" y="84" width="56" height="66" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="204.0" y1="84" x2="204.0" y2="150" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><polygon points="135,118 141,106 199,106 205,118" fill="#F2F0EC" stroke="#5C5650" stroke-width="2"/><rect x="120" y="118" width="100" height="54" rx="3" fill="#E4E1DC" stroke="#5C5650" stroke-width="2"/><rect x="140" y="148" width="60" height="7" rx="2" fill="#5C5650"/><rect x="200" y="126" width="12" height="8" rx="1" fill="#B7AFA4"/></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Hinter</span> <span class="ng ng--dat">dem Drucker</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht vorne links, ein Pfeil führt über den Drucker nach hinten." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-93231" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<polygon points="10,146 310,146 310,192 10,192" fill="#EFEBE4"/><line x1="10" y1="146" x2="310" y2="146" stroke="#B7AFA4" stroke-width="1.5"/>
+<rect x="176" y="84" width="56" height="66" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><polygon points="135,118 141,106 199,106 205,118" fill="#F2F0EC" stroke="#5C5650" stroke-width="2"/><rect x="120" y="118" width="100" height="54" rx="3" fill="#E4E1DC" stroke="#5C5650" stroke-width="2"/><rect x="140" y="148" width="60" height="7" rx="2" fill="#5C5650"/><rect x="200" y="126" width="12" height="8" rx="1" fill="#B7AFA4"/><g opacity="0.35"><rect x="20" y="140" width="48" height="46" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="44.0" y1="140" x2="44.0" y2="186" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><path d="M44,136 C55,30 200,25 204,76" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-93231)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Hinter</span> <span class="ng ng--akk">den Drucker</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
   </div>
 </section>
 <section class="bildpaar" id="paar-in">
   <h3><span class="praep">in</span></h3>
   <div class="paar">
     <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Ein Ordner steht in einer offenen Kiste." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="pfeil-14300" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<defs><marker id="pfeil-6574" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
 <line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
 <polygon points="105,138 122,124 252,124 235,138" fill="#F3E4C4" stroke="#8A6A32" stroke-width="2"/><g><rect x="157" y="104" width="26" height="60" rx="2" fill="#C9BCD8" stroke="#574269" stroke-width="2"/><rect x="162" y="114" width="16" height="12" fill="#fff" stroke="#574269"/><circle cx="170" cy="148" r="4" fill="#fff" stroke="#574269"/></g><rect x="105" y="138" width="130" height="32" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><polygon points="235,138 252,124 252,156 235,170" fill="#DDC290" stroke="#8A6A32" stroke-width="2"/></svg><figcaption><span class="bp-frage">Wo steht der Ordner?</span><span class="antwort"><span class="praep">In</span> <span class="ng ng--dat">der Kiste</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
     <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Ein Ordner ist über einer offenen Kiste, ein Pfeil zeigt in die Kiste." xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="pfeil-821" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<defs><marker id="pfeil-77233" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
 <line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
-<polygon points="105,138 122,124 252,124 235,138" fill="#F3E4C4" stroke="#8A6A32" stroke-width="2"/><g opacity="0.35"><rect x="157" y="6" width="26" height="60" rx="2" fill="#C9BCD8" stroke="#574269" stroke-width="2"/><rect x="162" y="16" width="16" height="12" fill="#fff" stroke="#574269"/><circle cx="170" cy="50" r="4" fill="#fff" stroke="#574269"/></g><rect x="157" y="104" width="26" height="60" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><rect x="105" y="138" width="130" height="32" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><polygon points="235,138 252,124 252,156 235,170" fill="#DDC290" stroke="#8A6A32" stroke-width="2"/><path d="M170,70 L170,98" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-821)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn den Ordner?</span><span class="antwort"><span class="praep">In</span> <span class="ng ng--akk">die Kiste</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+<polygon points="105,138 122,124 252,124 235,138" fill="#F3E4C4" stroke="#8A6A32" stroke-width="2"/><g opacity="0.35"><rect x="157" y="6" width="26" height="60" rx="2" fill="#C9BCD8" stroke="#574269" stroke-width="2"/><rect x="162" y="16" width="16" height="12" fill="#fff" stroke="#574269"/><circle cx="170" cy="50" r="4" fill="#fff" stroke="#574269"/></g><rect x="157" y="104" width="26" height="60" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><rect x="105" y="138" width="130" height="32" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><polygon points="235,138 252,124 252,156 235,170" fill="#DDC290" stroke="#8A6A32" stroke-width="2"/><path d="M170,70 L170,98" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-77233)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn den Ordner?</span><span class="antwort"><span class="praep">In</span> <span class="ng ng--akk">die Kiste</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+  </div>
+</section>
+<section class="bildpaar" id="paar-neben">
+  <h3><span class="praep">neben</span></h3>
+  <div class="paar">
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht neben einem Schrank." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-16197" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
+<rect x="110" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="110" y1="103" x2="180" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="110" y1="136" x2="180" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="138" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="138" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="138" y="151" width="14" height="4" rx="2" fill="#5C5650"/><g><rect x="186" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="208.0" y1="136" x2="208.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Neben</span> <span class="ng ng--dat">dem Schrank</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste schwebt oben, ein Pfeil zeigt auf den Platz neben dem Schrank." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-83061" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
+<rect x="110" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="110" y1="103" x2="180" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="110" y1="136" x2="180" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="138" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="138" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="138" y="151" width="14" height="4" rx="2" fill="#5C5650"/><g opacity="0.35"><rect x="186" y="18" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="208.0" y1="18" x2="208.0" y2="52" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="186" y="136" width="44" height="34" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M208,56 L208,128" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-83061)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Neben</span> <span class="ng ng--akk">den Schrank</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+  </div>
+</section>
+<section class="bildpaar" id="paar-ueber">
+  <h3><span class="praep">über</span></h3>
+  <div class="paar">
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Lampe hängt über einem Tisch." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-85299" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/><line x1="10" y1="10" x2="310" y2="10" stroke="#5C5650" stroke-width="2"/>
+<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g><line x1="180" y1="10" x2="180" y2="38" stroke="#5C5650" stroke-width="2"/><polygon points="158,58 170,38 190,38 202,58" fill="#E2B866" stroke="#8A6A32" stroke-width="2"/><circle cx="180" cy="62" r="4" fill="#F6E7B0" stroke="#8A6A32"/></g></svg><figcaption><span class="bp-frage">Wo hängt die Lampe?</span><span class="antwort"><span class="praep">Über</span> <span class="ng ng--dat">dem Tisch</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Lampe ist links, ein Pfeil zeigt auf den Platz über dem Tisch." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-90374" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/><line x1="10" y1="10" x2="310" y2="10" stroke="#5C5650" stroke-width="2"/>
+<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g opacity="0.35"><polygon points="28,58 40,38 60,38 72,58" fill="#E2B866" stroke="#8A6A32" stroke-width="2"/><circle cx="50" cy="62" r="4" fill="#F6E7B0" stroke="#8A6A32"/></g><polygon points="158,58 170,38 190,38 202,58" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M78,50 L150,50" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-90374)"/></svg><figcaption><span class="bp-frage">Wohin hängt Finn die Lampe?</span><span class="antwort"><span class="praep">Über</span> <span class="ng ng--akk">den Tisch</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+  </div>
+</section>
+<section class="bildpaar" id="paar-unter">
+  <h3><span class="praep">unter</span></h3>
+  <div class="paar">
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht unter einem Tisch." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-29359" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
+<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g><rect x="158" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="180.0" y1="136" x2="180.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Unter</span> <span class="ng ng--dat">dem Tisch</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht neben dem Tisch, ein Pfeil zeigt unter den Tisch." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-96458" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
+<rect x="100" y="95" width="160" height="10" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="108" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><rect x="244" y="105" width="8" height="65" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><g opacity="0.35"><rect x="20" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="42.0" y1="136" x2="42.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="158" y="136" width="44" height="34" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M66,153 L150,153" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-96458)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Unter</span> <span class="ng ng--akk">den Tisch</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+  </div>
+</section>
+<section class="bildpaar" id="paar-vor">
+  <h3><span class="praep">vor</span></h3>
+  <div class="paar">
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht vor einem Drucker und verdeckt ihn teilweise." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-15375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<polygon points="10,146 310,146 310,192 10,192" fill="#EFEBE4"/><line x1="10" y1="146" x2="310" y2="146" stroke="#B7AFA4" stroke-width="1.5"/>
+<polygon points="135,118 141,106 199,106 205,118" fill="#F2F0EC" stroke="#5C5650" stroke-width="2"/><rect x="120" y="118" width="100" height="54" rx="3" fill="#E4E1DC" stroke="#5C5650" stroke-width="2"/><rect x="140" y="148" width="60" height="7" rx="2" fill="#5C5650"/><rect x="200" y="126" width="12" height="8" rx="1" fill="#B7AFA4"/><g><rect x="100" y="140" width="48" height="46" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="124.0" y1="140" x2="124.0" y2="186" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Vor</span> <span class="ng ng--dat">dem Drucker</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste schwebt oben, ein Pfeil zeigt auf den Platz vor dem Drucker." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-32122" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<polygon points="10,146 310,146 310,192 10,192" fill="#EFEBE4"/><line x1="10" y1="146" x2="310" y2="146" stroke="#B7AFA4" stroke-width="1.5"/>
+<polygon points="135,118 141,106 199,106 205,118" fill="#F2F0EC" stroke="#5C5650" stroke-width="2"/><rect x="120" y="118" width="100" height="54" rx="3" fill="#E4E1DC" stroke="#5C5650" stroke-width="2"/><rect x="140" y="148" width="60" height="7" rx="2" fill="#5C5650"/><rect x="200" y="126" width="12" height="8" rx="1" fill="#B7AFA4"/><g opacity="0.35"><rect x="100" y="8" width="48" height="46" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="124.0" y1="8" x2="124.0" y2="54" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="100" y="140" width="48" height="46" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M124,58 L124,132" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-32122)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Vor</span> <span class="ng ng--akk">den Drucker</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
+  </div>
+</section>
+<section class="bildpaar" id="paar-zwischen">
+  <h3><span class="praep">zwischen</span></h3>
+  <div class="paar">
+    <figure class="ort"><div class="frage-marke">Wo?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste steht zwischen zwei Schränken." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-94775" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
+<rect x="40" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="40" y1="103" x2="110" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="40" y1="136" x2="110" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="68" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="151" width="14" height="4" rx="2" fill="#5C5650"/><rect x="210" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="210" y1="103" x2="280" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="210" y1="136" x2="280" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="238" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="151" width="14" height="4" rx="2" fill="#5C5650"/><g><rect x="138" y="136" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="160.0" y1="136" x2="160.0" y2="170" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g></svg><figcaption><span class="bp-frage">Wo steht die Kiste?</span><span class="antwort"><span class="praep">Zwischen</span> <span class="ng ng--dat">den Schränken</span>.</span><span class="kchip kchip--dat">Dativ</span></figcaption></figure>
+    <figure class="ziel"><div class="frage-marke frage-marke--wohin">Wohin?</div><svg viewBox="0 0 320 200" role="img" aria-label="Eine Kiste schwebt über der Lücke zwischen zwei Schränken, ein Pfeil zeigt nach unten in die Lücke." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="pfeil-25375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#31536F"/></marker></defs>
+<line x1="10" y1="170" x2="310" y2="170" stroke="#5C5650" stroke-width="2"/>
+<rect x="40" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="40" y1="103" x2="110" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="40" y1="136" x2="110" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="68" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="68" y="151" width="14" height="4" rx="2" fill="#5C5650"/><rect x="210" y="70" width="70" height="100" rx="2" fill="#D9D4CC" stroke="#5C5650" stroke-width="2"/><line x1="210" y1="103" x2="280" y2="103" stroke="#5C5650" stroke-width="1.5"/><line x1="210" y1="136" x2="280" y2="136" stroke="#5C5650" stroke-width="1.5"/><rect x="238" y="85" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="118" width="14" height="4" rx="2" fill="#5C5650"/><rect x="238" y="151" width="14" height="4" rx="2" fill="#5C5650"/><g opacity="0.35"><rect x="138" y="18" width="44" height="34" rx="2" fill="#E9D3A6" stroke="#8A6A32" stroke-width="2"/><line x1="160.0" y1="18" x2="160.0" y2="52" stroke="#8A6A32" stroke-width="1.5" opacity=".6"/></g><rect x="138" y="136" width="44" height="34" rx="2" fill="none" stroke="#31536F" stroke-width="2" stroke-dasharray="5 4"/><path d="M160,56 L160,128" fill="none" stroke="#31536F" stroke-width="3" marker-end="url(#pfeil-25375)"/></svg><figcaption><span class="bp-frage">Wohin stellt Finn die Kiste?</span><span class="antwort"><span class="praep">Zwischen</span> <span class="ng ng--akk">die Schränke</span>.</span><span class="kchip kchip--akk">Akkusativ</span></figcaption></figure>
   </div>
 </section>
 </main>
