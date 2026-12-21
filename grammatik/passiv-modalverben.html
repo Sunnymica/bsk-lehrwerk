@@ -79,6 +79,7 @@
       <h3>Wozu brauche ich das?</h3>
       <p>Für Regeln, Aufgaben und Vorschriften: Was muss gemacht werden? Was darf nicht passieren? Wer es macht, ist oft nicht wichtig, oder es gilt für alle.</p>
       <p class="satzbau">Vor der Arbeit <span class="verb">muss</span> der Strom <span class="verb">abgeschaltet werden</span>. → Das gilt für jeden. Auch für Herrn Bayer.</p>
+      <p class="small">Und in echt? An elektrischen Anlagen arbeiten nur Elektrofachkräfte. Sie halten sich an feste Sicherheitsregeln: freischalten, gegen Wiedereinschalten sichern, prüfen, dass kein Strom mehr da ist, und einige mehr.</p>
     </div>
   </section>
 
@@ -152,7 +153,7 @@
     <p class="lueckentext">
       1. Die Lampe <input class="luecke" id="mo1" size="8" autocomplete="off" aria-label="Lücke 1"> (können) auch morgen repariert werden.<br><br>
       2. Die Leitern <input class="luecke" id="mo2" size="8" autocomplete="off" aria-label="Lücke 2"> (sollen) jeden Montag kontrolliert werden.<br><br>
-      3. Der Sicherungskasten <input class="luecke" id="mo3" size="8" autocomplete="off" aria-label="Lücke 3"> (dürfen) nur von Herrn Bayer geöffnet werden.<br><br>
+      3. Der Sicherungskasten <input class="luecke" id="mo3" size="8" autocomplete="off" aria-label="Lücke 3"> (dürfen) nur vom Elektriker geöffnet werden.<br><br>
       4. Die Werkzeuge <input class="luecke" id="mo4" size="8" autocomplete="off" aria-label="Lücke 4"> (können) im Keller abgeholt werden.<br><br>
       5. Das Schild <input class="luecke" id="mo5" size="8" autocomplete="off" aria-label="Lücke 5"> (sollen) an den Sicherungskasten gehängt werden.<br><br>
       6. Die Notausgänge <input class="luecke" id="mo6" size="8" autocomplete="off" aria-label="Lücke 6"> (dürfen) nicht zugestellt werden.<br><br>
@@ -180,6 +181,18 @@
     <p class="stand-hinweis">etwa 25 Minuten · verboten oder nicht nötig, Schilder im Betrieb</p>
     <p>Mit „nicht“ wird es gefährlich. Ein kleines Wort, ein großer Unterschied, besonders in einer Sicherheitsunterweisung.</p>
 
+    <div class="regel">
+      <h3>Ein Satz, vier Bedeutungen</h3>
+      <table>
+        <thead><tr><th>Satz</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td class="satzbau">Die Tür <span class="verb">muss</span> <span class="verb">geschlossen werden</span>.</td><td>Pflicht</td></tr>
+          <tr><td class="satzbau">Die Tür <span class="verb">darf</span> <span class="verb">geschlossen werden</span>.</td><td>Erlaubnis</td></tr>
+          <tr><td class="satzbau">Die Tür <span class="verb">darf</span> <strong>nicht</strong> <span class="verb">geschlossen werden</span>.</td><td><strong>Verbot</strong></td></tr>
+          <tr><td class="satzbau">Die Tür <span class="verb">muss</span> <strong>nicht</strong> <span class="verb">geschlossen werden</span>.</td><td><strong>keine Pflicht</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="merker">
       <span class="marke-merker">Achtung, Verwechslungsgefahr</span>
       <p class="satzbau">Die Sicherung <span class="verb">darf</span> <strong>nicht</strong> <span class="verb">eingeschaltet werden</span>. → <strong>Verboten.</strong> Sonst wird es für Herrn Bayer gefährlich.</p>
@@ -194,8 +207,16 @@
     <p>Samira geht mit Finn durch die Firma und erklärt ihm die Schilder. Finn soll jedes Schild in einem ganzen Satz erklären.</p>
     <div class="merker">
       <span class="marke-merker">Manchmal ohne Subjekt</span>
-      <p class="satzbau">Hier <span class="verb">darf</span> nicht <span class="verb">geraucht werden</span>.</p>
-      <p>Bei „rauchen“, „essen“ oder „parken“ gibt es oft kein Subjekt. Dann steht ein anderes Wort auf Position 1, zum Beispiel „Hier“.</p>
+      <table>
+        <thead><tr><th>Aktiv mit „man“</th><th>Passiv</th></tr></thead>
+        <tbody>
+          <tr><td class="satzbau">Man <span class="verb">darf</span> hier nicht <span class="verb">rauchen</span>.</td><td class="satzbau">Hier <span class="verb">darf</span> nicht <span class="verb">geraucht werden</span>.</td></tr>
+          <tr><td class="satzbau">Man <span class="verb">darf</span> hier nicht <span class="verb">parken</span>.</td><td class="satzbau">Hier <span class="verb">darf</span> nicht <span class="verb">geparkt werden</span>.</td></tr>
+          <tr><td class="satzbau">Man <span class="verb">muss</span> hier leise <span class="verb">sprechen</span>.</td><td class="satzbau">Hier <span class="verb">muss</span> leise <span class="verb">gesprochen werden</span>.</td></tr>
+        </tbody>
+      </table>
+      <p>Bei „rauchen“, „parken“ oder „sprechen“ gibt es im Passiv kein Subjekt. Sie suchen es vergeblich – und das ist richtig so. Auf Position 1 steht dann ein anderes Wort, zum Beispiel „Hier“.</p>
+      <p><strong>Merke:</strong> Gibt es kein Subjekt, steht das Modalverb in der 3. Person Singular: darf, muss, kann, soll.</p>
     </div>
     <div class="auftrag"><span class="auftrag-marke">Reihum · 10 Minuten</span><p>Was bedeutet das Schild? Sagen Sie es laut als Passiv mit Modalverb. Dann decken Sie die Lösung auf.</p></div>
     <div id="sprechen-schilder"></div>
@@ -232,7 +253,7 @@
 
 <footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
 
-<script src="../assets/lehrwerk.js?v=20261221b"></script>
+<script src="../assets/lehrwerk.js?v=20261221c"></script>
 <script>
 Lehrwerk.modul('passiv-modalverben');
 Lehrwerk.reiter();
@@ -246,19 +267,22 @@ Lehrwerk.szene('dialog-lampe', [
   { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Mei, Bua, i hab scho Lampen g’schraubt, da warst du no gar ned auf der Welt.<br><em class="small">(Mensch, Junge, ich habe schon Lampen geschraubt, da warst du noch gar nicht auf der Welt.)</em>', b: true },
   { wer: 'haddad', name: 'Samira', text: 'Herr Bayer, das hat nichts mit Erfahrung zu tun. Die Regel gilt für alle. Zuerst muss der Strom abgeschaltet werden.' },
   { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Ja, ja. Und dann?', b: true },
-  { wer: 'haddad', name: 'Samira', text: 'Dann darf die Sicherung nicht wieder eingeschaltet werden. Ein Schild „Nicht einschalten!“ kann an den Sicherungskasten gehängt werden.' },
+  { wer: 'haddad', name: 'Samira', text: 'Dann muss die Sicherung gegen Wiedereinschalten gesichert werden. Zum Beispiel mit einem Schild am Sicherungskasten: „Nicht einschalten!“' },
   { wer: 'heike', initial: 'H', name: 'Heike', text: 'Dat Schild mal ich!<br><em class="small">(Das Schild male ich!)</em>' },
   { wer: 'haddad', name: 'Samira', text: 'Und danach muss geprüft werden, ob wirklich kein Strom mehr da ist.' },
   { wer: 'finn', name: 'Finn', text: 'Und die Leiter? Muss die auch kontrolliert werden?' },
-  { wer: 'haddad', name: 'Samira', text: 'Ja, Finn. Vor jeder Benutzung.' },
-  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Also gut. Strom aus, Schild dran, prüfen, schrauben. Aber eins sag ich euch: Der Kaffee danach muss nicht extra beantragt werden.', b: true },
-  { wer: 'haddad', name: 'Samira', text: 'Nein, Herr Bayer. Der Kaffee darf sofort getrunken werden.' }
+  { wer: 'haddad', name: 'Samira', text: 'Ja, Finn. Vor jeder Benutzung. Und noch eine Frage, Herr Bayer: Wer repariert eigentlich die Lampe?' },
+  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Ja mei … der Elektriker.', b: true },
+  { wer: 'finn', name: 'Finn', text: 'Dann muss der Elektriker angerufen werden.' },
+  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Und der Kaffee? Muss der jetzt auch beantragt werden?', b: true },
+  { wer: 'haddad', name: 'Samira', text: 'Nein, Herr Bayer. Der darf sofort getrunken werden.' }
 ]);
 Lehrwerk.auswahl('quiz-lampe', [
-  { id: 'vl1', text: 'Was ist das Problem?', optionen: ['Herr Bayer repariert die Lampe, aber der Strom ist noch an.', 'Herr Bayer hat keine Leiter.', 'Die Lampe ist ganz neu.'], richtig: ['Herr Bayer repariert die Lampe, aber der Strom ist noch an.'], spalte: true, erklaerung: 'Die Lampe brennt noch. Heike sagt: „Mach erst mal das Licht aus!“' },
-  { id: 'vl2', text: 'Was muss zuerst passieren?', optionen: ['Der Strom muss abgeschaltet werden.', 'Die Lampe muss ausgetauscht werden.', 'Der Kaffee muss gekocht werden.'], richtig: ['Der Strom muss abgeschaltet werden.'], spalte: true, erklaerung: 'Samira: „Zuerst muss der Strom abgeschaltet werden.“' },
-  { id: 'vl3', text: 'Wer malt das Schild „Nicht einschalten!“?', optionen: ['Heike', 'Finn', 'Samira'], richtig: ['Heike'], erklaerung: 'Heike: „Das Schild male ich!“' },
-  { id: 'vl4', text: 'Was darf sofort passieren?', optionen: ['Der Kaffee darf getrunken werden.', 'Die Sicherung darf eingeschaltet werden.', 'Die Leiter darf ohne Kontrolle benutzt werden.'], richtig: ['Der Kaffee darf getrunken werden.'], spalte: true, erklaerung: 'Samira: „Der Kaffee darf sofort getrunken werden.“ Herr Bayer ist zufrieden.' }
+  { id: 'vl1', text: 'Was ist das Problem?', optionen: ['Herr Bayer hat keine Leiter.', 'Die Lampe ist ganz neu.', 'Herr Bayer repariert die Lampe, aber der Strom ist noch an.'], richtig: ['Herr Bayer repariert die Lampe, aber der Strom ist noch an.'], spalte: true, erklaerung: 'Die Lampe brennt noch. Heike sagt: „Mach erst mal das Licht aus!“' },
+  { id: 'vl2', text: 'Was muss zuerst passieren?', optionen: ['Die Lampe muss ausgetauscht werden.', 'Der Strom muss abgeschaltet werden.', 'Der Kaffee muss gekocht werden.'], richtig: ['Der Strom muss abgeschaltet werden.'], spalte: true, erklaerung: 'Samira: „Zuerst muss der Strom abgeschaltet werden.“' },
+  { id: 'vl3', text: 'Wer malt das Schild „Nicht einschalten!“?', optionen: ['Finn', 'Samira', 'Heike'], richtig: ['Heike'], erklaerung: 'Heike: „Das Schild male ich!“' },
+  { id: 'vl4', text: 'Wer repariert die Lampe am Ende?', optionen: ['Herr Bayer', 'der Elektriker', 'Finn'], richtig: ['der Elektriker'], erklaerung: 'Herr Bayer gibt es zu: „Der Elektriker.“ Und Finn sagt: „Dann muss der Elektriker angerufen werden.“' },
+  { id: 'vl5', text: 'Was darf sofort passieren?', optionen: ['Die Sicherung darf eingeschaltet werden.', 'Die Leiter darf ohne Kontrolle benutzt werden.', 'Der Kaffee darf getrunken werden.'], richtig: ['Der Kaffee darf getrunken werden.'], spalte: true, erklaerung: 'Samira: „Der darf sofort getrunken werden.“ Herr Bayer ist zufrieden.' }
 ]);
 Lehrwerk.gruppieren('sortieren-modal', {
   pruefen: 'sortieren-modal-pruefen',
@@ -267,7 +291,7 @@ Lehrwerk.gruppieren('sortieren-modal', {
     { id: 'ohne', titel: 'Passiv ohne Modalverb: wird / werden',
       woerter: ['Die Lampe wird repariert.', 'Der Strom wird abgeschaltet.', 'Das Schild wird gemalt.', 'Die Leitern werden kontrolliert.'] },
     { id: 'mit', titel: 'Passiv mit Modalverb: muss, kann, darf … werden',
-      woerter: ['Die Lampe muss repariert werden.', 'Der Strom muss zuerst abgeschaltet werden.', 'Ein Schild kann an den Sicherungskasten gehängt werden.', 'Der Kaffee darf sofort getrunken werden.'] }
+      woerter: ['Die Lampe muss repariert werden.', 'Der Strom muss zuerst abgeschaltet werden.', 'Der Elektriker muss angerufen werden.', 'Der Kaffee darf sofort getrunken werden.'] }
   ]
 });
 
@@ -306,7 +330,7 @@ const MELDUNGEN = {
 const TIPPS = {
   regel: 'Tipp: Denken Sie ans Perfekt. Dort steht dieselbe Form.',
   ieren: 'Verben auf -ieren bekommen kein „ge-“.',
-  untrennbar: 'Verben mit be-, ver-, er-, zer- oder über- bekommen kein „ge-“.',
+  untrennbar: 'Verben mit be-, ver-, er- oder zer- bekommen kein „ge-“.',
   trennbar: 'Trennbares Verb: „ge-“ steht in der Mitte, wie bei „ab|ge|schaltet“.',
   unregelmaessig: 'Ein unregelmäßiges Verb: Das Partizip II endet auf -en.'
 };
@@ -344,17 +368,17 @@ Lehrwerk.luecken('mo', {
   pruefen: 'mo-pruefen', rueck: 'mo-rueck', tipp: 'mo-tipp', hinweis: 'mo-hinweis', eindeutig: true
 });
 Lehrwerk.auswahl('quiz-welches', [
-  { id: 'qw1', situation: 'Es ist eine Regel: Ohne Helm darf niemand ins Lager.', text: 'Im Lager ___ ein Helm getragen werden.', optionen: ['muss', 'kann', 'darf'], richtig: ['muss'], nochmal: true,
+  { id: 'qw1', situation: 'Es ist eine Regel: Ohne Helm darf niemand ins Lager.', text: 'Im Lager ___ ein Helm getragen werden.', optionen: ['kann', 'darf', 'muss'], richtig: ['muss'], nochmal: true,
     hinweise: { 'kann': 'Dann wäre der Helm nur möglich. Es ist aber eine Regel.', 'darf': 'Dann wäre der Helm nur erlaubt. Es ist aber eine Regel.' }, erklaerung: 'Eine Regel: Es ist nötig. Also „muss“.' },
-  { id: 'qw2', situation: 'Die Lampe ist nicht dringend. Heute oder morgen, beides ist in Ordnung.', text: 'Die Lampe ___ auch morgen repariert werden.', optionen: ['kann', 'muss', 'darf'], richtig: ['kann'], nochmal: true,
-    hinweise: { 'muss': 'Dann müsste es morgen sein. Aber beides ist in Ordnung.', 'darf': 'Niemand verbietet es heute. Es geht um eine Möglichkeit.' }, erklaerung: 'Es ist möglich. Also „kann“.' },
-  { id: 'qw3', situation: 'Frau Melnyk hat gesagt: „Bitte schreiben Sie den Bericht bis Freitag.“', text: 'Der Bericht ___ bis Freitag geschrieben werden.', optionen: ['soll', 'kann', 'darf'], richtig: ['soll'], nochmal: true,
+  { id: 'qw2', situation: 'Die Lampe ist nicht dringend. Heute oder morgen, beides ist in Ordnung.', text: 'Die Lampe ___ auch morgen repariert werden.', optionen: ['muss', 'darf', 'kann'], richtig: ['kann'], geht: ['darf'], nochmal: true,
+    hinweise: { 'muss': 'Dann müsste es morgen sein. Aber beides ist in Ordnung.', 'darf': 'Geht auch: Es ist erlaubt, die Lampe morgen zu reparieren. Am häufigsten sagt man hier aber „kann“.' }, erklaerung: 'Es ist möglich. Also „kann“. „darf“ geht auch.' },
+  { id: 'qw3', situation: 'Frau Melnyk hat gesagt: „Bitte schreiben Sie den Bericht bis Freitag.“', text: 'Der Bericht ___ bis Freitag geschrieben werden.', optionen: ['kann', 'soll', 'darf'], richtig: ['soll'], nochmal: true,
     hinweise: { 'kann': 'Frau Melnyk möchte es so. Das ist ein Auftrag, nicht nur eine Möglichkeit.', 'darf': 'Frau Melnyk erlaubt es nicht nur. Sie möchte es so.' }, erklaerung: 'Jemand anderes möchte es so: ein Auftrag. Also „soll“.' },
-  { id: 'qw4', situation: 'In der Kaffeeküche ist Essen erlaubt.', text: 'In der Kaffeeküche ___ gegessen werden.', optionen: ['darf', 'muss', 'soll'], richtig: ['darf'], nochmal: true,
+  { id: 'qw4', situation: 'In der Kaffeeküche ist Essen erlaubt.', text: 'In der Kaffeeküche ___ gegessen werden.', optionen: ['muss', 'soll', 'darf'], richtig: ['darf'], nochmal: true,
     hinweise: { 'muss': 'Dann müsste man dort essen. Das ist zum Glück keine Pflicht.', 'soll': 'Niemand will, dass man dort isst. Es ist nur erlaubt.' }, erklaerung: 'Es ist erlaubt. Also „darf“. Im Gespräch hört man hier auch „kann“.' },
-  { id: 'qw5', situation: 'Im Lager ist Rauchen verboten.', text: 'Im Lager ___ nicht geraucht werden.', optionen: ['darf', 'muss', 'kann'], richtig: ['darf'], nochmal: true,
+  { id: 'qw5', situation: 'Im Lager ist Rauchen verboten.', text: 'Im Lager ___ nicht geraucht werden.', optionen: ['muss', 'darf', 'kann'], richtig: ['darf'], nochmal: true,
     hinweise: { 'muss': 'Dann wäre Rauchen nur „nicht nötig“. Herr Bayer zündet sich schon eine an … Es ist aber verboten!', 'kann': '„kann nicht“ heißt: Es ist nicht möglich. Es geht aber um ein Verbot.' }, erklaerung: 'Verboten: „darf nicht“. Mehr dazu in Reiter 4.' },
-  { id: 'qw6', situation: 'Pawel braucht die Kartons heute noch, sonst kann er nicht packen.', text: 'Die Kartons ___ heute noch geliefert werden.', optionen: ['müssen', 'dürfen', 'können'], richtig: ['müssen'], nochmal: true,
+  { id: 'qw6', situation: 'Pawel braucht die Kartons heute noch, sonst kann er nicht packen.', text: 'Die Kartons ___ heute noch geliefert werden.', optionen: ['dürfen', 'können', 'müssen'], richtig: ['müssen'], nochmal: true,
     hinweise: { 'dürfen': 'Es geht nicht um eine Erlaubnis. Pawel braucht die Kartons.', 'können': 'Nur möglich? Pawel braucht die Kartons wirklich.' }, erklaerung: 'Es ist nötig. Also „müssen“, Plural.' }
 ]);
 Lehrwerk.umformen('training-modal', {
@@ -378,21 +402,22 @@ Lehrwerk.umformen('training-modal', {
 
 /* ---- 4 · Darf nicht oder muss nicht? ---- */
 const DN = ['darf nicht', 'muss nicht'];
+const ND = ['muss nicht', 'darf nicht'];
 Lehrwerk.auswahl('quiz-nicht', [
-  { id: 'dn1', situation: 'Die Lampe ist neu. Ein Austausch ist nicht nötig.', text: 'Die Lampe ___ ausgetauscht werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
+  { id: 'dn1', situation: 'Die Lampe ist neu. Ein Austausch ist nicht nötig.', text: 'Die Lampe ___ ausgetauscht werden.', optionen: ND, richtig: ['muss nicht'], nochmal: true,
     hinweise: { 'darf nicht': 'Verboten ist das nicht. Es ist nur nicht nötig.' }, erklaerung: 'Nicht nötig: „muss nicht“.' },
   { id: 'dn2', situation: 'Am Sicherungskasten hängt Heikes Schild: „Nicht einschalten!“', text: 'Die Sicherung ___ eingeschaltet werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
     hinweise: { 'muss nicht': 'Dann dürfte man sie einschalten, man muss nur nicht. <span class="folge">Herr Bayer steht aber noch auf der Leiter!</span>' }, erklaerung: 'Verboten: „darf nicht“.' },
-  { id: 'dn3', situation: 'Der Notausgang ist für den Notfall da.', text: 'Der Notausgang ___ zugestellt werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
+  { id: 'dn3', situation: 'Der Notausgang ist für den Notfall da.', text: 'Der Notausgang ___ zugestellt werden.', optionen: ND, richtig: ['darf nicht'], nochmal: true,
     hinweise: { 'muss nicht': 'Dann dürfte man ihn zustellen. Im Notfall kommt dann niemand mehr raus.' }, erklaerung: 'Verboten: „darf nicht“.' },
   { id: 'dn4', situation: 'Die Kaffeemaschine funktioniert wieder einwandfrei.', text: 'Die Kaffeemaschine ___ repariert werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
     hinweise: { 'darf nicht': 'Verboten ist das nicht. <span class="folge">Herr Bayer wäre sehr beleidigt.</span> Es ist nur nicht nötig.' }, erklaerung: 'Nicht nötig: „muss nicht“.' },
-  { id: 'dn5', situation: 'Die Leiter hat einen Riss.', text: 'Die Leiter ___ benutzt werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
+  { id: 'dn5', situation: 'Die Leiter hat einen Riss.', text: 'Die Leiter ___ benutzt werden.', optionen: ND, richtig: ['darf nicht'], nochmal: true,
     hinweise: { 'muss nicht': 'Dann dürfte man sie benutzen. Mit einem Riss ist das gefährlich.' }, erklaerung: 'Verboten: „darf nicht“.' },
-  { id: 'dn6', situation: 'Das Formular ist schon ausgefüllt.', text: 'Das Formular ___ noch einmal ausgefüllt werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
+  { id: 'dn6', situation: 'Das Formular ist schon ausgefüllt.', text: 'Das Formular ___ noch einmal ausgefüllt werden.', optionen: ND, richtig: ['muss nicht'], nochmal: true,
     hinweise: { 'darf nicht': 'Verboten ist es nicht. Es ist nur nicht nötig.' }, erklaerung: 'Nicht nötig: „muss nicht“.' },
-  { id: 'dn7', situation: 'Die Daten der Kunden sind vertraulich.', text: 'Die Kundendaten ___ weitergegeben werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
-    hinweise: { 'muss nicht': 'Dann dürfte man sie weitergeben. Das ist aber verboten.' }, erklaerung: 'Verboten: „darf nicht“.' },
+  { id: 'dn7', situation: 'Die Daten der Kunden sind vertraulich.', text: 'Die Kundendaten ___ weitergegeben werden.', optionen: ['müssen nicht', 'dürfen nicht'], richtig: ['dürfen nicht'], nochmal: true,
+    hinweise: { 'müssen nicht': 'Dann dürfte man sie weitergeben. Das ist aber verboten.' }, erklaerung: 'Verboten: „dürfen nicht“. Die Kundendaten sind Plural, also „dürfen“.' },
   { id: 'dn8', situation: 'Die Rechnung ist schon bezahlt.', text: 'Die Rechnung ___ noch einmal bezahlt werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
     hinweise: { 'darf nicht': 'Verboten ist das nicht. Aber es wäre schade ums Geld.' }, erklaerung: 'Nicht nötig: „muss nicht“. Nora wäre trotzdem entsetzt.' }
 ]);

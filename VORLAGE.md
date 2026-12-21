@@ -325,6 +325,8 @@ Lehrwerk.umformen('training-passiv', {
 });
 ```
 
+Seit 21.12.2026 (Hinweise Leo): `optional` („von Petra“) ist erlaubt im Mittelfeld vor dem Partizip II und ganz vorn („Von Petra werden die Rechnungen geprüft“ – das Subjekt rückt dann hinter das konjugierte Verb); hinter dem Partizip II kommt die Meldung `optionalHinten`. Sind alle Teile da, unterscheidet die Diagnose: fehlendes Wort aus dem Ausgangssatz (`fehlt`, nennt das Wort), Wort zu viel (`zuviel`), falsches Wort (`wort`), nur Reihenfolge (`stellung`). Nach jeder Verbesserung gibt es noch einen Hinweis statt sofort der Lösung.
+
 Zusätzlich (seit 1.12.2026, erster Einsatz `grammatik/satzbau-karussell.html`):
 - `aufgabe.fallen: [{ text, meldung }]` – typische Fehlstellungen; trifft die Eingabe eine Falle, kommt genau diese Meldung (vor der allgemeinen Diagnose).
 - `aufgabe.stellung` – eigene Meldung, wenn alle Teile da sind, aber die Reihenfolge nicht stimmt.

@@ -1153,7 +1153,10 @@ window.Lehrwerk = (function () {
       umlaut: 'Denken Sie an ä, ö, ü und ß.',
       optional: 'Geht auch.',
       komma: 'Denken Sie an das Komma.',
-      leer: 'Schreiben Sie zuerst den ganzen Satz.'
+      leer: 'Schreiben Sie zuerst den ganzen Satz.',
+      fehlt: 'Da fehlt noch etwas aus dem Ausgangssatz:',
+      wort: 'Ein Wort stimmt noch nicht. Vergleichen Sie Wort für Wort mit dem Ausgangssatz.',
+      optionalHinten: 'Die Wortgruppe „von …“ steht hier an der falschen Stelle. Am Ende stehen nur die Verben. Stellen Sie „von …“ vor das Partizip II oder lassen Sie es weg.'
     }, config.meldungen || {});
     const sprechen = config.modus === 'sprechen';
     const tipps = config.tipps || {};
@@ -1224,22 +1227,43 @@ window.Lehrwerk = (function () {
         .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
     }
     function richtigeFassungen(a) { return [a.loesung].concat(a.weitere || []); }
+    /* Optionale Wortgruppe („von Petra“): erlaubt im Mittelfeld vor dem Partizip II und
+       ganz vorn („Von Petra werden die Rechnungen geprüft“). Nicht erlaubt hinter dem
+       Partizip II oder zwischen den Verben am Ende (seit 21.12.2026, Hinweis Leo). */
     function ohneOptional(text, a) {
       let t = ' ' + vergleich(text) + ' ';
-      let gefunden = false;
+      let gefunden = false, vorn = false, hinten = false;
+      const part = (a.teile || []).find(x => x.rolle === 'partizip');
       (a.optional || []).forEach(o => {
         const v = ' ' + vergleich(o) + ' ';
-        /* Am Satzende ist die Wortgruppe falsch platziert: Das Partizip steht am Ende. */
-        if (t.includes(v) && !t.endsWith(v)) { t = t.replace(v, ' '); gefunden = true; }
+        if (!t.includes(v)) return;
+        if (t.endsWith(v)) return;                           /* am Satzende: bleibt stehen, Diagnose meldet es */
+        if (t.startsWith(v)) { vorn = true; }
+        else if (part) {
+          const pi = t.indexOf(' ' + vergleich(part.text) + ' ');
+          if (pi >= 0 && t.indexOf(v) > pi) hinten = true;
+        }
+        t = t.replace(v, ' '); gefunden = true;
       });
-      return { text: t.replace(/\s+/g, ' ').trim(), gefunden: gefunden };
+      return { text: t.replace(/\s+/g, ' ').trim(), gefunden: gefunden, vorn: vorn, hinten: hinten };
+    }
+    /* „Von Petra werden die Rechnungen geprüft“: Subjekt rückt hinter das konjugierte Verb. */
+    function mitVorfeld(l, a) {
+      const teile = a.teile || [];
+      if (teile.length < 2 || teile[0].rolle !== 'subjekt') return null;
+      const sub = vergleich(teile[0].text), verb = vergleich(teile[1].text), v = vergleich(l);
+      if (!v.startsWith(sub + ' ' + verb + ' ')) return null;
+      return verb + ' ' + sub + ' ' + v.slice((sub + ' ' + verb + ' ').length);
     }
 
     function bewerten(eingabeText, a) {
       if (!glatt(eingabeText)) return { ok: false, text: meld.leer, stufe: -1 };
       const roh = glatt(eingabeText);
       const o = ohneOptional(eingabeText, a);
-      const treffer = richtigeFassungen(a).find(l => vergleich(l) === o.text);
+      if (o.hinten) return { ok: false, text: meld.optionalHinten, stufe: (a.teile || []).length + 1 };
+      const treffer = o.vorn
+        ? richtigeFassungen(a).find(l => mitVorfeld(l, a) === o.text)
+        : richtigeFassungen(a).find(l => vergleich(l) === o.text);
       if (treffer) {
         const zusatz = [];
         if (o.gefunden) zusatz.push(meld.optional);
@@ -1258,7 +1282,7 @@ window.Lehrwerk = (function () {
       const falle = (a.fallen || []).find(f => vergleich(f.text) === o.text);
       if (falle) return { ok: false, text: falle.meldung, stufe: (a.teile || []).length + 1 };
       const d = diagnose(o.text, a);
-      if (d.stufe === (a.teile || []).length && a.stellung && d.text === meld.stellung) d.text = a.stellung;
+      if (a.stellung && d.text === meld.stellung) d.text = a.stellung;
       return { ok: false, text: d.text, stufe: d.stufe };
     }
 
@@ -1283,9 +1307,21 @@ window.Lehrwerk = (function () {
         }
         return { stufe: i, text: text };
       }
-      const soll = vergleich(a.loesung).split(' ');
-      const ist = t.split(' ');
-      return { stufe: teile.length, text: ist.length > soll.length ? meld.zuviel : meld.stellung };
+      /* Alle Teile da: Fehlt etwas aus dem Ausgangssatz, steht etwas zu viel, oder stimmt nur die Reihenfolge nicht? */
+      const sollW = vergleich(a.loesung).split(' ');
+      const sollZeigen = glatt(ohneKomma(a.loesung)).split(' ');
+      const rest = t.split(' ');
+      const fehlt = [];
+      sollW.forEach((w, i) => {
+        const k = rest.indexOf(w);
+        if (k >= 0) rest.splice(k, 1); else fehlt.push(sollZeigen[i] || w);
+      });
+      /* Stufen: fehlt/zu viel → teile.length, falsches Wort → +1, nur Reihenfolge → +2.
+         So gibt es nach jeder Verbesserung noch einen Hinweis statt sofort der Lösung. */
+      if (!fehlt.length && !rest.length) return { stufe: teile.length + 2, text: meld.stellung };
+      if (fehlt.length && !rest.length) return { stufe: teile.length, text: meld.fehlt + ' „' + fehlt.join(' ').replace(/[,.;:!?]/g, '') + '“.' };
+      if (!fehlt.length) return { stufe: teile.length, text: meld.zuviel };
+      return { stufe: teile.length + 1, text: meld.wort };
     }
 
     function aktuelleListe() {
