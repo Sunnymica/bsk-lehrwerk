@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Das Passiv · Folge 3 – Berufssprachkurs</title>
+<link rel="stylesheet" href="../assets/basis.css?v=20261103d">
+<link rel="stylesheet" href="../assets/platform.css?v=20261103d">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261221a">
+<link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
+<script src="../data/homework.js" defer></script>
+<script src="../assets/platform.js?v=20261103d"></script>
+</head>
+<body data-page="module" data-bereich="grammatik" data-root="../">
+
+<header class="hero bereich-kopf">
+  <div class="innen">
+    <a class="zurueck" href="../grammatik.html">← Grammatik</a>
+    <h1>Das <em>Passiv</em> · Folge 3</h1>
+    <p class="anleitung">Was muss erledigt werden? Herr Bayer will schnell eine Lampe reparieren – und bekommt Besuch von den Vorschriften. Das Passiv mit Modalverb: muss, kann, darf und soll.</p>
+  </div>
+</header>
+
+<main class="innen modul">
+
+  <div class="reiter" role="tablist" aria-label="Lernabschnitte">
+    <button type="button" id="tab-lampe" role="tab" aria-selected="true" data-blatt="lampe">1 · Herr Bayer und die Lampe</button>
+    <button type="button" id="tab-muss" role="tab" aria-selected="false" data-blatt="muss">2 · muss … werden</button>
+    <button type="button" id="tab-modal" role="tab" aria-selected="false" data-blatt="modal">3 · kann, darf, soll</button>
+    <button type="button" id="tab-nicht" role="tab" aria-selected="false" data-blatt="nicht">4 · Darf nicht oder muss nicht?</button>
+    <button type="button" id="tab-betrieb" role="tab" aria-selected="false" data-blatt="betrieb">5 · Bei Ihnen im Betrieb</button>
+  </div>
+
+  <!-- ============ 1 · HERR BAYER UND DIE LAMPE ============ -->
+  <section class="blatt" id="blatt-lampe" role="tabpanel" aria-labelledby="tab-lampe">
+    <p class="stand-hinweis">etwa 15 Minuten · lesen, verstehen, Passiv mit und ohne Modalverb vergleichen</p>
+    <p>Dienstagmorgen bei KONTOR. Im Flur flackert die Lampe. Herr Bayer, der Hausmeister, steht schon auf der Leiter und schraubt. Die Lampe brennt noch. Heike kommt mit dem Putzwagen vorbei, Finn hat gerade seine Sicherheitsunterweisung gelesen.</p>
+
+    <h2>Im Flur</h2>
+    <div id="dialog-lampe"></div>
+    <p class="small">Heike kommt aus Köln, Herr Bayer aus München. Darum sprechen die beiden ein bisschen Dialekt. In Klammern steht es auf Hochdeutsch.</p>
+
+    <h2>Haben Sie es verstanden?</h2>
+    <div id="quiz-lampe"></div>
+
+    <h2>Mit oder ohne Modalverb?</h2>
+    <p class="anleitung">Klicken Sie einen Satz an und dann die passende Gruppe.</p>
+    <div id="sortieren-modal"></div>
+    <div class="knopfreihe"><button class="knopf" id="sortieren-modal-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sortieren-modal-rueck" hidden></p>
+
+    <div class="merker">
+      <span class="marke-merker">Passiv mit Modalverb</span>
+      <table>
+        <thead><tr><th></th><th>Position 2</th><th>Am Ende</th></tr></thead>
+        <tbody>
+          <tr><td class="satzbau">Die Lampe <span class="verb">wird</span> <span class="verb">repariert</span>.</td><td>wird</td><td>repariert</td></tr>
+          <tr><td class="satzbau">Die Lampe <span class="verb">muss</span> <span class="verb">repariert werden</span>.</td><td>muss</td><td>repariert werden</td></tr>
+        </tbody>
+      </table>
+      <p>Kommt ein Modalverb dazu, steht es auf Position 2. „werden“ wandert ans Ende, direkt hinter das Partizip II.</p>
+    </div>
+    <div class="kasten">
+      <h3>Wozu brauche ich das?</h3>
+      <p>Für Regeln, Aufgaben und Vorschriften: Was muss gemacht werden? Was darf nicht passieren? Wer es macht, ist oft nicht wichtig, oder es gilt für alle.</p>
+      <p class="satzbau">Vor der Arbeit <span class="verb">muss</span> der Strom <span class="verb">abgeschaltet werden</span>. → Das gilt für jeden. Auch für Herrn Bayer.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2 · MUSS … WERDEN ============ -->
+  <section class="blatt" id="blatt-muss" role="tabpanel" aria-labelledby="tab-muss" hidden>
+    <p class="stand-hinweis">etwa 25 Minuten · muss oder müssen, die Satzklammer, Aktiv → Passiv</p>
+    <p>Samira schreibt nach dem Vorfall im Flur eine Liste für Herrn Bayer: Was muss diese Woche erledigt werden?</p>
+
+    <div class="regel">
+      <h3>muss oder müssen?</h3>
+      <p class="satzbau"><span class="subj">Die Lampe</span> <span class="verb">muss</span> <span class="verb">repariert werden</span>. → Singular: muss.</p>
+      <p class="satzbau"><span class="subj">Die Lampen</span> <span class="verb">müssen</span> <span class="verb">repariert werden</span>. → Plural: müssen.</p>
+      <p>Das Modalverb richtet sich nach dem Subjekt. „repariert werden“ am Ende bleibt immer gleich.</p>
+    </div>
+
+    <h2>Schritt 1 · „muss“ oder „müssen“?</h2>
+    <p class="anleitung">Schreiben Sie das richtige Wort in die Lücke. Bei Satz 7 und 8 steht das Subjekt hinter dem Modalverb. Suchen Sie es!</p>
+    <p class="lueckentext">
+      1. Die Lampe <input class="luecke" id="mu1" size="8" autocomplete="off" aria-label="Lücke 1"> repariert werden.<br><br>
+      2. Die Leitern <input class="luecke" id="mu2" size="8" autocomplete="off" aria-label="Lücke 2"> kontrolliert werden.<br><br>
+      3. Der Strom <input class="luecke" id="mu3" size="8" autocomplete="off" aria-label="Lücke 3"> zuerst abgeschaltet werden.<br><br>
+      4. Die Werkzeuge <input class="luecke" id="mu4" size="8" autocomplete="off" aria-label="Lücke 4"> weggeräumt werden.<br><br>
+      5. Das Schild <input class="luecke" id="mu5" size="8" autocomplete="off" aria-label="Lücke 5"> gut sichtbar aufgehängt werden.<br><br>
+      6. Die Sicherungen <input class="luecke" id="mu6" size="8" autocomplete="off" aria-label="Lücke 6"> geprüft werden.<br><br>
+      7. Heute <input class="luecke" id="mu7" size="8" autocomplete="off" aria-label="Lücke 7"> noch drei Lampen gewechselt werden.<br><br>
+      8. Vor der Arbeit <input class="luecke" id="mu8" size="8" autocomplete="off" aria-label="Lücke 8"> die Spannung geprüft werden.
+    </p>
+    <div class="knopfreihe">
+      <button class="knopf" id="mu-pruefen" type="button">Prüfen</button>
+      <button class="knopf" id="mu-tipp" type="button">Tipp</button>
+    </div>
+    <p class="rueckmeldung" id="mu-rueck" hidden></p>
+    <p class="rueckmeldung" id="mu-hinweis" hidden>Fragen Sie: Was muss gemacht werden? Eine Sache oder viele? „Die Leitern“, „die Werkzeuge“, „die Sicherungen“ und „drei Lampen“ sind Plural.</p>
+
+    <h2>Schritt 2 · Die Satzklammer</h2>
+    <p class="anleitung">Bauen Sie den Satz. Das Modalverb steht auf Position 2. Am Ende: zuerst das Partizip II, dann „werden“.</p>
+    <div id="satzfolge-muss"></div>
+
+    <h2>Schritt 3 · Jetzt läuft's: Aktiv → Passiv</h2>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Samira schreibt ihre Liste im Passiv. Wer die Arbeit macht, ist nicht wichtig. Achtung: Das Modalverb passt sich an das neue Subjekt an.</p></div>
+    <div class="merker">
+      <span class="marke-merker">So geht's</span>
+      <p class="satzbau"><span class="subj">Wir</span> <span class="verb">müssen</span> den Strom <span class="verb">abschalten</span>.</p>
+      <p class="satzbau"><span class="subj">Der Strom</span> <span class="verb">muss</span> <span class="verb">abgeschaltet werden</span>.</p>
+      <p>Aus „den Strom“ wird „der Strom“: Das neue Subjekt steht im Nominativ. Und aus „wir müssen“ wird „der Strom muss“.</p>
+    </div>
+    <div id="training-muss"></div>
+  </section>
+
+  <!-- ============ 3 · KANN, DARF, SOLL ============ -->
+  <section class="blatt" id="blatt-modal" role="tabpanel" aria-labelledby="tab-modal" hidden>
+    <p class="stand-hinweis">etwa 25 Minuten · alle Modalverben, Singular und Plural, Aktiv → Passiv</p>
+    <p>Nicht alles muss sein. Manches ist möglich, manches erlaubt, manches ein Auftrag von der Chefin. Das funktioniert mit allen Modalverben gleich.</p>
+
+    <div class="regel">
+      <h3>Dieselbe Klammer, andere Bedeutung</h3>
+      <table>
+        <thead><tr><th>Modalverb</th><th>Bedeutung</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td>muss / müssen</td><td>Es ist nötig. Eine Regel.</td><td class="satzbau">Die Leiter <span class="verb">muss</span> <span class="verb">kontrolliert werden</span>.</td></tr>
+          <tr><td>kann / können</td><td>Es ist möglich.</td><td class="satzbau">Die Lampe <span class="verb">kann</span> auch morgen <span class="verb">repariert werden</span>.</td></tr>
+          <tr><td>darf / dürfen</td><td>Es ist erlaubt.</td><td class="satzbau">Der Kaffee <span class="verb">darf</span> sofort <span class="verb">getrunken werden</span>.</td></tr>
+          <tr><td>soll / sollen</td><td>Jemand möchte es so: ein Auftrag.</td><td class="satzbau">Das Schild <span class="verb">soll</span> an den Sicherungskasten <span class="verb">gehängt werden</span>.</td></tr>
+        </tbody>
+      </table>
+      <p>Singular: muss, kann, darf, soll. Plural: müssen, können, dürfen, sollen.</p>
+    </div>
+
+    <h2>Schritt 1 · Singular oder Plural?</h2>
+    <p class="anleitung">Das Modalverb steht in Klammern. Schreiben Sie die richtige Form in die Lücke.</p>
+    <p class="lueckentext">
+      1. Die Lampe <input class="luecke" id="mo1" size="8" autocomplete="off" aria-label="Lücke 1"> (können) auch morgen repariert werden.<br><br>
+      2. Die Leitern <input class="luecke" id="mo2" size="8" autocomplete="off" aria-label="Lücke 2"> (sollen) jeden Montag kontrolliert werden.<br><br>
+      3. Der Sicherungskasten <input class="luecke" id="mo3" size="8" autocomplete="off" aria-label="Lücke 3"> (dürfen) nur von Herrn Bayer geöffnet werden.<br><br>
+      4. Die Werkzeuge <input class="luecke" id="mo4" size="8" autocomplete="off" aria-label="Lücke 4"> (können) im Keller abgeholt werden.<br><br>
+      5. Das Schild <input class="luecke" id="mo5" size="8" autocomplete="off" aria-label="Lücke 5"> (sollen) an den Sicherungskasten gehängt werden.<br><br>
+      6. Die Notausgänge <input class="luecke" id="mo6" size="8" autocomplete="off" aria-label="Lücke 6"> (dürfen) nicht zugestellt werden.<br><br>
+      7. Der Kaffee <input class="luecke" id="mo7" size="8" autocomplete="off" aria-label="Lücke 7"> (dürfen) sofort getrunken werden.<br><br>
+      8. Die Formulare <input class="luecke" id="mo8" size="8" autocomplete="off" aria-label="Lücke 8"> (können) online ausgefüllt werden.
+    </p>
+    <div class="knopfreihe">
+      <button class="knopf" id="mo-pruefen" type="button">Prüfen</button>
+      <button class="knopf" id="mo-tipp" type="button">Tipp</button>
+    </div>
+    <p class="rueckmeldung" id="mo-rueck" hidden></p>
+    <p class="rueckmeldung" id="mo-hinweis" hidden>Singular: kann, darf, soll. Plural: können, dürfen, sollen. „Die Leitern“, „die Werkzeuge“, „die Notausgänge“ und „die Formulare“ sind Plural.</p>
+
+    <h2>Schritt 2 · Welches Modalverb passt?</h2>
+    <p class="anleitung">Lesen Sie die Situation. Welches Modalverb passt in den Satz?</p>
+    <div id="quiz-welches"></div>
+
+    <h2>Schritt 3 · Jetzt läuft's: Aktiv → Passiv</h2>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Schreiben Sie den Satz im Passiv. Das Modalverb bleibt dasselbe, aber die Form kann sich ändern.</p></div>
+    <div id="training-modal"></div>
+  </section>
+
+  <!-- ============ 4 · DARF NICHT ODER MUSS NICHT? ============ -->
+  <section class="blatt" id="blatt-nicht" role="tabpanel" aria-labelledby="tab-nicht" hidden>
+    <p class="stand-hinweis">etwa 25 Minuten · verboten oder nicht nötig, Schilder im Betrieb</p>
+    <p>Mit „nicht“ wird es gefährlich. Ein kleines Wort, ein großer Unterschied, besonders in einer Sicherheitsunterweisung.</p>
+
+    <div class="merker">
+      <span class="marke-merker">Achtung, Verwechslungsgefahr</span>
+      <p class="satzbau">Die Sicherung <span class="verb">darf</span> <strong>nicht</strong> <span class="verb">eingeschaltet werden</span>. → <strong>Verboten.</strong> Sonst wird es für Herrn Bayer gefährlich.</p>
+      <p class="satzbau">Die Lampe <span class="verb">muss</span> <strong>nicht</strong> <span class="verb">ausgetauscht werden</span>. → <strong>Nicht nötig.</strong> Man kann, aber man muss nicht.</p>
+      <p>darf nicht = verboten · muss nicht = nicht nötig. Wer Englisch spricht, aufgepasst: „must not“ heißt auf Deutsch „darf nicht“.</p>
+    </div>
+
+    <h2>Verboten oder nicht nötig?</h2>
+    <div id="quiz-nicht"></div>
+
+    <h2>Samiras Schilderrundgang</h2>
+    <p>Samira geht mit Finn durch die Firma und erklärt ihm die Schilder. Finn soll jedes Schild in einem ganzen Satz erklären.</p>
+    <div class="merker">
+      <span class="marke-merker">Manchmal ohne Subjekt</span>
+      <p class="satzbau">Hier <span class="verb">darf</span> nicht <span class="verb">geraucht werden</span>.</p>
+      <p>Bei „rauchen“, „essen“ oder „parken“ gibt es oft kein Subjekt. Dann steht ein anderes Wort auf Position 1, zum Beispiel „Hier“.</p>
+    </div>
+    <div class="auftrag"><span class="auftrag-marke">Reihum · 10 Minuten</span><p>Was bedeutet das Schild? Sagen Sie es laut als Passiv mit Modalverb. Dann decken Sie die Lösung auf.</p></div>
+    <div id="sprechen-schilder"></div>
+  </section>
+
+  <!-- ============ 5 · BEI IHNEN IM BETRIEB ============ -->
+  <section class="blatt" id="blatt-betrieb" role="tabpanel" aria-labelledby="tab-betrieb" hidden>
+    <p class="stand-hinweis">etwa 25 Minuten · Regeln am eigenen Arbeitsplatz aufschreiben und erklären</p>
+
+    <h2>Die Regeln an Ihrem Arbeitsplatz</h2>
+    <p>Eine neue Kollegin fängt bei Ihnen an. Sie erklären ihr die wichtigsten Regeln: Was muss gemacht werden? Was darf nicht passieren? Was kann warten?</p>
+    <div class="kasten">
+      <h3>Diese Satzanfänge helfen</h3>
+      <p class="satzbau">Jeden Morgen <span class="verb">muss</span> … <span class="verb">werden</span>. · Vor der Arbeit <span class="verb">müssen</span> … <span class="verb">werden</span>. · … <span class="verb">darf</span> nicht … <span class="verb">werden</span>. · Hier <span class="verb">darf</span> nicht … <span class="verb">werden</span>. · … <span class="verb">muss</span> nicht sofort … <span class="verb">werden</span>. · … <span class="verb">kann</span> auch später … <span class="verb">werden</span>.</p>
+      <p><strong>Partizipien zur Auswahl:</strong> kontrolliert · geprüft · ausgeschaltet · abgeschlossen · gereinigt · getragen · ausgefüllt · unterschrieben · ausgeliefert · desinfiziert · geraucht · gegessen · vergessen</p>
+    </div>
+    <div class="auftrag"><span class="auftrag-marke">Einzelarbeit · 10 Minuten</span><p>Schreiben Sie fünf Regeln für Ihren Betrieb, Ihr Praktikum oder Ihren Wunscharbeitsplatz. Benutzen Sie mindestens einmal „darf nicht“ und einmal „muss nicht“.</p></div>
+    <textarea class="feld" id="regeln-betrieb" rows="7" data-ergebnis-label="Regeln an meinem Arbeitsplatz"></textarea>
+    <div class="knopfreihe"><button class="knopf" id="betrieb-kopieren" type="button">Ergebnis kopieren</button></div>
+    <details class="kasten">
+      <summary><strong>Beispiele</strong> (erst nach dem Schreiben öffnen)</summary>
+      <p class="satzbau">Jeden Morgen <span class="verb">muss</span> der Lieferwagen <span class="verb">kontrolliert werden</span>. · Die Pakete <span class="verb">dürfen</span> nicht vor die Tür <span class="verb">gestellt werden</span>. · In der Kita <span class="verb">müssen</span> die Hände oft <span class="verb">gewaschen werden</span>. · Die Kinder <span class="verb">dürfen</span> nicht allein <span class="verb">gelassen werden</span>. · Die E-Mails <span class="verb">müssen</span> nicht sofort <span class="verb">beantwortet werden</span>.</p>
+    </details>
+
+    <h2>Und jetzt erklären</h2>
+    <div class="auftrag"><span class="auftrag-marke">Zu zweit · 10 Minuten</span><p>Ihre Partnerin oder Ihr Partner ist die neue Kollegin. Erklären Sie Ihre Regeln, ohne abzulesen. Sie oder er fragt nach: „Und was passiert, wenn …?“ – „Muss das wirklich jeden Tag gemacht werden?“ Dann tauschen Sie.</p></div>
+
+    <div class="kasten">
+      <h3>Noch mehr üben?</h3>
+      <p>Im <a href="../training/grammatik-gym.html#ue-pa-modal">Grammatik-Gym, Übung 4 „muss … → muss … werden“</a> trainieren Sie den Satz so lange, bis er sitzt. Im Modul <a href="../buero/rechnung.html#rech-drill">Rechnung und Mahnung</a> geht es um dieselbe Form im Büro: „Die Rechnung muss korrigiert werden.“</p>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
+
+<script src="../assets/lehrwerk.js?v=20261221a"></script>
+<script>
+Lehrwerk.modul('passiv-modalverben');
+Lehrwerk.reiter();
+const T = (id, text, typ) => ({ id: id, text: text, typ: typ });
+
+/* ---- 1 · Herr Bayer und die Lampe ---- */
+Lehrwerk.szene('dialog-lampe', [
+  { wer: 'heike', initial: 'H', name: 'Heike', text: 'Sach ma, bist du jeck? Mach erst ma dat Licht aus, bevor de dich grillst!<br><em class="small">(Sag mal, bist du verrückt? Mach erst mal das Licht aus, bevor du dich grillst!)</em>' },
+  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Mei, Heike. Die Lampe flackert. Die muss nur schnell repariert werden. Das dauert zwei Minuten.', b: true },
+  { wer: 'finn', name: 'Finn', text: 'Ähm, Herr Bayer … In der Sicherheitsunterweisung steht: „Vor Arbeiten an elektrischen Anlagen muss die Spannung abgeschaltet werden.“' },
+  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Mei, Bua, i hab scho Lampen g’schraubt, da warst du no gar ned auf der Welt.<br><em class="small">(Mensch, Junge, ich habe schon Lampen geschraubt, da warst du noch gar nicht auf der Welt.)</em>', b: true },
+  { wer: 'haddad', name: 'Samira', text: 'Herr Bayer, das hat nichts mit Erfahrung zu tun. Die Regel gilt für alle. Zuerst muss der Strom abgeschaltet werden.' },
+  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Ja, ja. Und dann?', b: true },
+  { wer: 'haddad', name: 'Samira', text: 'Dann darf die Sicherung nicht wieder eingeschaltet werden. Ein Schild „Nicht einschalten!“ kann an den Sicherungskasten gehängt werden.' },
+  { wer: 'heike', initial: 'H', name: 'Heike', text: 'Dat Schild mal ich!<br><em class="small">(Das Schild male ich!)</em>' },
+  { wer: 'haddad', name: 'Samira', text: 'Und danach muss geprüft werden, ob wirklich kein Strom mehr da ist.' },
+  { wer: 'finn', name: 'Finn', text: 'Und die Leiter? Muss die auch kontrolliert werden?' },
+  { wer: 'haddad', name: 'Samira', text: 'Ja, Finn. Vor jeder Benutzung.' },
+  { wer: 'bayer', initial: 'B', name: 'Herr Bayer', text: 'Also gut. Strom aus, Schild dran, prüfen, schrauben. Aber eins sag ich euch: Der Kaffee danach muss nicht extra beantragt werden.', b: true },
+  { wer: 'haddad', name: 'Samira', text: 'Nein, Herr Bayer. Der Kaffee darf sofort getrunken werden.' }
+]);
+Lehrwerk.auswahl('quiz-lampe', [
+  { id: 'vl1', text: 'Was ist das Problem?', optionen: ['Herr Bayer repariert die Lampe, aber der Strom ist noch an.', 'Herr Bayer hat keine Leiter.', 'Die Lampe ist ganz neu.'], richtig: ['Herr Bayer repariert die Lampe, aber der Strom ist noch an.'], spalte: true, erklaerung: 'Die Lampe brennt noch. Heike sagt: „Mach erst mal das Licht aus!“' },
+  { id: 'vl2', text: 'Was muss zuerst passieren?', optionen: ['Der Strom muss abgeschaltet werden.', 'Die Lampe muss ausgetauscht werden.', 'Der Kaffee muss gekocht werden.'], richtig: ['Der Strom muss abgeschaltet werden.'], spalte: true, erklaerung: 'Samira: „Zuerst muss der Strom abgeschaltet werden.“' },
+  { id: 'vl3', text: 'Wer malt das Schild „Nicht einschalten!“?', optionen: ['Heike', 'Finn', 'Samira'], richtig: ['Heike'], erklaerung: 'Heike: „Das Schild male ich!“' },
+  { id: 'vl4', text: 'Was darf sofort passieren?', optionen: ['Der Kaffee darf getrunken werden.', 'Die Sicherung darf eingeschaltet werden.', 'Die Leiter darf ohne Kontrolle benutzt werden.'], richtig: ['Der Kaffee darf getrunken werden.'], spalte: true, erklaerung: 'Samira: „Der Kaffee darf sofort getrunken werden.“ Herr Bayer ist zufrieden.' }
+]);
+Lehrwerk.gruppieren('sortieren-modal', {
+  pruefen: 'sortieren-modal-pruefen',
+  rueck: 'sortieren-modal-rueck',
+  gruppen: [
+    { id: 'ohne', titel: 'Passiv ohne Modalverb: wird / werden',
+      woerter: ['Die Lampe wird repariert.', 'Der Strom wird abgeschaltet.', 'Das Schild wird gemalt.', 'Die Leitern werden kontrolliert.'] },
+    { id: 'mit', titel: 'Passiv mit Modalverb: muss, kann, darf … werden',
+      woerter: ['Die Lampe muss repariert werden.', 'Der Strom muss zuerst abgeschaltet werden.', 'Ein Schild kann an den Sicherungskasten gehängt werden.', 'Der Kaffee darf sofort getrunken werden.'] }
+  ]
+});
+
+/* ---- 2 · muss … werden ---- */
+Lehrwerk.luecken('mu', {
+  felder: { mu1: ['muss'], mu2: ['müssen'], mu3: ['muss'], mu4: ['müssen'], mu5: ['muss'], mu6: ['müssen'], mu7: ['müssen'], mu8: ['muss'] },
+  pruefen: 'mu-pruefen', rueck: 'mu-rueck', tipp: 'mu-tipp', hinweis: 'mu-hinweis', eindeutig: true
+});
+Lehrwerk.satzfolge('satzfolge-muss', {
+  frage: 'Bauen Sie den Satz. Modalverb auf Position 2, am Ende Partizip II + „werden“.',
+  aufgaben: [
+    { id: 'sm1', anfang: '', ende: '.', teile: [T('s', 'Der Strom', 'subjekt'), T('v', 'muss', 'verb'), T('z', 'zuerst', 'temporal'), T('p', 'abgeschaltet', 'verb'), T('w', 'werden', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p', 'w'], ['z', 'v', 's', 'p', 'w']], erklaerung: 'Der Strom · muss · zuerst · abgeschaltet · werden. Auch richtig: Zuerst muss der Strom abgeschaltet werden.' },
+    { id: 'sm2', anfang: '', ende: '.', teile: [T('s', 'Die Leiter', 'subjekt'), T('v', 'muss', 'verb'), T('z', 'vor jeder Benutzung', 'temporal'), T('p', 'kontrolliert', 'verb'), T('w', 'werden', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p', 'w'], ['z', 'v', 's', 'p', 'w']], erklaerung: 'Die Leiter · muss · vor jeder Benutzung · kontrolliert · werden.' },
+    { id: 'sm3', anfang: '', ende: '.', teile: [T('s', 'Die Werkzeuge', 'subjekt'), T('v', 'müssen', 'verb'), T('l', 'in den Keller', 'direktiv'), T('p', 'gebracht', 'verb'), T('w', 'werden', 'verb')],
+      loesungen: [['s', 'v', 'l', 'p', 'w'], ['l', 'v', 's', 'p', 'w']], erklaerung: 'Die Werkzeuge · müssen · in den Keller · gebracht · werden. Plural: müssen.' },
+    { id: 'sm4', anfang: '', ende: '.', teile: [T('s', 'Die Lampe', 'subjekt'), T('v', 'muss', 'verb'), T('z', 'heute noch', 'temporal'), T('p', 'repariert', 'verb'), T('w', 'werden', 'verb')],
+      loesungen: [['s', 'v', 'z', 'p', 'w'], ['z', 'v', 's', 'p', 'w']], erklaerung: 'Die Lampe · muss · heute noch · repariert · werden.' },
+    { id: 'sm5', anfang: '', ende: '.', teile: [T('s', 'Das Schild', 'subjekt'), T('v', 'muss', 'verb'), T('l', 'an den Sicherungskasten', 'direktiv'), T('p', 'gehängt', 'verb'), T('w', 'werden', 'verb')],
+      loesungen: [['s', 'v', 'l', 'p', 'w'], ['l', 'v', 's', 'p', 'w']], erklaerung: 'Das Schild · muss · an den Sicherungskasten · gehängt · werden.' }
+  ]
+});
+
+const MELDUNGEN = {
+  subjekt: 'Beginnen Sie mit der Sache aus dem Aktivsatz. Mit ihr passiert etwas.',
+  'subjekt-artikel': 'Prüfen Sie den Artikel. Das neue Subjekt steht im Nominativ: der, die, das – nicht „den“.',
+  modalverb: 'Prüfen Sie das Modalverb. Es richtet sich nach dem neuen Subjekt: Singular oder Plural?',
+  nicht: 'Da fehlt ein kleines Wort: „nicht“. Ohne „nicht“ bedeutet der Satz etwas ganz anderes.',
+  partizip: 'Prüfen Sie das Partizip II. Es ist dieselbe Form wie im Perfekt.',
+  werden: 'Am Ende fehlt etwas: Nach dem Partizip II steht noch „werden“.',
+  stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge: das Modalverb auf Position 2, am Ende das Partizip II und dann „werden“.',
+  zuviel: 'Da steht ein Wort zu viel. Wer die Arbeit macht, ist hier nicht wichtig.',
+  optional: 'Geht auch. Aber hier ist nicht wichtig, wer es macht. Sie können „von …“ weglassen.'
+};
+const TIPPS = {
+  regel: 'Tipp: Denken Sie ans Perfekt. Dort steht dieselbe Form.',
+  ieren: 'Verben auf -ieren bekommen kein „ge-“.',
+  untrennbar: 'Verben mit be-, ver-, er-, zer- oder über- bekommen kein „ge-“.',
+  trennbar: 'Trennbares Verb: „ge-“ steht in der Mitte, wie bei „ab|ge|schaltet“.',
+  unregelmaessig: 'Ein unregelmäßiges Verb: Das Partizip II endet auf -en.'
+};
+/* Teile: Subjekt, Modalverb (mit eigener Meldung), optional „nicht“, Partizip II, werden */
+function MT(s, m, p, mm, mitNicht) {
+  const teile = [{ text: s, rolle: 'subjekt' }, Object.assign({ text: m, rolle: 'modalverb' }, mm ? { meldung: mm } : {})];
+  if (mitNicht) teile.push({ text: 'nicht', rolle: 'nicht' });
+  teile.push({ text: p, rolle: 'partizip' }, { text: 'werden', rolle: 'werden' });
+  return teile;
+}
+Lehrwerk.umformen('training-muss', {
+  anweisung: 'Schreiben Sie den Satz im Passiv.',
+  tippRolle: 'partizip',
+  meldungen: MELDUNGEN,
+  tipps: TIPPS,
+  aufgaben: [
+    { id: 'tm1', satz: 'Wir müssen die Lampe reparieren.', loesung: 'Die Lampe muss repariert werden.', optional: ['von uns'], teile: MT('Die Lampe', 'muss', 'repariert', '„wir müssen“ – aber jetzt ist „die Lampe“ das Subjekt. Singular!'), typ: 'ieren' },
+    { id: 'tm2', satz: 'Herr Bayer muss den Strom abschalten.', loesung: 'Der Strom muss abgeschaltet werden.', optional: ['von Herrn Bayer'], teile: MT('Der Strom', 'muss', 'abgeschaltet'), typ: 'trennbar' },
+    { id: 'tm3', satz: 'Wir müssen die Leitern kontrollieren.', loesung: 'Die Leitern müssen kontrolliert werden.', optional: ['von uns'], teile: MT('Die Leitern', 'müssen', 'kontrolliert'), typ: 'ieren' },
+    { id: 'tm4', satz: 'Samira muss die Regeln erklären.', loesung: 'Die Regeln müssen erklärt werden.', optional: ['von Samira'], teile: MT('Die Regeln', 'müssen', 'erklärt', '„Samira muss“ – aber jetzt sind „die Regeln“ das Subjekt. Plural!'), typ: 'untrennbar' },
+    { id: 'tm5', satz: 'Finn muss das Formular unterschreiben.', loesung: 'Das Formular muss unterschrieben werden.', optional: ['von Finn'], teile: MT('Das Formular', 'muss', 'unterschrieben'), tipp: 'Unregelmäßig und mit „unter-“: kein „ge-“, am Ende -en.' },
+    { id: 'tm6', satz: 'Wir müssen den Sicherungskasten abschließen.', loesung: 'Der Sicherungskasten muss abgeschlossen werden.', optional: ['von uns'], teile: MT('Der Sicherungskasten', 'muss', 'abgeschlossen', '„wir müssen“ – aber jetzt ist „der Sicherungskasten“ das Subjekt. Singular!'), tipp: 'Trennbar und unregelmäßig: „ge-“ in der Mitte, am Ende -en: ab|ge|schlossen.' },
+    { id: 'tm7', satz: 'Heike muss das Schild malen.', loesung: 'Das Schild muss gemalt werden.', optional: ['von Heike'], teile: MT('Das Schild', 'muss', 'gemalt'), typ: 'regel' },
+    { id: 'tm8', satz: 'Wir müssen die Spannung prüfen.', loesung: 'Die Spannung muss geprüft werden.', optional: ['von uns'], teile: MT('Die Spannung', 'muss', 'geprüft', '„wir müssen“ – aber jetzt ist „die Spannung“ das Subjekt. Singular!'), typ: 'regel' },
+    { id: 'tm9', satz: 'Herr Bayer muss die Glühbirnen wechseln.', loesung: 'Die Glühbirnen müssen gewechselt werden.', optional: ['von Herrn Bayer'], teile: MT('Die Glühbirnen', 'müssen', 'gewechselt', '„Herr Bayer muss“ – aber jetzt sind „die Glühbirnen“ das Subjekt. Plural!'), typ: 'regel' },
+    { id: 'tm10', satz: 'Wir müssen die Notausgänge freihalten.', loesung: 'Die Notausgänge müssen freigehalten werden.', optional: ['von uns'], teile: MT('Die Notausgänge', 'müssen', 'freigehalten'), tipp: 'Trennbar und unregelmäßig: „ge-“ in der Mitte, am Ende -en: frei|ge|halten.' },
+    { id: 'tm11', satz: 'Finn muss den Elektriker anrufen.', loesung: 'Der Elektriker muss angerufen werden.', optional: ['von Finn'], teile: MT('Der Elektriker', 'muss', 'angerufen'), tipp: 'Trennbar und unregelmäßig: „ge-“ in der Mitte, am Ende -en: an|ge|rufen.' },
+    { id: 'tm12', satz: 'Wir müssen die Werkzeuge wegräumen.', loesung: 'Die Werkzeuge müssen weggeräumt werden.', optional: ['von uns'], teile: MT('Die Werkzeuge', 'müssen', 'weggeräumt'), typ: 'trennbar' }
+  ]
+});
+
+/* ---- 3 · kann, darf, soll ---- */
+Lehrwerk.luecken('mo', {
+  felder: { mo1: ['kann'], mo2: ['sollen'], mo3: ['darf'], mo4: ['können'], mo5: ['soll'], mo6: ['dürfen'], mo7: ['darf'], mo8: ['können'] },
+  pruefen: 'mo-pruefen', rueck: 'mo-rueck', tipp: 'mo-tipp', hinweis: 'mo-hinweis', eindeutig: true
+});
+Lehrwerk.auswahl('quiz-welches', [
+  { id: 'qw1', situation: 'Es ist eine Regel: Ohne Helm darf niemand ins Lager.', text: 'Im Lager ___ ein Helm getragen werden.', optionen: ['muss', 'kann', 'darf'], richtig: ['muss'], nochmal: true,
+    hinweise: { 'kann': 'Dann wäre der Helm nur möglich. Es ist aber eine Regel.', 'darf': 'Dann wäre der Helm nur erlaubt. Es ist aber eine Regel.' }, erklaerung: 'Eine Regel: Es ist nötig. Also „muss“.' },
+  { id: 'qw2', situation: 'Die Lampe ist nicht dringend. Heute oder morgen, beides ist in Ordnung.', text: 'Die Lampe ___ auch morgen repariert werden.', optionen: ['kann', 'muss', 'darf'], richtig: ['kann'], nochmal: true,
+    hinweise: { 'muss': 'Dann müsste es morgen sein. Aber beides ist in Ordnung.', 'darf': 'Niemand verbietet es heute. Es geht um eine Möglichkeit.' }, erklaerung: 'Es ist möglich. Also „kann“.' },
+  { id: 'qw3', situation: 'Frau Melnyk hat gesagt: „Bitte schreiben Sie den Bericht bis Freitag.“', text: 'Der Bericht ___ bis Freitag geschrieben werden.', optionen: ['soll', 'kann', 'darf'], richtig: ['soll'], nochmal: true,
+    hinweise: { 'kann': 'Frau Melnyk möchte es so. Das ist ein Auftrag, nicht nur eine Möglichkeit.', 'darf': 'Frau Melnyk erlaubt es nicht nur. Sie möchte es so.' }, erklaerung: 'Jemand anderes möchte es so: ein Auftrag. Also „soll“.' },
+  { id: 'qw4', situation: 'In der Kaffeeküche ist Essen erlaubt.', text: 'In der Kaffeeküche ___ gegessen werden.', optionen: ['darf', 'muss', 'soll'], richtig: ['darf'], nochmal: true,
+    hinweise: { 'muss': 'Dann müsste man dort essen. Das ist zum Glück keine Pflicht.', 'soll': 'Niemand will, dass man dort isst. Es ist nur erlaubt.' }, erklaerung: 'Es ist erlaubt. Also „darf“. Im Gespräch hört man hier auch „kann“.' },
+  { id: 'qw5', situation: 'Im Lager ist Rauchen verboten.', text: 'Im Lager ___ nicht geraucht werden.', optionen: ['darf', 'muss', 'kann'], richtig: ['darf'], nochmal: true,
+    hinweise: { 'muss': 'Dann wäre Rauchen nur „nicht nötig“. Herr Bayer zündet sich schon eine an … Es ist aber verboten!', 'kann': '„kann nicht“ heißt: Es ist nicht möglich. Es geht aber um ein Verbot.' }, erklaerung: 'Verboten: „darf nicht“. Mehr dazu in Reiter 4.' },
+  { id: 'qw6', situation: 'Pawel braucht die Kartons heute noch, sonst kann er nicht packen.', text: 'Die Kartons ___ heute noch geliefert werden.', optionen: ['müssen', 'dürfen', 'können'], richtig: ['müssen'], nochmal: true,
+    hinweise: { 'dürfen': 'Es geht nicht um eine Erlaubnis. Pawel braucht die Kartons.', 'können': 'Nur möglich? Pawel braucht die Kartons wirklich.' }, erklaerung: 'Es ist nötig. Also „müssen“, Plural.' }
+]);
+Lehrwerk.umformen('training-modal', {
+  anweisung: 'Schreiben Sie den Satz im Passiv.',
+  tippRolle: 'partizip',
+  meldungen: MELDUNGEN,
+  tipps: TIPPS,
+  aufgaben: [
+    { id: 'to1', satz: 'Wir können die Lampe morgen reparieren.', loesung: 'Die Lampe kann morgen repariert werden.', weitere: ['Morgen kann die Lampe repariert werden.'], optional: ['von uns'], teile: MT('Die Lampe', 'kann', 'repariert', '„wir können“ – aber jetzt ist „die Lampe“ das Subjekt. Singular!'), typ: 'ieren' },
+    { id: 'to2', satz: 'Wir dürfen den Sicherungskasten nicht öffnen.', loesung: 'Der Sicherungskasten darf nicht geöffnet werden.', optional: ['von uns'], teile: MT('Der Sicherungskasten', 'darf', 'geöffnet', '„wir dürfen“ – aber jetzt ist „der Sicherungskasten“ das Subjekt. Singular!', true), typ: 'regel' },
+    { id: 'to3', satz: 'Herr Bayer soll die Leitern prüfen.', loesung: 'Die Leitern sollen geprüft werden.', optional: ['von Herrn Bayer'], teile: MT('Die Leitern', 'sollen', 'geprüft', '„Herr Bayer soll“ – aber jetzt sind „die Leitern“ das Subjekt. Plural!'), typ: 'regel' },
+    { id: 'to4', satz: 'Wir können die Werkzeuge im Keller abholen.', loesung: 'Die Werkzeuge können im Keller abgeholt werden.', weitere: ['Im Keller können die Werkzeuge abgeholt werden.'], optional: ['von uns'], teile: MT('Die Werkzeuge', 'können', 'abgeholt'), typ: 'trennbar' },
+    { id: 'to5', satz: 'Wir dürfen die Notausgänge nicht zustellen.', loesung: 'Die Notausgänge dürfen nicht zugestellt werden.', optional: ['von uns'], teile: MT('Die Notausgänge', 'dürfen', 'zugestellt', null, true), typ: 'trennbar' },
+    { id: 'to6', satz: 'Finn soll das Protokoll schreiben.', loesung: 'Das Protokoll soll geschrieben werden.', optional: ['von Finn'], teile: MT('Das Protokoll', 'soll', 'geschrieben'), typ: 'unregelmaessig' },
+    { id: 'to7', satz: 'Wir können den Termin verschieben.', loesung: 'Der Termin kann verschoben werden.', optional: ['von uns'], teile: MT('Der Termin', 'kann', 'verschoben', '„wir können“ – aber jetzt ist „der Termin“ das Subjekt. Singular!'), tipp: 'Unregelmäßig und mit „ver-“: kein „ge-“, am Ende -en, und der Vokal ändert sich: verschoben.' },
+    { id: 'to8', satz: 'Herr Bayer darf die Kaffeemaschine nicht reparieren.', loesung: 'Die Kaffeemaschine darf nicht repariert werden.', optional: ['von Herrn Bayer'], teile: MT('Die Kaffeemaschine', 'darf', 'repariert', null, true), typ: 'ieren' },
+    { id: 'to9', satz: 'Samira soll die neuen Kollegen einweisen.', loesung: 'Die neuen Kollegen sollen eingewiesen werden.', optional: ['von Samira'], teile: MT('Die neuen Kollegen', 'sollen', 'eingewiesen', '„Samira soll“ – aber jetzt sind „die neuen Kollegen“ das Subjekt. Plural!'), tipp: 'Trennbar und unregelmäßig: „ge-“ in der Mitte, am Ende -en: ein|ge|wiesen.' },
+    { id: 'to10', satz: 'Wir müssen die Lampe heute nicht austauschen.', loesung: 'Die Lampe muss heute nicht ausgetauscht werden.', weitere: ['Heute muss die Lampe nicht ausgetauscht werden.'], optional: ['von uns'], teile: MT('Die Lampe', 'muss', 'ausgetauscht', '„wir müssen“ – aber jetzt ist „die Lampe“ das Subjekt. Singular!', true), typ: 'trennbar' }
+  ]
+});
+
+/* ---- 4 · Darf nicht oder muss nicht? ---- */
+const DN = ['darf nicht', 'muss nicht'];
+Lehrwerk.auswahl('quiz-nicht', [
+  { id: 'dn1', situation: 'Die Lampe ist neu. Ein Austausch ist nicht nötig.', text: 'Die Lampe ___ ausgetauscht werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
+    hinweise: { 'darf nicht': 'Verboten ist das nicht. Es ist nur nicht nötig.' }, erklaerung: 'Nicht nötig: „muss nicht“.' },
+  { id: 'dn2', situation: 'Am Sicherungskasten hängt Heikes Schild: „Nicht einschalten!“', text: 'Die Sicherung ___ eingeschaltet werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
+    hinweise: { 'muss nicht': 'Dann dürfte man sie einschalten, man muss nur nicht. <span class="folge">Herr Bayer steht aber noch auf der Leiter!</span>' }, erklaerung: 'Verboten: „darf nicht“.' },
+  { id: 'dn3', situation: 'Der Notausgang ist für den Notfall da.', text: 'Der Notausgang ___ zugestellt werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
+    hinweise: { 'muss nicht': 'Dann dürfte man ihn zustellen. Im Notfall kommt dann niemand mehr raus.' }, erklaerung: 'Verboten: „darf nicht“.' },
+  { id: 'dn4', situation: 'Die Kaffeemaschine funktioniert wieder einwandfrei.', text: 'Die Kaffeemaschine ___ repariert werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
+    hinweise: { 'darf nicht': 'Verboten ist das nicht. <span class="folge">Herr Bayer wäre sehr beleidigt.</span> Es ist nur nicht nötig.' }, erklaerung: 'Nicht nötig: „muss nicht“.' },
+  { id: 'dn5', situation: 'Die Leiter hat einen Riss.', text: 'Die Leiter ___ benutzt werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
+    hinweise: { 'muss nicht': 'Dann dürfte man sie benutzen. Mit einem Riss ist das gefährlich.' }, erklaerung: 'Verboten: „darf nicht“.' },
+  { id: 'dn6', situation: 'Das Formular ist schon ausgefüllt.', text: 'Das Formular ___ noch einmal ausgefüllt werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
+    hinweise: { 'darf nicht': 'Verboten ist es nicht. Es ist nur nicht nötig.' }, erklaerung: 'Nicht nötig: „muss nicht“.' },
+  { id: 'dn7', situation: 'Die Daten der Kunden sind vertraulich.', text: 'Die Kundendaten ___ weitergegeben werden.', optionen: DN, richtig: ['darf nicht'], nochmal: true,
+    hinweise: { 'muss nicht': 'Dann dürfte man sie weitergeben. Das ist aber verboten.' }, erklaerung: 'Verboten: „darf nicht“.' },
+  { id: 'dn8', situation: 'Die Rechnung ist schon bezahlt.', text: 'Die Rechnung ___ noch einmal bezahlt werden.', optionen: DN, richtig: ['muss nicht'], nochmal: true,
+    hinweise: { 'darf nicht': 'Verboten ist das nicht. Aber es wäre schade ums Geld.' }, erklaerung: 'Nicht nötig: „muss nicht“. Nora wäre trotzdem entsetzt.' }
+]);
+Lehrwerk.umformen('sprechen-schilder', {
+  modus: 'sprechen',
+  aufgaben: [
+    { id: 'sch1', satz: 'Schild im Lager: „Rauchen verboten“', anweisung: 'Beginnen Sie mit „Hier“.', loesung: 'Hier darf nicht geraucht werden.' },
+    { id: 'sch2', satz: 'Schild im Lager: „Helm tragen!“', anweisung: 'Beginnen Sie mit „Hier“.', loesung: 'Hier muss ein Helm getragen werden.' },
+    { id: 'sch3', satz: 'Schild an der Tür: „Notausgang freihalten“', anweisung: 'Beginnen Sie mit „Der Notausgang“.', loesung: 'Der Notausgang muss freigehalten werden. – Oder: Der Notausgang darf nicht zugestellt werden.' },
+    { id: 'sch4', satz: 'Heikes Schild am Sicherungskasten: „Nicht einschalten!“', anweisung: 'Beginnen Sie mit „Die Sicherung“.', loesung: 'Die Sicherung darf nicht eingeschaltet werden.' },
+    { id: 'sch5', satz: 'Schild an der Brandschutztür: „Tür bitte schließen“', anweisung: 'Beginnen Sie mit „Die Tür“.', loesung: 'Die Tür muss geschlossen werden. – Oder: Die Tür soll geschlossen werden.' },
+    { id: 'sch6', satz: 'Schild im Serverraum: „Essen und Trinken verboten“', anweisung: 'Beginnen Sie mit „Hier“.', loesung: 'Hier darf nicht gegessen und getrunken werden.' },
+    { id: 'sch7', satz: 'Schild an der Laderampe: „Handschuhe tragen!“', anweisung: 'Beginnen Sie mit „Hier“.', loesung: 'Hier müssen Handschuhe getragen werden.' },
+    { id: 'sch8', satz: 'Schild vor dem Eingang: „Rasen nicht betreten“', anweisung: 'Beginnen Sie mit „Der Rasen“.', loesung: 'Der Rasen darf nicht betreten werden.' }
+  ]
+});
+
+/* ---- 5 · Bei Ihnen im Betrieb ---- */
+Lehrwerk.frei('regeln-betrieb');
+Lehrwerk.ergebnis({ quelle: 'blatt-betrieb', knopf: 'betrieb-kopieren', titel: 'Passiv mit Modalverb: Regeln an meinem Arbeitsplatz' });
+
+Lehrwerk.abschluss();
+</script>
+</body>
+</html>

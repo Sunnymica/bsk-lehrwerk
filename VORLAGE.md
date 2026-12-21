@@ -535,6 +535,10 @@ gewertet wird, gilt als Fehler.
 ```
 Dritter Parameter: `Lehrwerk.auswahl('box', fragen, { aufdecken: 'element-id' })` – das Element (z. B. eine Regel mit `hidden`) erscheint, sobald alle Fragen gelöst sind.
 
+### Szene ohne Porträt
+
+`Lehrwerk.szene(ziel, zeilen)` – für Figuren ohne Bild in `assets/figuren/` (z. B. Herr Bayer, Heike) gibt es seit 21.12.2026 `initial: 'B'`: Statt des Porträts erscheint ein Kreis mit Initiale (`.gespraech__bild--initial`). Sobald das Porträt da ist, `initial` einfach weglassen. Erster Einsatz: `grammatik/passiv-modalverben.html`.
+
 ### Datenformat Lückenklick
 
 `Lehrwerk.lueckenklick('box', { frage: 'Wohin kommt', aufgaben: [{ id, einsetzen: 'anrufen', woerter: ['Ich', 'muss', 'Pawel', 'heute'], ende: '.', richtig: [4], hinweis: 'Da nicht. …', erklaerung: 'Ich muss Pawel heute anrufen.' }] })` – Lücke 0 steht vor dem ersten Wort, Lücke n nach dem letzten. Klassen: `.lueckenklick-satz`, `.lueckenklick-slot`.

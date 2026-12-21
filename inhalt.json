@@ -1113,6 +1113,20 @@
               "status": "in-arbeit"
             },
             {
+              "titel": "Das Passiv · Folge 3: Was muss erledigt werden?",
+              "beschreibung": "Das Passiv mit Modalverb: muss, kann, darf und soll … werden, Singular und Plural, und der Unterschied zwischen „darf nicht“ (verboten) und „muss nicht“ (nicht nötig). Mit Herrn Bayer und der Lampe.",
+              "pfad": "passiv-modalverben.html",
+              "niveau": "B1",
+              "dauer": "5 Lernabschnitte",
+              "fertigkeiten": [
+                "Üben",
+                "Lesen",
+                "Schreiben",
+                "Sprechen"
+              ],
+              "status": "in-arbeit"
+            },
+            {
               "titel": "Passiv",
               "beschreibung": "Formen und Zeiten, der Agensanschluss mit von, durch und mit, Vorgang gegen Zustand — dazu Dativverben, unpersönliches Passiv und die Frage, wen man weglässt.",
               "pfad": "passiv.html",

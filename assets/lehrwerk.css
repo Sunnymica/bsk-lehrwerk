@@ -740,6 +740,17 @@ mark { background: var(--sand); padding: 0 0.2rem; border-radius: 3px; }
   background: var(--karte);
   box-shadow: 0 0 0 3px var(--karte), 0 2px 8px rgba(34, 34, 43, 0.14);
 }
+/* Figur ohne Porträt (noch): Kreis mit Initiale, seit 21.12.2026 */
+.gespraech__bild--initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--tinte, #22222b);
+  background: var(--sand, #efe6d6);
+}
 .gespraech__blase {
   max-width: 36rem;
   margin: 0;

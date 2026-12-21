@@ -2401,7 +2401,9 @@ window.Lehrwerk = (function () {
     const wurzel = (document.body && document.body.dataset.root) || '';
     const html = '<div class="gespraech">' + zeilen.map(z =>
       '<div class="gespraech__zeile' + (z.b ? ' gespraech__zeile--b' : '') + '">' +
-      '<img class="gespraech__bild" src="' + wurzel + 'assets/figuren/' + z.wer + '.webp" alt="">' +
+      (z.initial
+        ? '<span class="gespraech__bild gespraech__bild--initial" aria-hidden="true">' + z.initial + '</span>'
+        : '<img class="gespraech__bild" src="' + wurzel + 'assets/figuren/' + z.wer + '.webp" alt="">') +
       '<p class="gespraech__blase"><span class="gespraech__name">' + z.name + '</span>' + z.text + '</p></div>'
     ).join('') + '</div>';
     const el = typeof ziel === 'string' ? document.getElementById(ziel) : ziel;
