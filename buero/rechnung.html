@@ -86,6 +86,7 @@
       <ul>
         <li><button class="knopf rech-jump" type="button" data-rech-tab="reklamieren" data-rech-sprung="rech-brueckner">Wie der Lieferant sich herausredet</button> (10–15 Min.): Passiv in der Vergangenheit: „Die Menge wurde falsch übertragen.“ Wer hat den Fehler gemacht? Das sagt er nicht.</li>
         <li><button class="knopf rech-jump" type="button" data-rech-tab="schriftlich" data-rech-sprung="rech-modal">Was muss passieren?</button> (10 Min.): Passiv mit Modalverb: „Die Rechnung muss korrigiert werden.“ Sätze bauen, dann die eigene E-Mail prüfen.</li>
+        <li><button class="knopf rech-jump" type="button" data-rech-tab="schriftlich" data-rech-sprung="rech-drill">Muss oder müssen?</button> (15 Min.): Training Passiv mit Modalverb: Singular und Plural, Aktiv → Passiv, Fehler reparieren, dann über den eigenen Arbeitsplatz sprechen.</li>
         <li><button class="knopf rech-jump" type="button" data-rech-tab="entscheiden" data-rech-sprung="rech-skonto">Sofort bezahlen oder warten?</button> (15 Min.): Lohnt sich der Skonto? Eine Entscheidung treffen und in drei Sätzen begründen.</li>
       </ul>
     </section>
@@ -542,6 +543,57 @@
   </div>
   <div id="satzfolge-modal"></div>
 
+  <!-- Drillblock Passiv mit Modalverb (21.12.2026) -->
+  <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Training · 1</strong>
+    <h2 id="rech-drill" data-rech-ziel tabindex="-1">Muss oder müssen?</h2>
+    <p>Schauen Sie auf das Subjekt: Singular oder Plural? Das Modalverb richtet sich danach.</p>
+  </div>
+  <div class="merker">
+    <span class="marke-merker">Singular und Plural</span>
+    <p class="satzbau"><span class="subj">Die Rechnung</span> <span class="verb">muss</span> heute <span class="verb">geprüft werden</span>.</p>
+    <p class="satzbau"><span class="subj">Die Rechnungen</span> <span class="verb">müssen</span> heute <span class="verb">geprüft werden</span>.</p>
+    <p>Nur das Modalverb ändert sich. „geprüft werden“ am Ende bleibt immer gleich.</p>
+  </div>
+  <div id="quiz-modal-numerus"></div>
+
+  <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Training · 2</strong>
+    <h2>Aus Aktiv wird Passiv</h2>
+    <p>Nora macht eine Liste für morgen. Schreiben Sie jeden Satz im Passiv. Wer die Arbeit macht, lassen Sie weg.</p>
+  </div>
+  <div class="merker">
+    <span class="marke-merker">So geht's</span>
+    <p class="satzbau"><span class="subj">Wir</span> <span class="verb">müssen</span> die Rechnung <span class="verb">prüfen</span>.</p>
+    <p class="satzbau"><span class="subj">Die Rechnung</span> <span class="verb">muss</span> <span class="verb">geprüft werden</span>.</p>
+    <p>Die Sache wird zum Subjekt. Das Modalverb passt sich an: aus „wir müssen“ wird „die Rechnung muss“. Am Ende: Partizip II + „werden“.</p>
+  </div>
+  <div id="umformen-modal"></div>
+
+  <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Training · 3</strong>
+    <h2>Finn hat es eilig</h2>
+    <p>Finn hat schnell ein paar Notizen geschrieben. In jedem Satz steckt genau ein Fehler. Schreiben Sie den Satz richtig.</p>
+  </div>
+  <div id="umformen-modal-fehler"></div>
+
+  <div class="differenzierung differenzierung--weiter">
+    <strong class="differenzierung__stufe">Sprechen</strong>
+    <h2>Was muss bei Ihnen noch erledigt werden?</h2>
+  </div>
+  <div class="auftrag"><span class="auftrag-marke">Zu zweit · 10 Minuten</span><p>Denken Sie an Ihren Arbeitsplatz. Sagen Sie drei Sätze: Was muss heute noch gemacht werden? Was kann warten? Was darf nicht passieren? Ihre Partnerin oder Ihr Partner fragt: „Und bis wann?“ Dann tauschen Sie.</p></div>
+  <div class="kasten">
+    <p class="satz">Heute muss … noch … werden. · Heute müssen … noch … werden. · … kann auch morgen … werden. · … darf auf keinen Fall … werden.</p>
+    <p><strong>Partizipien zur Auswahl:</strong> geprüft · verschickt · bezahlt · bestellt · beantwortet · unterschrieben · abgeholt · ausgeliefert · eingeräumt · kontrolliert · geputzt · vergessen</p>
+  </div>
+  <details class="kasten">
+    <summary>Beispiele (erst nach dem Sprechen öffnen)</summary>
+    <p>Heute müssen noch zwanzig Pakete ausgeliefert werden. – Und bis wann? – Bis 18 Uhr.</p>
+    <p>Die Bestellung kann auch morgen verschickt werden.</p>
+    <p>Der Schlüssel darf auf keinen Fall vergessen werden.</p>
+  </details>
+  <textarea class="feld" id="modal-betrieb" rows="4" data-ergebnis-label="Was bei mir noch erledigt werden muss" placeholder="Ihre drei Sätze (freiwillig)"></textarea>
+
   <div class="differenzierung differenzierung--weiter">
     <strong class="differenzierung__stufe">Schreiben</strong>
     <h2 id="rech-mail" data-rech-ziel tabindex="-1">Noras E-Mail an Herrn Brückner</h2>
@@ -826,6 +878,75 @@ Lehrwerk.satzfolge('satzfolge-modal',{
     {id:'mo4',anfang:'',ende:'.',teile:[T('s','Der Einzelpreis','subjekt'),T('v','muss','verb'),T('k','auf 0,42 €','praep'),T('p','geändert','verb'),T('w','werden','verb')],loesungen:[['s','v','k','p','w']],erklaerung:'Der Einzelpreis · muss · auf 0,42 € · geändert · werden.'}
   ]
 });
+/* Drillblock Passiv mit Modalverb (21.12.2026) */
+Lehrwerk.auswahl('quiz-modal-numerus',[
+  {id:'mn1',text:'Die Rechnung ___ heute noch geprüft werden.',optionen:['muss','müssen'],richtig:['muss'],erklaerung:'Die Rechnung: Singular → muss.'},
+  {id:'mn2',text:'Die Belege ___ bis morgen kopiert werden.',optionen:['muss','müssen'],richtig:['müssen'],erklaerung:'Die Belege: Plural → müssen.'},
+  {id:'mn3',text:'Der Betrag ___ erst nach Eingang der korrigierten Rechnung überwiesen werden.',optionen:['kann','können'],richtig:['kann'],erklaerung:'Der Betrag: Singular → kann.'},
+  {id:'mn4',text:'Die Lieferscheine ___ morgen abgeholt werden.',optionen:['kann','können'],richtig:['können'],erklaerung:'Die Lieferscheine: Plural → können.'},
+  {id:'mn5',text:'Die alte Rechnung ___ bitte storniert werden.',optionen:['soll','sollen'],richtig:['soll'],erklaerung:'Die alte Rechnung: Singular → soll.'},
+  {id:'mn6',text:'Die Zahlungserinnerungen ___ heute verschickt werden.',optionen:['muss','müssen'],richtig:['müssen'],erklaerung:'Die Zahlungserinnerungen: Plural → müssen.'},
+  {id:'mn7',text:'Die Skontofrist ___ nicht verpasst werden.',optionen:['darf','dürfen'],richtig:['darf'],erklaerung:'Die Skontofrist: Singular → darf.'},
+  {id:'mn8',text:'Bis Freitag ___ alle offenen Rechnungen bezahlt werden.',optionen:['muss','müssen'],richtig:['müssen'],hinweise:{'muss':'Achtung: Das Subjekt steht hier nach dem Modalverb. Wer wird bezahlt? Alle offenen Rechnungen – Plural.'},nochmal:true,erklaerung:'Das Subjekt steht hinter dem Modalverb: alle offenen Rechnungen → Plural → müssen.'},
+  {id:'mn9',text:'Heute ___ nur noch eine Mahnung geschrieben werden.',optionen:['kann','können'],richtig:['kann'],hinweise:{'können':'Achtung: Das Subjekt steht hier nach dem Modalverb. Wie viele Mahnungen? Nur eine – Singular.'},nochmal:true,erklaerung:'Das Subjekt steht hinter dem Modalverb: eine Mahnung → Singular → kann.'},
+  {id:'mn10',text:'Morgen ___ die korrigierten Rechnungen gebucht werden.',optionen:['soll','sollen'],richtig:['sollen'],hinweise:{'soll':'Achtung: Das Subjekt steht hier nach dem Modalverb. Wer wird gebucht? Die korrigierten Rechnungen – Plural.'},nochmal:true,erklaerung:'Das Subjekt steht hinter dem Modalverb: die korrigierten Rechnungen → Plural → sollen.'}
+]);
+const modalMeldungen = {
+  subjekt: 'Beginnen Sie mit der Sache aus dem Aktivsatz. Mit ihr passiert etwas.',
+  'subjekt-artikel': 'Prüfen Sie den Artikel. Das neue Subjekt steht im Nominativ: der, die, das – nicht „den“.',
+  modalverb: 'Prüfen Sie das Modalverb. Es richtet sich nach dem neuen Subjekt: Singular oder Plural?',
+  partizip: 'Prüfen Sie das Partizip II. Es ist dieselbe Form wie im Perfekt.',
+  werden: 'Am Ende fehlt etwas: Nach dem Partizip II steht noch „werden“.',
+  stellung: 'Alle Wörter stimmen. Prüfen Sie die Reihenfolge: das Modalverb auf Position 2, am Ende das Partizip II und dann „werden“.',
+  zuviel: 'Da steht ein Wort zu viel. Wer die Arbeit macht, ist hier nicht wichtig.',
+  optional: 'Geht auch. Aber hier ist nicht wichtig, wer es macht. Sie können „von …“ weglassen.'
+};
+const modalTipps = {
+  regel: 'Tipp: Denken Sie ans Perfekt. Dort steht dieselbe Form.',
+  ieren: 'Verben auf -ieren bekommen kein „ge-“.',
+  untrennbar: 'Verben mit be-, ver-, er- oder über- bekommen kein „ge-“.',
+  trennbar: 'Trennbares Verb: „ge-“ steht in der Mitte, wie bei „frei|ge|geben“.',
+  unregelmaessig: 'Ein unregelmäßiges Verb: Das Partizip II endet auf -en.'
+};
+const MT = (s, m, p, mm) => [{text:s,rolle:'subjekt'},Object.assign({text:m,rolle:'modalverb'},mm?{meldung:mm}:{}),{text:p,rolle:'partizip'},{text:'werden',rolle:'werden'}];
+Lehrwerk.umformen('umformen-modal',{
+  anweisung:'Schreiben Sie den Satz im Passiv.',
+  tippRolle:'partizip',
+  meldungen:modalMeldungen,
+  tipps:modalTipps,
+  aufgaben:[
+    {id:'pm1',satz:'Wir müssen die Rechnung prüfen.',loesung:'Die Rechnung muss geprüft werden.',optional:['von uns'],teile:MT('Die Rechnung','muss','geprüft','„wir müssen“ – aber jetzt ist „die Rechnung“ das Subjekt. Singular! Und das Modalverb muss im Satz bleiben.'),typ:'regel'},
+    {id:'pm2',satz:'Wir müssen die Belege kopieren.',loesung:'Die Belege müssen kopiert werden.',optional:['von uns'],teile:MT('Die Belege','müssen','kopiert','„die Belege“ ist Plural. Welche Form hat das Modalverb?'),typ:'ieren'},
+    {id:'pm3',satz:'Nora muss den Lieferschein suchen.',loesung:'Der Lieferschein muss gesucht werden.',optional:['von Nora'],teile:MT('Der Lieferschein','muss','gesucht','„Nora muss“ – und jetzt? „Der Lieferschein“ ist auch Singular, das Modalverb bleibt gleich.'),typ:'regel'},
+    {id:'pm4',satz:'Wir können den Betrag erst morgen überweisen.',loesung:'Der Betrag kann erst morgen überwiesen werden.',weitere:['Erst morgen kann der Betrag überwiesen werden.'],optional:['von uns'],teile:MT('Der Betrag','kann','überwiesen'),tipp:'„überweisen“ ist die Grundform. Das Partizip II heißt „überwiesen“: kein „ge-“, und der Vokal ändert sich.'},
+    {id:'pm5',satz:'Herr Brückner soll die alte Rechnung stornieren.',loesung:'Die alte Rechnung soll storniert werden.',optional:['von Herrn Brückner'],teile:MT('Die alte Rechnung','soll','storniert'),typ:'ieren'},
+    {id:'pm6',satz:'Wir müssen die Mahnungen heute verschicken.',loesung:'Die Mahnungen müssen heute verschickt werden.',weitere:['Heute müssen die Mahnungen verschickt werden.'],optional:['von uns'],teile:MT('Die Mahnungen','müssen','verschickt'),typ:'untrennbar'},
+    {id:'pm7',satz:'Finn muss den Brief öffnen.',loesung:'Der Brief muss geöffnet werden.',optional:['von Finn'],teile:MT('Der Brief','muss','geöffnet'),typ:'regel'},
+    {id:'pm8',satz:'Wir dürfen die Skontofrist nicht verpassen.',loesung:'Die Skontofrist darf nicht verpasst werden.',optional:['von uns'],teile:MT('Die Skontofrist','darf','verpasst','„wir dürfen“ – aber jetzt ist „die Skontofrist“ das Subjekt. Singular!'),typ:'untrennbar'},
+    {id:'pm9',satz:'Frau Melnyk muss die Überweisungen freigeben.',loesung:'Die Überweisungen müssen freigegeben werden.',optional:['von Frau Melnyk'],teile:MT('Die Überweisungen','müssen','freigegeben','„Frau Melnyk muss“ – aber jetzt sind „die Überweisungen“ das Subjekt. Plural!'),tipp:'Trennbar und unregelmäßig: „ge-“ steht in der Mitte, am Ende -en: frei|ge|geben.'},
+    {id:'pm10',satz:'Wir können die Rechnung jetzt bezahlen.',loesung:'Die Rechnung kann jetzt bezahlt werden.',weitere:['Jetzt kann die Rechnung bezahlt werden.'],optional:['von uns'],teile:MT('Die Rechnung','kann','bezahlt','„wir können“ – aber jetzt ist „die Rechnung“ das Subjekt. Singular!'),typ:'untrennbar'},
+    {id:'pm11',satz:'Nora muss den Betrag nachrechnen.',loesung:'Der Betrag muss nachgerechnet werden.',optional:['von Nora'],teile:MT('Der Betrag','muss','nachgerechnet'),typ:'trennbar',tipp:'Trennbares Verb: „ge-“ steht in der Mitte: nach|ge|rechnet.'},
+    {id:'pm12',satz:'Wir müssen die Zahlungserinnerungen schreiben.',loesung:'Die Zahlungserinnerungen müssen geschrieben werden.',optional:['von uns'],teile:MT('Die Zahlungserinnerungen','müssen','geschrieben'),typ:'unregelmaessig'}
+  ]
+});
+Lehrwerk.umformen('umformen-modal-fehler',{
+  anweisung:'Hier stimmt etwas nicht. Schreiben Sie den Satz richtig.',
+  tippRolle:'partizip',
+  meldungen:Object.assign({}, modalMeldungen, {
+    subjekt:'Das Subjekt war schon richtig. Lassen Sie es am Anfang stehen.',
+    stellung:'Alle Wörter stimmen jetzt. Prüfen Sie die Reihenfolge: das Modalverb auf Position 2, am Ende das Partizip II und dann „werden“.'
+  }),
+  tipps:modalTipps,
+  aufgaben:[
+    {id:'pf1',satz:'Die Rechnung muss bis morgen korrigiert.',loesung:'Die Rechnung muss bis morgen korrigiert werden.',teile:MT('Die Rechnung','muss','korrigiert'),typ:'ieren'},
+    {id:'pf2',satz:'Die Belege muss heute kopiert werden.',loesung:'Die Belege müssen heute kopiert werden.',teile:MT('Die Belege','müssen','kopiert'),typ:'ieren'},
+    {id:'pf3',satz:'Der Betrag kann erst morgen überweisen werden.',loesung:'Der Betrag kann erst morgen überwiesen werden.',teile:MT('Der Betrag','kann','überwiesen'),tipp:'Nach „kann“ und vor „werden“ steht das Partizip II: überwiesen.'},
+    {id:'pf4',satz:'Die Mahnung muss werden heute verschickt.',loesung:'Die Mahnung muss heute verschickt werden.',teile:MT('Die Mahnung','muss','verschickt'),typ:'untrennbar'},
+    {id:'pf5',satz:'Die alte Rechnung soll storniert wird.',loesung:'Die alte Rechnung soll storniert werden.',teile:MT('Die alte Rechnung','soll','storniert'),typ:'ieren'},
+    {id:'pf6',satz:'Die Lieferscheine können morgen abholen werden.',loesung:'Die Lieferscheine können morgen abgeholt werden.',teile:MT('Die Lieferscheine','können','abgeholt'),typ:'trennbar',tipp:'Trennbares Verb: „ge-“ steht in der Mitte: ab|ge|holt.'}
+  ]
+});
+Lehrwerk.frei('modal-betrieb');
 Lehrwerk.frei('mail-brueckner');
 
 /* ---- 5 · Zahlen oder warten? ---- */
