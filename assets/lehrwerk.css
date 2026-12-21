@@ -1013,3 +1013,16 @@ details > summary .symbol { margin-top: -0.2rem; }
 
 /* Passiv-Familie: Übersicht, die mit jeder Folge wächst (21.12.2026). Neue Zeile hervorgehoben. */
 .passiv-familie__neu td { background: var(--himmel); font-weight: 600; }
+
+/* Tabellen, die auf schmalen Bildschirmen untereinander stehen (21.12.2026, Hinweis Leo).
+   Jede Zelle bekommt data-label mit der Spaltenüberschrift. */
+@media (max-width: 560px) {
+  .tabelle-stapeln, .tabelle-stapeln tbody, .tabelle-stapeln tr, .tabelle-stapeln td { display: block; width: 100%; }
+  .tabelle-stapeln thead { display: none; }
+  .tabelle-stapeln tr { margin: 0 0 .7rem; border: 1px solid var(--linie); border-radius: 8px; overflow: hidden; background: #fff; }
+  .tabelle-stapeln td { border: 0; padding: .35rem .7rem; }
+  .tabelle-stapeln td[data-label]::before {
+    content: attr(data-label); display: block; font-family: var(--mono); font-size: .68rem;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--gedimmt); margin-bottom: .1rem;
+  }
+}
