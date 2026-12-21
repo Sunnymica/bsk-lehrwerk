@@ -1010,3 +1010,6 @@ details > summary .symbol { margin-top: -0.2rem; }
   text-align: center;
 }
 .bildreihe--einzeln { grid-template-columns: minmax(0, 24rem); margin: 0.2rem 0 0.6rem; }
+
+/* Passiv-Familie: Übersicht, die mit jeder Folge wächst (21.12.2026). Neue Zeile hervorgehoben. */
+.passiv-familie__neu td { background: var(--himmel); font-weight: 600; }

@@ -963,14 +963,33 @@ window.Lehrwerk = (function () {
       span.textContent = text;
       bau.appendChild(span);
     }
-    function baustein(t, gesetzt) {
+    /* Groß- und Kleinschreibung nach Position (seit 21.12.2026, Hinweis Leo):
+       Am Satzanfang groß, sonst Artikel, Präpositionen, Pronomen und Adverbien klein.
+       Namen, Nomen, „Sie“/„Ihr“ (Höflichkeitsform) und ganze Sätze bleiben, wie sie sind.
+       Im Vorrat stehen die kleinen Wörter klein – sonst verrät die Großschreibung die Position. */
+    const KLEIN = new Set(('der die das den dem des ein eine einen einem einer eines am im ins zum zur vom beim ' +
+      'an auf aus bei mit nach seit von zu für um über unter vor hinter neben zwischen durch gegen ohne bis ' +
+      'wegen trotz während laut gemäß bezüglich aufgrund heute gestern morgen vorgestern übermorgen zuerst dann danach ' +
+      'jetzt sofort schon noch auch leider bitte deshalb deswegen daher trotzdem außerdem hier dort da gleich bald ' +
+      'immer oft nie manchmal erst nur vielleicht inzwischen bereits wir ich er es man du mich mir dich dir ihn ihm ' +
+      'uns euch alle viele jeder jede jedes jeden dieser diese dieses diesen diesem kein keine keinen keinem ' +
+      'mein meine meinen meinem unser unsere unseren unserem sein seine seinen seinem nicht wann wo warum wie was ' +
+      'wer wen wem welche welcher welches ob dass weil wenn als obwohl damit nachdem bevor').split(' '));
+    function anzeige(text, ersterImSatz) {
+      const s = String(text || '');
+      if (!s || /[.!?]\s*$/.test(s)) return s;            /* ganze Sätze nicht anfassen */
+      if (ersterImSatz) return s.charAt(0).toUpperCase() + s.slice(1);
+      const wort = s.split(/\s+/)[0];
+      return KLEIN.has(wort.toLowerCase()) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+    }
+    function baustein(t, gesetzt, ersterImSatz) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = klasse(t.typ);
       b.dataset.id = t.id;
       const text = document.createElement('span');
       text.className = 'satzteil-text';
-      text.textContent = t.text;
+      text.textContent = anzeige(t.text, !!ersterImSatz);
       b.appendChild(text);
       const label = typName(t.typ);
       if (label) {
@@ -981,7 +1000,7 @@ window.Lehrwerk = (function () {
         b.dataset.typLabel = label;
       }
       b.title = gesetzt ? 'Zurück in den Vorrat' : 'An den Satz anhängen';
-      b.setAttribute('aria-label', t.text + (label ? ', ' + label : '') + (gesetzt ? ' aus dem Satz entfernen' : ' an den Satz anhängen'));
+      b.setAttribute('aria-label', text.textContent + (label ? ', ' + label : '') + (gesetzt ? ' aus dem Satz entfernen' : ' an den Satz anhängen'));
       b.addEventListener('click', () => {
         bau.classList.remove('richtig', 'falsch');
         rueck.hidden = true;
@@ -1007,7 +1026,8 @@ window.Lehrwerk = (function () {
         leer.textContent = 'Satzbausteine hier einsetzen';
         bau.appendChild(leer);
       } else {
-        gelegt.forEach(id => { if (map[id]) bau.appendChild(baustein(map[id], true)); });
+        const ohneAnfang = !String(a.anfang || '').trim();
+        gelegt.forEach((id, i) => { if (map[id]) bau.appendChild(baustein(map[id], true, ohneAnfang && i === 0)); });
       }
       fest(a.ende);
 

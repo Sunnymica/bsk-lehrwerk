@@ -7,7 +7,7 @@
 <title>Das Passiv · Folge 2 – Berufssprachkurs</title>
 <link rel="stylesheet" href="../assets/basis.css?v=20261103d">
 <link rel="stylesheet" href="../assets/platform.css?v=20261103d">
-<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261207a">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261221b">
 <link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
 <script src="../data/homework.js" defer></script>
 <script src="../assets/platform.js?v=20261103d"></script>
@@ -81,18 +81,12 @@
     <h2>Wieder im Büro</h2>
     <div id="dialog-zurueck"></div>
 
-    <h2>Sortieren Sie die Sätze</h2>
-    <p class="anleitung">Alle Sätze kommen aus dem Gespräch. Wann passiert es? Klicken Sie einen Satz an und dann die passende Gruppe.</p>
-    <div id="sortieren-zeiten"></div>
-    <div class="knopfreihe"><button class="knopf" id="sortieren-zeiten-pruefen" type="button">Prüfen</button></div>
-    <p class="rueckmeldung" id="sortieren-zeiten-rueck" hidden></p>
-
     <div class="kasten">
       <h3>Wozu brauche ich das Passiv in der Vergangenheit?</h3>
       <p>Wenn Sie berichten, was erledigt wurde, und nicht, wer es gemacht hat: im Arbeitsbericht, im Protokoll, in einer Reklamation.</p>
       <p class="satzbau">Die Ware <span class="verb">wurde</span> am Mittwoch <span class="verb">geliefert</span>. → Wer sie gebracht hat, ist egal.</p>
       <h3>Warum gibt es zwei Formen?</h3>
-      <p>Wie im Aktiv hat das Deutsche zwei Vergangenheiten: Präteritum und Perfekt. Beide sagen: Es ist schon passiert.</p>
+      <p>In dieser Folge lernen Sie zwei Formen der Vergangenheit kennen: das Präteritum und das Perfekt. Beide sagen: Es ist schon passiert.</p>
       <ul>
         <li>In Berichten, Protokollen, E-Mails und Nachrichten steht meist das <strong>Präteritum</strong>: „Die Rechnung wurde am 11. November gestellt.“</li>
         <li>Im Gespräch hören Sie beide Formen. Beim Passiv ist „wurde“ oft beliebter, weil es kürzer ist: „Die Ware wurde gestern geliefert“ statt „Die Ware ist gestern geliefert worden“.</li>
@@ -113,6 +107,12 @@
       </table>
       <p>Präteritum und Perfekt bedeuten hier dasselbe: Es ist schon passiert. Im Büro hören und lesen Sie beide Formen. In den nächsten Reitern üben Sie jede Form einzeln.</p>
     </div>
+
+    <h2>Sortieren Sie die Sätze</h2>
+    <p class="anleitung">Alle Sätze kommen aus dem Gespräch. Wann passiert es? Klicken Sie einen Satz an und dann die passende Gruppe.</p>
+    <div id="sortieren-zeiten"></div>
+    <div class="knopfreihe"><button class="knopf" id="sortieren-zeiten-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sortieren-zeiten-rueck" hidden></p>
 
     <h2>Ein Paket, fünf Sätze</h2>
     <div class="bildreihe">
@@ -164,7 +164,7 @@
     <div id="satzfolge-praeteritum"></div>
 
     <h2>Schritt 3 · Jetzt läuft's: Präsens → Präteritum</h2>
-    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Das ist heute passiert. Schreiben Sie es für Finns Berichtsheft: Das ist schon passiert.</p></div>
+    <div class="auftrag"><span class="auftrag-marke">Allein · 10 Minuten</span><p>Finn beschreibt, was gerade passiert. Schreiben Sie für sein Berichtsheft, was bereits passiert ist.</p></div>
     <div id="training-praeteritum"></div>
 
     <h2>🎮 Finns Berichtsheft</h2>
@@ -175,7 +175,7 @@
   <!-- ============ 3 · PERFEKT ============ -->
   <section class="blatt" id="blatt-perfekt" role="tabpanel" aria-labelledby="tab-perfekt" hidden>
     <p class="stand-hinweis">etwa 30 Minuten · ist oder sind, „worden“ statt „geworden“, Präteritum → Perfekt</p>
-    <p>Frau Melnyk ist noch in Hamburg und ruft im Büro an. Finn geht ans Telefon. Im Gespräch hören Sie oft das Perfekt: „ist … worden“. Das Präteritum mit „wurde“ wäre am Telefon genauso richtig.</p>
+    <p>Drei Tage vorher: Frau Melnyk ist noch in Hamburg und ruft im Büro an. Finn geht ans Telefon. Im Gespräch hören Sie oft das Perfekt: „ist … worden“. Das Präteritum mit „wurde“ wäre am Telefon genauso richtig.</p>
     <div id="dialog-telefon"></div>
 
     <div class="regel">
@@ -186,9 +186,14 @@
     </div>
     <div class="merker">
       <span class="marke-merker">worden oder geworden?</span>
-      <p class="satzbau">Die Ware <span class="verb">ist</span> geliefert <span class="verb">worden</span>. → Passiv: <strong>worden</strong>, ohne „ge-“.</p>
-      <p class="satzbau">Finn <span class="verb">ist</span> Azubi <span class="verb">geworden</span>. → „werden“ allein, ohne Partizip: <strong>geworden</strong>.</p>
-      <p>Steht schon ein Partizip II im Satz, heißt es „worden“.</p>
+      <table>
+        <thead><tr><th>Passiv: Mit jemandem oder etwas wird etwas gemacht.</th><th>Veränderung: Jemand oder etwas wird anders.</th></tr></thead>
+        <tbody>
+          <tr><td class="satzbau">Die Rechnung <span class="verb">ist</span> korrigiert <span class="verb">worden</span>.</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> teurer <span class="verb">geworden</span>.</td></tr>
+          <tr><td class="satzbau">Finn <span class="verb">ist</span> eingestellt <span class="verb">worden</span>.</td><td class="satzbau">Finn <span class="verb">ist</span> Azubi <span class="verb">geworden</span>.</td></tr>
+        </tbody>
+      </table>
+      <p>Fragen Sie: Wird etwas mit der Rechnung, mit Finn gemacht? → <strong>worden</strong>. Wird die Rechnung, wird Finn selbst anders? → <strong>geworden</strong>.</p>
     </div>
 
     <h2>Schritt 1 · worden oder geworden?</h2>
@@ -237,13 +242,14 @@
     <table class="vorgang-zustand-vergleich" role="table" aria-label="Vorgang und Zustand im Vergleich">
       <thead role="rowgroup"><tr role="row"><th id="vz-spalte-1" scope="col" role="columnheader">Vorgang: Es passiert gerade.</th><th id="vz-spalte-2" scope="col" role="columnheader">Vorgang: Es ist passiert. (Perfekt)</th><th id="vz-spalte-3" scope="col" role="columnheader">Zustand: So ist es jetzt.</th></tr></thead>
       <tbody role="rowgroup">
-        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Tür <span class="verb">wird</span> geschlossen.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Tür <span class="verb">ist</span> geschlossen <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Tür <span class="verb">ist</span> geschlossen <s>worden</s>.</td></tr>
-        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Der Antrag <span class="verb">wird</span> genehmigt.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Der Antrag <span class="verb">ist</span> genehmigt <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Der Antrag <span class="verb">ist</span> genehmigt <s>worden</s>.</td></tr>
-        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Rechnung <span class="verb">wird</span> bezahlt.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Rechnung <span class="verb">ist</span> bezahlt <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Rechnung <span class="verb">ist</span> bezahlt <s>worden</s>.</td></tr>
-        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Kaffeemaschine <span class="verb">wird</span> repariert.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Kaffeemaschine <span class="verb">ist</span> repariert <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Kaffeemaschine <span class="verb">ist</span> repariert <s>worden</s>.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Tür <span class="verb">wird</span> geschlossen.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Tür <span class="verb">ist</span> geschlossen <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Tür <span class="verb">ist</span> geschlossen.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Der Antrag <span class="verb">wird</span> genehmigt.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Der Antrag <span class="verb">ist</span> genehmigt <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Der Antrag <span class="verb">ist</span> genehmigt.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Rechnung <span class="verb">wird</span> bezahlt.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Rechnung <span class="verb">ist</span> bezahlt <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Rechnung <span class="verb">ist</span> bezahlt.</td></tr>
+        <tr role="row"><td class="satzbau" headers="vz-spalte-1" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es passiert gerade.</span>Die Kaffeemaschine <span class="verb">wird</span> repariert.</td><td class="satzbau" headers="vz-spalte-2" role="cell"><span class="vz-mobil-label" aria-hidden="true">Vorgang: Es ist passiert. (Perfekt)</span>Die Kaffeemaschine <span class="verb">ist</span> repariert <span class="verb">worden</span>.</td><td class="satzbau" headers="vz-spalte-3" role="cell"><span class="vz-mobil-label" aria-hidden="true">Zustand: So ist es jetzt.</span>Die Kaffeemaschine <span class="verb">ist</span> repariert.</td></tr>
       </tbody>
     </table>
-    <p><strong>So entsteht der Zustand:</strong> Nehmen Sie das Perfekt und streichen Sie „worden“. Übrig bleibt das Ergebnis: „Die Tür ist geschlossen worden“ → „Die Tür ist geschlossen.“</p>
+    <p><strong>Der Zustand beschreibt ein Ergebnis, das man jetzt noch sieht:</strong> Die Tür ist zu. Die Rechnung ist bezahlt. Die Kaffeemaschine funktioniert wieder.</p>
+    <p>Das geht nicht bei jedem Verb. „Der Kunde ist angerufen worden“ ist richtig. Aber „Der Kunde ist angerufen“ sagt man nicht: Nach einem Anruf sieht man dem Kunden nichts an. Fragen Sie deshalb immer: Gibt es ein sichtbares Ergebnis?</p>
     <div class="merker">
       <span class="marke-merker">Achtung, Verwechslungsgefahr</span>
       <p class="satzbau">Die Kaffeemaschine <span class="verb">ist</span> repariert <span class="verb">worden</span>. → Perfekt: Jemand hat sie repariert. Ein Vorgang in der Vergangenheit.</p>
@@ -280,6 +286,21 @@
     </details>
     <p class="marke">Herr Bayer fragt noch einmal nach der Kaffeemaschine. Sicher ist sicher.</p>
 
+    <h2>Alles auf einen Blick</h2>
+    <div class="merker">
+      <span class="marke-merker">Die Passiv-Familie</span>
+      <table>
+        <thead><tr><th>Form</th><th>Immer dieselbe Rechnung</th></tr></thead>
+        <tbody>
+          <tr><td>Präsens</td><td class="satzbau">Die Rechnung <span class="verb">wird</span> <span class="verb">geprüft</span>.</td></tr>
+          <tr><td>Präteritum</td><td class="satzbau">Die Rechnung <span class="verb">wurde</span> <span class="verb">geprüft</span>.</td></tr>
+          <tr><td>Perfekt</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> <span class="verb">geprüft worden</span>.</td></tr>
+          <tr><td>Zustand</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> <span class="verb">geprüft</span>.</td></tr>
+        </tbody>
+      </table>
+      <p>Immer derselbe Satz, nur das Verb ändert sich. In Folge 3 kommt noch eine Zeile dazu.</p>
+    </div>
+
     <h2>🎮 Herr Bayers Passiv-TÜV</h2>
     <div class="auftrag"><span class="auftrag-marke">Alle zusammen · 10 Minuten</span><p>Jetzt kommt alles zusammen: wird, wurde, ist … worden, ist. Richtig oder falsch? Jeden falschen Satz sagen Sie danach richtig, laut und ganz. Wer alles schafft, bekommt von Herrn Bayer die Betriebserlaubnis.</p></div>
     <div id="ww-tuev"></div>
@@ -305,7 +326,7 @@
 
 <footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
 
-<script src="../assets/lehrwerk.js?v=20261201b"></script>
+<script src="../assets/lehrwerk.js?v=20261221b"></script>
 <script>
 Lehrwerk.modul('passiv-vergangenheit');
 Lehrwerk.reiter();
@@ -388,12 +409,12 @@ Lehrwerk.szene('dialog-telefon', [
   { wer: 'melnyk', name: 'Frau Melnyk', text: 'Na gut. Bis Montag, Finn!' }
 ]);
 Lehrwerk.auswahl('quiz-worden', [
-  { id: 'wo1', text: 'Die Ware ist gestern geliefert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„geliefert“ ist ein Partizip II. Also Passiv: worden.' },
-  { id: 'wo2', text: 'Finn ist Azubi bei KONTOR ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Hier steht kein Partizip II. „werden“ allein: Finn ist Azubi geworden.' },
-  { id: 'wo3', text: 'Die Rechnung ist schon korrigiert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„korrigiert“ ist ein Partizip II. Also: worden.' },
-  { id: 'wo4', text: 'Im Büro ist es kalt ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Kein Partizip II: Es ist kalt geworden.' },
-  { id: 'wo5', text: 'Die Kunden sind informiert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: '„informiert“ ist ein Partizip II. Also: worden.' },
-  { id: 'wo6', text: 'Herr Bayer ist schon 69 ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Kein Partizip II: Herr Bayer ist 69 geworden. Und arbeitet trotzdem weiter.' }
+  { id: 'wo1', text: 'Die Ware ist gestern geliefert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: 'Mit der Ware wird etwas gemacht: Sie wird geliefert. Passiv, also: worden.' },
+  { id: 'wo2', text: 'Finn ist Azubi bei KONTOR ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Finn selbst verändert sich: Er wird Azubi. Also: geworden.' },
+  { id: 'wo3', text: 'Die Rechnung ist schon korrigiert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: 'Mit der Rechnung wird etwas gemacht: Sie wird korrigiert. Also: worden.' },
+  { id: 'wo4', text: 'Im Büro ist es kalt ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Eine Veränderung: Es wird kalt. Also: geworden.' },
+  { id: 'wo5', text: 'Die Kunden sind informiert ___.', optionen: ['worden', 'geworden'], richtig: ['worden'], erklaerung: 'Mit den Kunden wird etwas gemacht: Sie werden informiert. Also: worden.' },
+  { id: 'wo6', text: 'Herr Bayer ist schon 69 ___.', optionen: ['worden', 'geworden'], richtig: ['geworden'], erklaerung: 'Herr Bayer verändert sich: Er wird älter. Also: geworden. Und arbeitet trotzdem weiter.' }
 ]);
 Lehrwerk.luecken('is', {
   felder: {"is1": ["ist"], "is2": ["sind"], "is3": ["ist"], "is4": ["sind"], "is5": ["ist"], "is6": ["sind"]},
@@ -464,9 +485,8 @@ Lehrwerk.auswahl('quiz-bilder', [
     optionen: ['Das Paket ist verpackt.', 'Das Paket wird verpackt.', 'Die Pakete wurden verpackt.'], richtig: ['Das Paket ist verpackt.'],
     erklaerung: 'Das Paket ist fertig, Finn hat Feierabend. Das ist der Zustand: „ist verpackt“.' },
   { id: 'bi4', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-2.webp" alt="Finn sitzt nachdenklich vor einem fertigen Paket, daneben ein Kalender mit Pfeil zurück."></span>', spalte: true, nochmal: true,
-    optionen: ['Das Paket wurde gestern verpackt.', 'Das Paket ist gestern verpackt worden.', 'Die Pakete wurden gestern verpackt.'], richtig: ['Das Paket wurde gestern verpackt.'], geht: ['Das Paket ist gestern verpackt worden.'],
-    hinweise: { 'Das Paket ist gestern verpackt worden.': 'Das Perfekt bedeutet dasselbe wie das Präteritum.' },
-    erklaerung: 'Ein Paket, der Kalender zeigt zurück: gestern. „wurde“ für ein Paket.' },
+    optionen: ['Das Paket wurde gestern verpackt.', 'Das Paket ist gestern verpackt worden.', 'Die Pakete wurden gestern verpackt.'], richtig: ['Das Paket wurde gestern verpackt.', 'Das Paket ist gestern verpackt worden.'],
+    erklaerung: 'Ein Paket, der Kalender zeigt zurück: gestern. Präteritum und Perfekt passen beide und bedeuten dasselbe.' },
   { id: 'bi5', situation: '<span class="bildreihe bildreihe--einzeln"><img src="../assets/szenen/passiv2-paket-4.webp" alt="Finn hält stolz den Klebebandabroller, vor ihm das fertige Paket."></span>', spalte: true, nochmal: true,
     optionen: ['Das Paket ist verpackt worden.', 'Das Paket wird verpackt.', 'Die Pakete sind verpackt worden.'], richtig: ['Das Paket ist verpackt worden.'],
     erklaerung: 'Finn ist gerade fertig und zeigt stolz, was er gemacht hat: ein Vorgang in der Vergangenheit, Perfekt mit „worden“.' }

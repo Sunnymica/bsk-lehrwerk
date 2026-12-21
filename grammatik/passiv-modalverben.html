@@ -7,7 +7,7 @@
 <title>Das Passiv · Folge 3 – Berufssprachkurs</title>
 <link rel="stylesheet" href="../assets/basis.css?v=20261103d">
 <link rel="stylesheet" href="../assets/platform.css?v=20261103d">
-<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261221a">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261221b">
 <link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
 <script src="../data/homework.js" defer></script>
 <script src="../assets/platform.js?v=20261103d"></script>
@@ -44,12 +44,6 @@
     <h2>Haben Sie es verstanden?</h2>
     <div id="quiz-lampe"></div>
 
-    <h2>Mit oder ohne Modalverb?</h2>
-    <p class="anleitung">Klicken Sie einen Satz an und dann die passende Gruppe.</p>
-    <div id="sortieren-modal"></div>
-    <div class="knopfreihe"><button class="knopf" id="sortieren-modal-pruefen" type="button">Prüfen</button></div>
-    <p class="rueckmeldung" id="sortieren-modal-rueck" hidden></p>
-
     <div class="merker">
       <span class="marke-merker">Passiv mit Modalverb</span>
       <table>
@@ -61,6 +55,26 @@
       </table>
       <p>Kommt ein Modalverb dazu, steht es auf Position 2. „werden“ wandert ans Ende, direkt hinter das Partizip II.</p>
     </div>
+    <div class="merker">
+      <span class="marke-merker">Die Passiv-Familie</span>
+      <table>
+        <thead><tr><th>Form</th><th>Immer dieselbe Rechnung</th></tr></thead>
+        <tbody>
+          <tr><td>Präsens</td><td class="satzbau">Die Rechnung <span class="verb">wird</span> <span class="verb">geprüft</span>.</td></tr>
+          <tr><td>Präteritum</td><td class="satzbau">Die Rechnung <span class="verb">wurde</span> <span class="verb">geprüft</span>.</td></tr>
+          <tr><td>Perfekt</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> <span class="verb">geprüft worden</span>.</td></tr>
+          <tr><td>Zustand</td><td class="satzbau">Die Rechnung <span class="verb">ist</span> <span class="verb">geprüft</span>.</td></tr>
+          <tr class="passiv-familie__neu"><td>mit Modalverb</td><td class="satzbau">Die Rechnung <span class="verb">muss</span> <span class="verb">geprüft werden</span>.</td></tr>
+        </tbody>
+      </table>
+      <p>Immer derselbe Satz, nur das Verb ändert sich. Neu in Folge 3: die letzte Zeile.</p>
+    </div>
+    <h2>Mit oder ohne Modalverb?</h2>
+    <p class="anleitung">Klicken Sie einen Satz an und dann die passende Gruppe.</p>
+    <div id="sortieren-modal"></div>
+    <div class="knopfreihe"><button class="knopf" id="sortieren-modal-pruefen" type="button">Prüfen</button></div>
+    <p class="rueckmeldung" id="sortieren-modal-rueck" hidden></p>
+
     <div class="kasten">
       <h3>Wozu brauche ich das?</h3>
       <p>Für Regeln, Aufgaben und Vorschriften: Was muss gemacht werden? Was darf nicht passieren? Wer es macht, ist oft nicht wichtig, oder es gilt für alle.</p>
@@ -218,7 +232,7 @@
 
 <footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
 
-<script src="../assets/lehrwerk.js?v=20261221a"></script>
+<script src="../assets/lehrwerk.js?v=20261221b"></script>
 <script>
 Lehrwerk.modul('passiv-modalverben');
 Lehrwerk.reiter();

@@ -297,6 +297,8 @@ Kategoriebezeichnung; die Bedeutung darf nie allein über Farbe vermittelt werde
 `praep` bezeichnet eine Präpositionalergänzung, `direktiv` eine Direktivergänzung.
 Die Markierung ist Lernhilfe, keine Positionsregel.
 
+Groß- und Kleinschreibung (seit 21.12.2026): Der Baustein schreibt den ersten Satzteil im Satz automatisch groß. Steht ein Satzteil weiter hinten und beginnt mit einem Artikel, einer Präposition, einem Pronomen oder Adverb („Die Ware“, „Am Montag“, „Zuerst“), wird er kleingeschrieben. Im Vorrat stehen diese Wörter klein, damit die Großschreibung die Position nicht verrät. Namen, Nomen, „Sie“/„Ihr“ und ganze Sätze (mit Punkt am Ende) bleiben unverändert. In den Daten darf der Satzteil also in seiner Satzanfangsform stehen.
+
 ### Datenformat Umformen
 
 `Lehrwerk.umformen('ziel-id', config)` – ein Satz pro Bildschirm, die Lernenden schreiben ihn in eine andere Form (Aktiv → Passiv, Präsens → Perfekt, Hauptsatz → Nebensatz …). Nach einem Fehler kommt ein gezielter Hinweis. Ist dieser Fehler danach behoben und ein anderer übrig, kommt der nächste Hinweis („Gut, das stimmt jetzt. Aber: …“); bleibt derselbe Fehler stehen, wird die Lösung gezeigt. Sätze mit gezeigter Lösung kommen am Ende in einer Wiederholungsrunde noch einmal. Die Bilanz trennt: beim ersten Versuch richtig · nach Hinweis selbst korrigiert · noch einmal geübt. Eingabetaste = Prüfen bzw. Weiter. Stand wird gespeichert.
