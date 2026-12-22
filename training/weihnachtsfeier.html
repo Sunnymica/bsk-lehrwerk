@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Die KONTOR-Weihnachtsfeier – Deutsch fürs Büro</title>
+<link rel="stylesheet" href="../assets/basis.css?v=20261117f">
+<link rel="stylesheet" href="../assets/platform.css?v=20261117f">
+<link rel="stylesheet" href="../assets/lehrwerk.css?v=20261221c">
+<link rel="stylesheet" href="../assets/aufgaben.css?v=20261201b">
+<script src="../assets/platform.js?v=20261117f"></script>
+<style>
+  .wf-wrap { max-width: 56rem; margin: 0 auto; padding-bottom: 4rem; }
+  .wf-wrap .reiter { flex-wrap: wrap; overflow: visible; }
+
+  /* Punktetafel (wie im Aufwecker) */
+  .wf-tafel { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .4rem; }
+  .wf-spieler { display: flex; align-items: center; gap: .5rem; background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: .4rem .5rem .4rem .7rem; font-size: 1.05rem; transition: transform .12s, border-color .12s, background .12s, opacity .12s; }
+  .wf-spieler label { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
+  .wf-spieler input { width: 1.05rem; height: 1.05rem; accent-color: var(--himmel-tief); }
+  .wf-spieler b { font-family: var(--mono); font-size: 1.5rem; min-width: 2.2rem; text-align: center; background: var(--sand); color: var(--sand-tief); border-radius: 8px; padding: 0 .35rem; }
+  .wf-spieler button { border: 2px solid var(--himmel-tief); background: #fff; color: var(--himmel-tief); font-weight: 700; font-size: 1.25rem; line-height: 1; border-radius: 50%; width: 2.1rem; height: 2.1rem; cursor: pointer; }
+  .wf-spieler button.plus { background: var(--himmel-tief); color: #fff; }
+  .wf-spieler button.minus { border-color: var(--linie); color: var(--tinte-weich); width: 1.7rem; height: 1.7rem; font-size: 1rem; }
+  .wf-spieler.dran { border-color: var(--platform-terracotta); background: var(--sand); transform: scale(1.06); }
+  .wf-spieler.fehlt { opacity: .45; background: transparent; }
+  .wf-spieler.fehlt .wf-pm { visibility: hidden; }
+  .wf-spieler.vorn b { background: var(--platform-terracotta); color: #fff; }
+  .wf-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .3rem 0 1rem; }
+  .wf-knopf { font: inherit; font-weight: 700; border: 2px solid var(--himmel-tief); background: #fff; color: var(--himmel-tief); border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; }
+  .wf-knopf.haupt { background: var(--himmel-tief); color: #fff; }
+  .wf-knopf.klein { font-size: .85rem; padding: .25rem .8rem; border-color: var(--linie); color: var(--tinte-weich); }
+  .wf-dran { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; background: var(--sand); border-radius: 14px; padding: .6rem .9rem; margin: .8rem 0; min-height: 4rem; }
+  .wf-dran small { color: var(--sand-tief); }
+  .wf-name { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 4.2vw, 2.6rem); color: var(--platform-terracotta); }
+
+  /* Kapitel */
+  .wf-kapitel { background: linear-gradient(160deg, #FFF8EC, #FDEFE9); border: 2px solid var(--linie); border-radius: 16px; padding: 1rem 1.2rem; margin: 0 0 1rem; }
+  .wf-kapitel p { margin: .3rem 0; font-size: 1.1rem; }
+  .wf-schritt { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sand-tief); margin: 1.6rem 0 .3rem; }
+
+  /* Dialog sortieren */
+  .wf-gespraech { list-style: none; counter-reset: zeile; padding: 0; margin: .6rem 0; }
+  .wf-gespraech li { counter-increment: zeile; display: flex; gap: .6rem; align-items: center; min-height: 3rem; border: 2px dashed var(--linie); border-radius: 12px; padding: .4rem .7rem; margin: 0 0 .4rem; background: #fff; }
+  .wf-gespraech li::before { content: counter(zeile) "."; font-family: var(--mono); font-weight: 700; color: var(--tinte-weich); min-width: 1.8rem; }
+  .wf-gespraech li.belegt { border-style: solid; border-color: var(--himmel-tief); cursor: pointer; }
+  .wf-gespraech li.fest { border-color: #2F8F4E; background: #EAF7EE; cursor: default; }
+  .wf-vorrat { display: flex; flex-direction: column; gap: .4rem; margin: .6rem 0; }
+  .wf-karte { font: inherit; text-align: left; font-size: 1.08rem; border: 2px solid var(--linie); border-radius: 12px; background: #FFF7DC; padding: .5rem .8rem; cursor: pointer; }
+  .wf-karte:hover { border-color: var(--himmel-tief); }
+  .wf-karte b, .wf-gespraech b { color: var(--platform-terracotta); }
+  .wf-meldung { font-weight: 600; margin: .4rem 0; min-height: 1.4em; }
+  .wf-meldung.gut { color: #2F8F4E; }
+
+  /* Nachspielen und Blitz */
+  .wf-buehne { background: #fff; border: 2px solid var(--linie); border-radius: 14px; padding: .9rem 1rem; margin: .4rem 0; }
+  .wf-buehne[hidden] { display: none; }
+  .wf-blitz { display: grid; gap: .6rem; }
+  .wf-blitzkarte { border: 2px solid var(--linie); border-radius: 12px; padding: .6rem .9rem; background: #fff; }
+  .wf-blitzkarte p { margin: .2rem 0; font-size: 1.15rem; }
+  .wf-blitzkarte .wf-lage { font-size: .95rem; color: var(--tinte-weich); }
+  .wf-loesung { color: #2F8F4E; font-weight: 700; }
+  .wf-loesung[hidden] { display: none; }
+  .wf-ende { text-align: center; font-size: 1.3rem; }
+</style>
+</head>
+<body data-page="module" data-bereich="training" data-root="../">
+
+<header class="hero bereich-kopf">
+  <div class="innen">
+    <a class="zurueck" href="../training.html">← Training</a>
+    <h1>Die KONTOR-<em>Weihnachtsfeier</em> 🎄</h1>
+    <p class="anleitung">Heute Abend feiert KONTOR Weihnachten. Was muss noch gemacht werden? Was darf auf keinen Fall passieren? Und warum geht trotzdem alles schief? Vier Kapitel: Gespräch sortieren, aus dem Gedächtnis nachspielen, Passiv-Blitz.</p>
+  </div>
+</header>
+
+<main class="innen modul wf-wrap">
+
+  <div class="wf-tafel" id="wf-tafel" aria-label="Punktetafel"></div>
+  <div class="wf-knoepfe">
+    <button type="button" class="wf-knopf klein" id="wf-null">Punkte auf null</button>
+    <span class="small">Wer fehlt, bekommt kein Häkchen und wird nicht ausgewürfelt.</span>
+  </div>
+
+  <div class="reiter" role="tablist" aria-label="Kapitel">
+    <button type="button" id="tab-k1" role="tab" aria-selected="true" data-blatt="k1">1 · Der Baum</button>
+    <button type="button" id="tab-k2" role="tab" aria-selected="false" data-blatt="k2">2 · Die Plätzchen</button>
+    <button type="button" id="tab-k3" role="tab" aria-selected="false" data-blatt="k3">3 · Die Lichterkette</button>
+    <button type="button" id="tab-k4" role="tab" aria-selected="false" data-blatt="k4">4 · Die Feier</button>
+  </div>
+
+  <section class="blatt" id="blatt-k1" role="tabpanel" aria-labelledby="tab-k1"><div data-kapitel="0"></div></section>
+  <section class="blatt" id="blatt-k2" role="tabpanel" aria-labelledby="tab-k2" hidden><div data-kapitel="1"></div></section>
+  <section class="blatt" id="blatt-k3" role="tabpanel" aria-labelledby="tab-k3" hidden><div data-kapitel="2"></div></section>
+  <section class="blatt" id="blatt-k4" role="tabpanel" aria-labelledby="tab-k4" hidden><div data-kapitel="3"></div></section>
+
+</main>
+
+<footer class="fuss">Nur für Kursteilnehmerinnen und Kursteilnehmer</footer>
+
+<script src="../assets/lehrwerk.js?v=20261221c"></script>
+<script>
+Lehrwerk.reiter();
+
+(function () {
+  'use strict';
+
+  /* ================= Inhalte ================= */
+  const KAPITEL = [
+    {
+      titel: 'Wo bleibt der Weihnachtsbaum?',
+      lage: '16 Uhr im Büro. In zwei Stunden beginnt die Weihnachtsfeier. Nora sucht etwas Großes, Grünes.',
+      dialog: [
+        ['Nora', 'Finn, wo ist eigentlich unser Weihnachtsbaum?'],
+        ['Finn', 'Der steht noch unten im Lager.'],
+        ['Nora', 'Und warum steht er noch dort?'],
+        ['Finn', 'Er muss erst nach oben gebracht werden.'],
+        ['Nora', 'Und wer macht das?'],
+        ['Finn', 'Herr Bayer. Sobald er seinen Kaffee ausgetrunken hat.']
+      ],
+      stichworte: 'Weihnachtsbaum · Lager · nach oben gebracht werden · Herr Bayer · Kaffee',
+      blitz: [
+        { lage: 'Ein Baum.', satz: 'Der Baum ___ noch geschmückt werden. (muss / müssen)', loesung: 'Der Baum muss noch geschmückt werden.' },
+        { lage: 'Viele Kugeln.', satz: 'Die Kugeln ___ aus dem Keller geholt werden. (muss / müssen)', loesung: 'Die Kugeln müssen aus dem Keller geholt werden.' },
+        { lage: 'Sagen Sie es im Passiv.', satz: 'Finn muss die Sterne aufhängen.', loesung: 'Die Sterne müssen aufgehängt werden.' }
+      ]
+    },
+    {
+      titel: 'Wer hat die Plätzchen gegessen?',
+      lage: '16:30 Uhr. Samira hat für die Feier eine große Dose Plätzchen mitgebracht. Hatte.',
+      dialog: [
+        ['Samira', 'Wo sind denn die ganzen Plätzchen?'],
+        ['Finn', 'Die sind schon gegessen worden.'],
+        ['Samira', 'Wie bitte? Von wem denn?'],
+        ['Finn', 'Ich möchte niemanden beschuldigen.'],
+        ['Samira', 'Finn, warum hast du überall Krümel?'],
+        ['Finn', 'Ich glaube, ich muss kurz ins Lager.']
+      ],
+      stichworte: 'Plätzchen · gegessen worden · von wem? · niemanden beschuldigen · Krümel · Lager',
+      blitz: [
+        { lage: 'Die Plätzchen sind für die Feier. Vorher naschen ist verboten.', satz: 'Vor der Feier ___ die Plätzchen nicht gegessen werden. (dürfen / müssen)', loesung: 'Vor der Feier dürfen die Plätzchen nicht gegessen werden. (Verbot)' },
+        { lage: 'Die Dose ist leer.', satz: 'Neue Plätzchen ___ sofort gekauft werden. (muss / müssen)', loesung: 'Neue Plätzchen müssen sofort gekauft werden.' },
+        { lage: 'Die Dose ist schon sauber. Es ist nicht nötig.', satz: 'Die Dose ___ nicht mehr gespült werden. (darf / muss)', loesung: 'Die Dose muss nicht mehr gespült werden. (nicht nötig)' }
+      ]
+    },
+    {
+      titel: 'Die Lichterkette',
+      lage: '17 Uhr. Im Besprechungsraum wird es dunkel. Herr Bayer hat schon einen Plan. Heike leider auch.',
+      dialog: [
+        ['Heike', 'Herr Bayer, warum ist es hier so dunkel?'],
+        ['Herr Bayer', 'Die Lichterkette funktioniert nicht.'],
+        ['Heike', 'Kann sie denn noch repariert werden?'],
+        ['Herr Bayer', 'Natürlich. Gib mir mal die Leiter.'],
+        ['Heike', 'Moment! Was hat Samira gestern gesagt?'],
+        ['Herr Bayer', 'Ja, ja. Der Elektriker muss angerufen werden.']
+      ],
+      stichworte: 'dunkel · Lichterkette · repariert werden · Leiter · Samira · Elektriker angerufen werden',
+      blitz: [
+        { lage: 'Herr Bayer ist kein Elektriker. Er darf das nicht.', satz: 'Die Lichterkette ___ nicht von Herrn Bayer repariert werden. (darf / muss)', loesung: 'Die Lichterkette darf nicht von Herrn Bayer repariert werden. (Verbot)' },
+        { lage: 'Eine Leiter.', satz: 'Die Leiter ___ vor der Benutzung kontrolliert werden. (muss / müssen)', loesung: 'Die Leiter muss vor der Benutzung kontrolliert werden.' },
+        { lage: 'Sagen Sie es im Passiv.', satz: 'Wir müssen den Elektriker sofort anrufen.', loesung: 'Der Elektriker muss sofort angerufen werden.' }
+      ]
+    },
+    {
+      titel: 'Die Feier',
+      lage: '18 Uhr. Frau Melnyk kommt in den Besprechungsraum. Alle lächeln. Ein bisschen zu breit.',
+      dialog: [
+        ['Frau Melnyk', 'Liebe Kolleginnen und Kollegen, die Feier kann beginnen! Ist der Baum schon geschmückt?'],
+        ['Nora', 'Leider nein. Der Baum ist noch nicht geschmückt worden. Und Finn, wo sind die Plätzchen?'],
+        ['Finn', 'Die Plätzchen … müssen leider neu gekauft werden.'],
+        ['Frau Melnyk', 'Aha. Und warum ist es hier so dunkel, Herr Bayer?'],
+        ['Herr Bayer', 'Die Lichterkette darf ich nicht reparieren. Der Elektriker wurde angerufen.'],
+        ['Frau Melnyk', 'Und wann kommt der Elektriker?'],
+        ['Herr Bayer', 'Im Januar. Aber der Kaffee darf sofort getrunken werden!']
+      ],
+      stichworte: 'Feier beginnen · Baum nicht geschmückt worden · Plätzchen neu gekauft werden · dunkel · Elektriker angerufen · Januar · Kaffee',
+      blitz: [
+        { lage: 'Alle Gäste haben eine Einladung bekommen.', satz: 'Die Gäste ___ schon eingeladen worden. (ist / sind)', loesung: 'Die Gäste sind schon eingeladen worden.' },
+        { lage: 'Kerzen sind im Büro verboten.', satz: 'Hier ___ nicht mit Kerzen gefeiert werden. (darf / dürfen)', loesung: 'Hier darf nicht mit Kerzen gefeiert werden. (kein Subjekt → 3. Person Singular)' },
+        { lage: 'Sagen Sie es im Passiv. Beginnen Sie mit „Jetzt“.', satz: 'Jetzt singen alle im Dunkeln.', loesung: 'Jetzt wird im Dunkeln gesungen. Frohe Weihnachten! 🎄' }
+      ]
+    }
+  ];
+
+  /* ================= Hilfen ================= */
+  function el(tag, klasse, html) { const e = document.createElement(tag); if (klasse) e.className = klasse; if (html !== undefined) e.innerHTML = html; return e; }
+  function knopf(text, klasse, aktion) { const b = el('button', 'wf-knopf' + (klasse ? ' ' + klasse : ''), text); b.type = 'button'; b.addEventListener('click', aktion); return b; }
+  function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function zeile(z) { return '<b>' + z[0] + ':</b> ' + z[1]; }
+
+  /* ================= Punktetafel und Würfel ================= */
+  const SCHLUESSEL = 'weihnachtsfeier-tafel-v1';
+  let tafel = { spieler: ['Danylo', 'Iryna', 'Liubov', 'Olha', 'Yuliia'].map(n => ({ n: n, da: true })), punkte: {} };
+  try { const alt = JSON.parse(localStorage.getItem(SCHLUESSEL) || 'null'); if (alt && alt.spieler && alt.spieler.length) tafel = alt; } catch (e) { /* ohne Speicher */ }
+  function merken() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(tafel)); } catch (e) { /* egal */ } }
+  let dran = [];
+  const tafelEl = document.getElementById('wf-tafel');
+  function tafelZeigen() {
+    tafelEl.innerHTML = '';
+    let max = 0;
+    tafel.spieler.forEach(p => { if (p.da) max = Math.max(max, tafel.punkte[p.n] || 0); });
+    tafel.spieler.forEach(p => {
+      const pkt = tafel.punkte[p.n] || 0;
+      const box = el('div', 'wf-spieler' + (p.da ? '' : ' fehlt') + (dran.includes(p.n) ? ' dran' : '') + (p.da && max > 0 && pkt === max ? ' vorn' : ''));
+      const label = el('label'); const haken = el('input'); haken.type = 'checkbox'; haken.checked = p.da;
+      haken.setAttribute('aria-label', p.n + ' ist da');
+      haken.addEventListener('change', () => { p.da = haken.checked; merken(); tafelZeigen(); });
+      const name = el('span'); name.textContent = p.n; label.append(haken, name); box.appendChild(label);
+      box.appendChild(el('b', '', String(pkt)));
+      const pm = el('span', 'wf-pm');
+      const minus = el('button', 'minus', '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Einen Punkt wegnehmen bei ' + p.n);
+      minus.addEventListener('click', () => { tafel.punkte[p.n] = Math.max(0, pkt - 1); merken(); tafelZeigen(); });
+      const plus = el('button', 'plus', '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'Einen Punkt geben an ' + p.n);
+      plus.addEventListener('click', () => { tafel.punkte[p.n] = pkt + 1; merken(); tafelZeigen(); });
+      pm.append(minus, plus); box.appendChild(pm); tafelEl.appendChild(box);
+    });
+  }
+  document.getElementById('wf-null').addEventListener('click', () => { tafel.punkte = {}; dran = []; merken(); tafelZeigen(); });
+  function anwesend() { return tafel.spieler.filter(p => p.da).map(p => p.n); }
+  function wuerfeln(anzahl, ziel) {
+    const da = mischen(anwesend());
+    dran = da.slice(0, Math.min(anzahl, da.length));
+    ziel.textContent = dran.length ? dran.join(' und ') : 'Bitte zuerst Häkchen setzen.';
+    tafelZeigen();
+  }
+
+  /* ================= Kapitel bauen ================= */
+  document.querySelectorAll('[data-kapitel]').forEach(box => {
+    const k = KAPITEL[+box.dataset.kapitel];
+    const nr = +box.dataset.kapitel + 1;
+
+    const kopf = el('div', 'wf-kapitel', '<p><strong>Kapitel ' + nr + ': ' + k.titel + '</strong></p><p>' + k.lage + '</p>');
+    box.appendChild(kopf);
+
+    /* --- Schritt 1: sortieren --- */
+    box.appendChild(el('p', 'wf-schritt', 'Schritt 1 · Bringen Sie das Gespräch in die richtige Reihenfolge'));
+    box.appendChild(el('p', 'anleitung', 'Klicken Sie die Sätze der Reihe nach an. Ein Klick auf einen gesetzten Satz schickt ihn zurück. Dann: Prüfen.'));
+    const liste = el('ol', 'wf-gespraech'); box.appendChild(liste);
+    const vorrat = el('div', 'wf-vorrat'); box.appendChild(vorrat);
+    const meldung = el('p', 'wf-meldung'); meldung.setAttribute('aria-live', 'polite');
+    const reihe = el('div', 'wf-knoepfe'); box.appendChild(reihe); box.appendChild(meldung);
+
+    let gelegt = [], fest = 0, versuche = 0;
+    let vorratIdx = mischen(k.dialog.map((_, i) => i));
+    while (vorratIdx.every((v, i) => v === i)) vorratIdx = mischen(vorratIdx);
+
+    function zeigen() {
+      liste.innerHTML = '';
+      for (let i = 0; i < k.dialog.length; i++) {
+        const li = el('li');
+        if (i < gelegt.length) {
+          li.innerHTML = zeile(k.dialog[gelegt[i]]);
+          li.classList.add('belegt');
+          if (i < fest) li.classList.add('fest');
+          else li.addEventListener('click', () => { const z = gelegt.splice(i, 1)[0]; vorratIdx.push(z); zeigen(); });
+        }
+        liste.appendChild(li);
+      }
+      vorrat.innerHTML = '';
+      vorratIdx.forEach((idx, pos) => {
+        const b = el('button', 'wf-karte', zeile(k.dialog[idx])); b.type = 'button';
+        b.addEventListener('click', () => { vorratIdx.splice(pos, 1); gelegt.push(idx); zeigen(); });
+        vorrat.appendChild(b);
+      });
+    }
+    const pruefen = knopf('Prüfen', 'haupt', () => {
+      if (gelegt.length < k.dialog.length) { meldung.className = 'wf-meldung'; meldung.textContent = 'Legen Sie zuerst alle Sätze ins Gespräch.'; return; }
+      versuche++;
+      let richtig = 0; while (richtig < gelegt.length && gelegt[richtig] === richtig) richtig++;
+      if (richtig === k.dialog.length) {
+        fest = richtig; zeigen();
+        meldung.className = 'wf-meldung gut';
+        meldung.textContent = 'Geschafft' + (versuche === 1 ? ' – beim ersten Versuch! 🎉' : ' – nach ' + versuche + ' Versuchen. 🎉') + ' Lesen Sie das Gespräch noch einmal laut. Dann wird es geschlossen.';
+        pruefen.hidden = true; schliessen.hidden = false;
+        return;
+      }
+      fest = richtig;
+      const zurueck = gelegt.splice(richtig);
+      vorratIdx = mischen(vorratIdx.concat(zurueck));
+      zeigen();
+      meldung.className = 'wf-meldung';
+      meldung.textContent = richtig === 0
+        ? 'Der Anfang stimmt noch nicht. Wer fängt das Gespräch an? Wer fragt, wer antwortet?'
+        : (richtig === 1 ? 'Der erste Satz stimmt.' : 'Die ersten ' + richtig + ' Sätze stimmen.') + ' Sie bleiben grün. Was kommt als Nächstes?';
+    });
+    const schliessen = knopf('Gespräch schließen und nachspielen 🎭', 'haupt', () => {
+      liste.hidden = true; vorrat.hidden = true; schliessen.hidden = true; meldung.textContent = '';
+      nachspielen.hidden = false; nachspielen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    schliessen.hidden = true;
+    reihe.append(pruefen, schliessen);
+    zeigen();
+
+    /* --- Schritt 2: nachspielen --- */
+    const nachspielen = el('div'); nachspielen.hidden = true; box.appendChild(nachspielen);
+    nachspielen.appendChild(el('p', 'wf-schritt', 'Schritt 2 · Aus dem Gedächtnis nachspielen'));
+    nachspielen.appendChild(el('p', 'anleitung', 'Das Gespräch verschwindet. Zwei Personen spielen es nach: mit eigenen Worten, ohne abzulesen. Es muss nicht wörtlich sein, aber das Passiv soll vorkommen.'));
+    const dranBox = el('div', 'wf-dran'); const dranName = el('span', 'wf-name'); dranName.setAttribute('aria-live', 'polite');
+    dranBox.append(knopf('🎲 Wer spielt?', 'haupt', () => wuerfeln(2, dranName)), el('small', '', 'Jetzt spielen:'), dranName);
+    nachspielen.appendChild(dranBox);
+    const hilfe = el('details', 'kasten', '<summary>Stichwörter (nur wenn nötig)</summary><p>' + k.stichworte + '</p>');
+    nachspielen.appendChild(hilfe);
+    const zeigKnopf = knopf('Gespräch wieder zeigen', 'klein', () => { liste.hidden = !liste.hidden; zeigKnopf.textContent = liste.hidden ? 'Gespräch wieder zeigen' : 'Gespräch verstecken'; });
+    nachspielen.appendChild(el('div', 'wf-knoepfe')).appendChild(zeigKnopf);
+    nachspielen.appendChild(knopf('Weiter zum Passiv-Blitz ⚡', 'haupt', () => { blitz.hidden = false; blitz.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+
+    /* --- Schritt 3: Passiv-Blitz --- */
+    const blitz = el('div'); blitz.hidden = true; box.appendChild(blitz);
+    blitz.appendChild(el('p', 'wf-schritt', 'Schritt 3 · Passiv-Blitz ⚡'));
+    blitz.appendChild(el('p', 'anleitung', 'Wer dran ist, sagt den ganzen Satz laut. Richtig? Ein Punkt! Dann die Lösung aufdecken.'));
+    const blitzDran = el('div', 'wf-dran'); const blitzName = el('span', 'wf-name'); blitzName.setAttribute('aria-live', 'polite');
+    blitzDran.append(knopf('🎲 Wer ist dran?', 'haupt', () => wuerfeln(1, blitzName)), el('small', '', 'Jetzt spricht:'), blitzName);
+    blitz.appendChild(blitzDran);
+    const karten = el('div', 'wf-blitz'); blitz.appendChild(karten);
+    k.blitz.forEach((b, i) => {
+      const karte = el('div', 'wf-blitzkarte', '<p class="wf-lage">' + (i + 1) + ' · ' + b.lage + '</p><p>' + b.satz + '</p>');
+      const loes = el('p', 'wf-loesung', '✓ ' + b.loesung); loes.hidden = true;
+      karte.appendChild(knopf('Lösung', 'klein', () => { loes.hidden = false; }));
+      karte.appendChild(loes); karten.appendChild(karte);
+    });
+    if (nr < KAPITEL.length) {
+      blitz.appendChild(el('p', 'wf-ende', '<br>Weiter geht die Geschichte in Kapitel ' + (nr + 1) + ' …'));
+    } else {
+      blitz.appendChild(el('p', 'wf-ende', '<br>🎄 Frohe Weihnachten von allen bei KONTOR! 🎄<br><small>Wer hat die meisten Punkte? Und wer hat wirklich die Plätzchen gegessen?</small>'));
+    }
+  });
+
+  tafelZeigen();
+})();
+</script>
+</body>
+</html>

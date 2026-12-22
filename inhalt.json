@@ -1777,6 +1777,15 @@
               "status": "fertig"
             },
             {
+              "titel": "Die KONTOR-Weihnachtsfeier 🎄",
+              "beschreibung": "Vier Kapitel bis zur Feier, bei der alles schiefgeht: Gespräche sortieren, aus dem Gedächtnis nachspielen, Passiv-Blitz mit Modalverb. Mit Punktetafel und Namenswürfel.",
+              "pfad": "weihnachtsfeier.html",
+              "niveau": "B1",
+              "dauer": "45–60 Min",
+              "fertigkeiten": ["Sprechen", "Lesen", "Üben"],
+              "status": "teilweise"
+            },
+            {
               "titel": "Grammatik-Gym: Intensivtraining",
               "beschreibung": "Üben, bis es sicher sitzt: ganze Sätze selbst schreiben und laut im Takt sprechen, vorwärts und rückwärts. Satzbau, Konnektoren, indirekte Fragen, Passiv, Modalverben, höflich bitten, Perfekt. Mit Fehlerkiste und Tagestraining.",
               "pfad": "grammatik-gym.html",
