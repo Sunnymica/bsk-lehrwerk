@@ -63,6 +63,31 @@
   .wf-loesung { color: #2F8F4E; font-weight: 700; }
   .wf-loesung[hidden] { display: none; }
   .wf-ende { text-align: center; font-size: 1.3rem; }
+
+  /* Checkliste */
+  .wf-legende { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem; margin: .6rem 0 1rem; }
+  .wf-legende div { background: #fff; border: 2px solid var(--linie); border-radius: 12px; padding: .5rem .7rem; font-size: 1rem; }
+  .wf-legende b { font-size: 1.4rem; margin-right: .3rem; }
+  .wf-legende .verb { background: var(--himmel); border-radius: 5px; padding: 0 .25rem; font-weight: 600; }
+  .wf-felder { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem; margin: .6rem 0; }
+  .wf-feld { font: inherit; font-size: 1.05rem; font-weight: 600; text-align: center; border: 2px solid var(--linie); border-radius: 14px; background: #FFF7DC; padding: .8rem .5rem; cursor: pointer; min-height: 5.2rem; }
+  .wf-feld span { display: block; font-size: 1.9rem; line-height: 1.1; }
+  .wf-feld:hover { border-color: var(--himmel-tief); }
+  .wf-feld.erledigt { opacity: .35; background: #fff; }
+  .wf-gross { background: #fff; border: 3px solid var(--himmel-tief); border-radius: 16px; padding: 1rem 1.2rem; margin: .8rem 0; text-align: center; }
+  .wf-gross[hidden] { display: none; }
+  .wf-gross .wf-symbol { font-size: 3rem; line-height: 1; }
+  .wf-gross .wf-stich { font-size: clamp(1.4rem, 3.6vw, 2.1rem); font-weight: 800; margin: .3rem 0; }
+  .wf-gross .wf-gerust { color: var(--tinte-weich); margin: .2rem 0 .6rem; }
+  /* Wer bin ich? */
+  .wf-raten { background: #fff; border: 3px solid var(--platform-terracotta); border-radius: 16px; padding: 1rem 1.2rem; margin: .8rem 0; }
+  .wf-hinweise { list-style: none; padding: 0; margin: .4rem 0; }
+  .wf-hinweise li { font-size: clamp(1.15rem, 3vw, 1.6rem); padding: .3rem 0; border-bottom: 1px dashed var(--linie); }
+  .wf-wert { font-family: var(--mono); font-weight: 700; color: var(--platform-terracotta); font-size: 1.1rem; }
+  .wf-geheim { background: #1f2a44; color: #fff; border-radius: 16px; padding: 1.2rem; text-align: center; margin: .8rem 0; }
+  .wf-geheim[hidden] { display: none; }
+  .wf-geheim .wf-begriff { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; margin: .2rem 0 .6rem; }
+  .wf-geheim p { margin: .3rem 0; }
 </style>
 </head>
 <body data-page="module" data-bereich="training" data-root="../">
@@ -71,7 +96,7 @@
   <div class="innen">
     <a class="zurueck" href="../training.html">← Training</a>
     <h1>Die KONTOR-<em>Weihnachtsfeier</em> 🎄</h1>
-    <p class="anleitung">Heute Abend feiert KONTOR Weihnachten. Was muss noch gemacht werden? Was darf auf keinen Fall passieren? Und warum geht trotzdem alles schief? Vier Kapitel: Gespräch sortieren, aus dem Gedächtnis nachspielen, Passiv-Blitz.</p>
+    <p class="anleitung">Heute Abend feiert KONTOR Weihnachten. Was ist schon erledigt, was muss noch gemacht werden, und was darf auf keinen Fall passieren? Dazu ein Ratespiel: Wer bin ich?</p>
   </div>
 </header>
 
@@ -82,18 +107,44 @@
     <button type="button" class="wf-knopf klein" id="wf-null">Punkte auf null</button>
     <span class="small">Wer fehlt, bekommt kein Häkchen und wird nicht ausgewürfelt.</span>
   </div>
+  <div class="wf-dran"><button type="button" class="wf-knopf haupt" id="wf-wuerfel">🎲 Wer ist dran?</button><small>Jetzt ist dran:</small><span class="wf-name" id="wf-name" aria-live="polite"></span></div>
 
-  <div class="reiter" role="tablist" aria-label="Kapitel">
-    <button type="button" id="tab-k1" role="tab" aria-selected="true" data-blatt="k1">1 · Das Wichteln</button>
-    <button type="button" id="tab-k2" role="tab" aria-selected="false" data-blatt="k2">2 · Das Paket</button>
-    <button type="button" id="tab-k3" role="tab" aria-selected="false" data-blatt="k3">3 · Die Einladungen</button>
-    <button type="button" id="tab-k4" role="tab" aria-selected="false" data-blatt="k4">4 · Die Feier</button>
+  <div class="reiter" role="tablist" aria-label="Spiele">
+    <button type="button" id="tab-liste" role="tab" aria-selected="true" data-blatt="liste">1 · Samiras Checkliste</button>
+    <button type="button" id="tab-raten" role="tab" aria-selected="false" data-blatt="raten">2 · Wer bin ich? Raten</button>
+    <button type="button" id="tab-selbst" role="tab" aria-selected="false" data-blatt="selbst">3 · Wer bin ich? Selbst beschreiben</button>
   </div>
 
-  <section class="blatt" id="blatt-k1" role="tabpanel" aria-labelledby="tab-k1"><div data-kapitel="0"></div></section>
-  <section class="blatt" id="blatt-k2" role="tabpanel" aria-labelledby="tab-k2" hidden><div data-kapitel="1"></div></section>
-  <section class="blatt" id="blatt-k3" role="tabpanel" aria-labelledby="tab-k3" hidden><div data-kapitel="2"></div></section>
-  <section class="blatt" id="blatt-k4" role="tabpanel" aria-labelledby="tab-k4" hidden><div data-kapitel="3"></div></section>
+  <!-- 1 · Checkliste -->
+  <section class="blatt" id="blatt-liste" role="tabpanel" aria-labelledby="tab-liste">
+    <div class="wf-kapitel"><p><strong>17 Uhr. Samira hat eine Checkliste für die Weihnachtsfeier.</strong></p><p>Manches ist schon erledigt, manches noch nicht. Und manches ist streng verboten. Wer dran ist, wählt ein Feld und sagt einen ganzen Satz im Passiv.</p></div>
+    <div class="wf-legende">
+      <div><b>✓</b> schon erledigt<br><span>… <span class="verb">ist / sind</span> schon … <span class="verb">worden</span>.</span></div>
+      <div><b>✗</b> noch zu tun<br><span>… <span class="verb">muss / müssen</span> noch … <span class="verb">werden</span>.</span></div>
+      <div><b>🚫</b> verboten<br><span>… <span class="verb">darf / dürfen</span> nicht … <span class="verb">werden</span>.</span></div>
+      <div><b>⭕</b> nicht nötig<br><span>… <span class="verb">muss / müssen</span> nicht … <span class="verb">werden</span>.</span></div>
+    </div>
+    <div class="wf-gross" id="wf-karte" hidden aria-live="polite"></div>
+    <div class="wf-felder" id="wf-felder"></div>
+    <p class="wf-meldung gut" id="wf-fertig"></p>
+    <div class="wf-knoepfe"><button type="button" class="wf-knopf klein" id="wf-liste-neu">↺ Liste zurücksetzen</button></div>
+  </section>
+
+  <!-- 2 · Wer bin ich? Raten -->
+  <section class="blatt" id="blatt-raten" role="tabpanel" aria-labelledby="tab-raten" hidden>
+    <div class="wf-kapitel"><p><strong>Wer bin ich?</strong> Ein Ding aus der Weihnachtszeit beschreibt sich selbst, natürlich im Passiv. Decken Sie die Hinweise nacheinander auf. Wer das Wort zuerst laut sagt, bekommt die Punkte: nach Hinweis 1 vier Punkte, nach Hinweis 4 nur noch einen.</p></div>
+    <div class="wf-raten" id="wf-raten"></div>
+  </section>
+
+  <!-- 3 · Wer bin ich? Selbst beschreiben -->
+  <section class="blatt" id="blatt-selbst" role="tabpanel" aria-labelledby="tab-selbst" hidden>
+    <div class="wf-kapitel"><p><strong>Jetzt beschreiben Sie selbst.</strong> Öffnen Sie diese Seite auf Ihrem eigenen Handy oder Computer, nicht auf dem geteilten Bildschirm! Ziehen Sie eine geheime Karte. Beschreiben Sie das Ding mit „Ich werde …“, „Ich muss … werden“, „Ich darf nicht … werden“. Die anderen raten. Je weniger Sätze Sie brauchen, desto mehr Punkte gibt es.</p></div>
+    <div class="wf-knoepfe"><button type="button" class="wf-knopf haupt" id="wf-ziehen">🤫 Geheime Karte ziehen</button><button type="button" class="wf-knopf klein" id="wf-verdecken" hidden>Karte verdecken</button></div>
+    <div class="wf-geheim" id="wf-geheim" hidden></div>
+    <details class="kasten"><summary><strong>Beispiel</strong></summary>
+      <p><strong>Das Weihnachtsgeschenk:</strong> Ich werde gekauft. Ich werde eingepackt. Ich darf noch nicht geöffnet werden. Ich werde unter den Weihnachtsbaum gelegt.</p>
+    </details>
+  </section>
 
 </main>
 
@@ -107,95 +158,69 @@ Lehrwerk.reiter();
   'use strict';
 
   /* ================= Inhalte ================= */
-  const KAPITEL = [
-    {
-      titel: 'Das Wichteln',
-      lage: '15 Uhr. Bei KONTOR wird gewichtelt: Jeder zieht einen Namen und kauft ein kleines Geschenk. Nora hat ein Problem.',
-      dialog: [
-        ['Jonas', 'Nora, die Wichtelgeschenke müssen bis 16 Uhr abgegeben werden.'],
-        ['Nora', 'Heute schon? Ich habe noch gar nichts gekauft!'],
-        ['Jonas', 'Wen hast du denn gezogen?'],
-        ['Nora', 'Pawel. Was schenkt man einem Lagerleiter?'],
-        ['Jonas', 'Etwas Praktisches. Ein Kalender wird doch immer gebraucht.'],
-        ['Nora', 'Gute Idee! Aber psst: Der Name darf nicht verraten werden.']
-      ],
-      stichworte: 'Wichtelgeschenke · bis 16 Uhr abgegeben werden · Pawel · Kalender · gebraucht · nicht verraten werden',
-      blitz: [
-        { lage: 'Viele Geschenke.', satz: 'Die Geschenke ___ bis 16 Uhr abgegeben werden. (muss / müssen)', loesung: 'Die Geschenke müssen bis 16 Uhr abgegeben werden.' },
-        { lage: 'Es ist ein Geheimnis. Verraten ist verboten.', satz: 'Der Name ___ nicht verraten werden. (darf / muss)', loesung: 'Der Name darf nicht verraten werden. (Verbot)' },
-        { lage: 'Sagen Sie es im Passiv.', satz: 'Nora muss das Geschenk noch einpacken.', loesung: 'Das Geschenk muss noch eingepackt werden.' }
-      ]
-    },
-    {
-      titel: 'Das geheimnisvolle Paket',
-      lage: '15:30 Uhr. Im Lager ist ein Paket angekommen. Für Frau Melnyk. Mit einem großen roten Aufkleber.',
-      dialog: [
-        ['Pawel', 'Finn, hier ist ein Paket für Frau Melnyk angekommen.'],
-        ['Finn', 'Was ist denn drin?'],
-        ['Pawel', 'Keine Ahnung. Aber es darf auf keinen Fall geöffnet werden.'],
-        ['Finn', 'Warum denn nicht?'],
-        ['Pawel', 'Auf dem Karton steht: „Erst am 24. öffnen!“'],
-        ['Finn', 'Dann muss es gut versteckt werden. Frau Melnyk ist sehr neugierig.'],
-        ['Pawel', 'Am besten hier im Lager. Hier sucht sie nie.']
-      ],
-      stichworte: 'Paket · Frau Melnyk · nicht geöffnet werden · erst am 24. · versteckt werden · Lager',
-      blitz: [
-        { lage: 'Auf dem Karton steht: „Erst am 24. öffnen!“', satz: 'Das Paket ___ nicht vor dem 24. geöffnet werden. (darf / muss)', loesung: 'Das Paket darf nicht vor dem 24. geöffnet werden. (Verbot)' },
-        { lage: 'Pawel hat es schon ins Lager gebracht. Das ist nicht mehr nötig.', satz: 'Das Paket ___ nicht mehr abgeholt werden. (darf / muss)', loesung: 'Das Paket muss nicht mehr abgeholt werden. (nicht nötig)' },
-        { lage: 'Sagen Sie es im Passiv.', satz: 'Finn muss das Paket verstecken.', loesung: 'Das Paket muss versteckt werden.' }
-      ]
-    },
-    {
-      titel: 'Die Einladungen',
-      lage: '16:30 Uhr. Samira zählt die Stühle im Besprechungsraum. Dann zählt sie noch einmal.',
-      dialog: [
-        ['Samira', 'Jonas, sind die Einladungen schon verschickt worden?'],
-        ['Jonas', 'Ja, gestern. An alle 40 Kolleginnen und Kollegen.'],
-        ['Samira', 'An alle 40? Wir haben doch nur 25 Stühle!'],
-        ['Jonas', 'Oh. Dann müssen noch Stühle besorgt werden.'],
-        ['Samira', 'Oder es wird im Stehen gefeiert.'],
-        ['Jonas', 'Ich frage Herrn Bayer. Der hat bestimmt noch Stühle im Keller.']
-      ],
-      stichworte: 'Einladungen · verschickt worden · 40 Kollegen · 25 Stühle · Stühle besorgt werden · im Stehen gefeiert · Herr Bayer, Keller',
-      blitz: [
-        { lage: 'Viele Einladungen, gestern.', satz: 'Die Einladungen ___ gestern verschickt worden. (ist / sind)', loesung: 'Die Einladungen sind gestern verschickt worden.' },
-        { lage: 'Es fehlen noch Stühle.', satz: 'Noch 15 Stühle ___ besorgt werden. (muss / müssen)', loesung: 'Noch 15 Stühle müssen besorgt werden.' },
-        { lage: 'Sagen Sie es im Passiv. Beginnen Sie mit „Im Besprechungsraum“.', satz: 'Man darf im Besprechungsraum nicht rauchen.', loesung: 'Im Besprechungsraum darf nicht geraucht werden. (kein Subjekt → 3. Person Singular)' }
-      ]
-    },
-    {
-      titel: 'Die Feier',
-      lage: '18 Uhr. Frau Melnyk kommt in den Besprechungsraum. Alle lächeln. Ein bisschen zu breit.',
-      dialog: [
-        ['Frau Melnyk', 'Liebe Kolleginnen und Kollegen, die Feier kann beginnen! Aber warum stehen denn alle?'],
-        ['Samira', 'Es sind leider nicht genug Stühle besorgt worden.'],
-        ['Frau Melnyk', 'Na gut. Und warum ist es hier so dunkel, Herr Bayer?'],
-        ['Herr Bayer', 'Die Lichterkette ist kaputt. Der Elektriker wurde schon angerufen. Er kommt im Januar.'],
-        ['Frau Melnyk', 'Im Januar? Hat denn niemand mein Paket gesehen? Da ist eine neue Lichterkette drin!'],
-        ['Finn', 'Oh … Ihr Paket ist sehr gut versteckt worden. Im Lager.'],
-        ['Pawel', 'Und das Lager ist schon abgeschlossen worden. Frohe Weihnachten!']
-      ],
-      stichworte: 'Feier beginnen · warum stehen alle · nicht genug Stühle besorgt worden · dunkel · Elektriker im Januar · Paket mit Lichterkette · im Lager versteckt worden · abgeschlossen',
-      blitz: [
-        { lage: 'Pawel hat das Lager um 17 Uhr zugeschlossen.', satz: 'Das Lager ___ schon abgeschlossen worden. (ist / sind)', loesung: 'Das Lager ist schon abgeschlossen worden.' },
-        { lage: 'Kerzen sind im Büro verboten.', satz: 'Hier ___ nicht mit Kerzen gefeiert werden. (darf / dürfen)', loesung: 'Hier darf nicht mit Kerzen gefeiert werden. (kein Subjekt → 3. Person Singular)' },
-        { lage: 'Sagen Sie es im Passiv. Beginnen Sie mit „Jetzt“.', satz: 'Jetzt singen alle im Dunkeln.', loesung: 'Jetzt wird im Dunkeln gesungen. Frohe Weihnachten! 🎄' }
-      ]
-    }
+  const LISTE = [
+    { s: '✓', stich: 'Baum schmücken', loesung: 'Der Baum ist schon geschmückt worden.' },
+    { s: '✗', stich: 'Stühle besorgen', loesung: 'Die Stühle müssen noch besorgt werden.' },
+    { s: '🚫', stich: 'Kerzen anzünden', loesung: 'Kerzen dürfen nicht angezündet werden.' },
+    { s: '✓', stich: 'Einladungen verschicken', loesung: 'Die Einladungen sind schon verschickt worden.' },
+    { s: '✗', stich: 'Glühwein kochen', loesung: 'Der Glühwein muss noch gekocht werden.' },
+    { s: '⭕', stich: 'Tischdecken bügeln', loesung: 'Die Tischdecken müssen nicht gebügelt werden.' },
+    { s: '✓', stich: 'Plätzchen backen', loesung: 'Die Plätzchen sind schon gebacken worden.' },
+    { s: '🚫', stich: 'Plätzchen vorher essen', loesung: 'Die Plätzchen dürfen vorher nicht gegessen werden.' },
+    { s: '✗', stich: 'Lichterkette reparieren', loesung: 'Die Lichterkette muss noch repariert werden. Vom Elektriker, Herr Bayer!' },
+    { s: '✓', stich: 'Musik aussuchen', loesung: 'Die Musik ist schon ausgesucht worden.' },
+    { s: '⭕', stich: 'Krawatte tragen', loesung: 'Eine Krawatte muss nicht getragen werden.' },
+    { s: '✗', stich: 'Geschenke einpacken', loesung: 'Die Geschenke müssen noch eingepackt werden.' },
+    { s: '🚫', stich: 'im Besprechungsraum rauchen', loesung: 'Im Besprechungsraum darf nicht geraucht werden.' },
+    { s: '✓', stich: 'Frau Melnyk einladen', loesung: 'Frau Melnyk ist schon eingeladen worden.' },
+    { s: '⭕', stich: 'Reden vorbereiten', loesung: 'Reden müssen nicht vorbereitet werden. Frau Melnyk redet sowieso.' }
+  ];
+  const GERUEST = {
+    '✓': 'schon erledigt: … ist / sind schon … worden.',
+    '✗': 'noch zu tun: … muss / müssen noch … werden.',
+    '🚫': 'verboten: … darf / dürfen nicht … werden.',
+    '⭕': 'nicht nötig: … muss / müssen nicht … werden.'
+  };
+  const RAETSEL = [
+    { wort: 'das Weihnachtsgeschenk', h: ['Ich werde gekauft.', 'Ich werde eingepackt.', 'Ich darf noch nicht geöffnet werden.', 'Ich werde unter den Weihnachtsbaum gelegt.'] },
+    { wort: 'der Weihnachtsbaum', h: ['Ich werde im Wald gefällt.', 'Ich werde ins Wohnzimmer getragen.', 'Ich werde mit Kugeln geschmückt.', 'Unter mich werden die Geschenke gelegt.'] },
+    { wort: 'der Glühwein', h: ['Ich werde im Winter oft draußen getrunken.', 'Ich werde heiß serviert.', 'Ich darf nicht von Kindern getrunken werden.', 'Ich werde aus Rotwein und Gewürzen gemacht.'] },
+    { wort: 'die Plätzchen', h: ['Wir werden im Dezember gebacken.', 'Wir werden in eine Dose gelegt.', 'Wir werden mit Förmchen ausgestochen.', 'Wir dürfen erst auf der Feier gegessen werden. Finn!'] },
+    { wort: 'die Weihnachtsgans', h: ['Ich werde am 25. Dezember gegessen.', 'Ich werde mit Äpfeln gefüllt.', 'Ich werde stundenlang im Ofen gebraten.', 'Ich werde mit Rotkohl und Klößen serviert.'] },
+    { wort: 'der Adventskalender', h: ['Ich werde am 1. Dezember aufgehängt.', 'Hinter meinen Türchen wird etwas versteckt.', 'Jeden Tag wird ein Türchen geöffnet.', 'Ich werde nach 24 Tagen leer gegessen.'] },
+    { wort: 'die Lichterkette', h: ['Ich werde in die Steckdose gesteckt.', 'Ich werde um den Baum gewickelt.', 'Ich werde eingeschaltet, wenn es dunkel ist.', 'Ich darf nicht von Herrn Bayer repariert werden.'] },
+    { wort: 'der Schneemann', h: ['Ich werde draußen gebaut.', 'Im Frühling werde ich nicht mehr gesehen.', 'Ich werde aus drei großen Kugeln gemacht.', 'Mir wird eine Karotte als Nase ins Gesicht gesteckt.'] },
+    { wort: 'der Wunschzettel', h: ['Ich werde im November oder Dezember geschrieben.', 'Ich werde mit Wünschen gefüllt.', 'Ich werde meistens von Kindern geschrieben.', 'Ich werde an den Weihnachtsmann geschickt.'] },
+    { wort: 'die Kaffeemaschine (Bonus)', h: ['Ich werde jeden Morgen eingeschaltet.', 'Ich werde den ganzen Tag benutzt.', 'Ich werde manchmal geöffnet, obwohl ich noch leuchte.', 'Ich werde von Herrn Bayer am liebsten repariert.'] }
+  ];
+  const KARTEN = [
+    { wort: 'das Weihnachtsgeschenk', verben: 'kaufen · einpacken · öffnen · unter den Baum legen' },
+    { wort: 'der Weihnachtsbaum', verben: 'kaufen · tragen · schmücken · aufstellen' },
+    { wort: 'der Glühwein', verben: 'kochen · trinken · heiß servieren · verkaufen' },
+    { wort: 'die Plätzchen', verben: 'backen · ausstechen · essen · in eine Dose legen' },
+    { wort: 'die Weihnachtsgans', verben: 'braten · füllen · essen · servieren' },
+    { wort: 'der Adventskalender', verben: 'aufhängen · öffnen · füllen · verstecken' },
+    { wort: 'die Lichterkette', verben: 'einschalten · aufhängen · reparieren · einstecken' },
+    { wort: 'der Schneemann', verben: 'bauen · machen · anziehen · nicht mehr sehen' },
+    { wort: 'der Wunschzettel', verben: 'schreiben · lesen · schicken · erfüllen' },
+    { wort: 'die Kerze', verben: 'anzünden · auspusten · auf den Tisch stellen · im Büro nicht erlauben' },
+    { wort: 'das Weihnachtslied', verben: 'singen · spielen · im Radio hören · auswendig lernen' },
+    { wort: 'der Weihnachtsmarkt', verben: 'besuchen · aufbauen · öffnen · im Januar abbauen' },
+    { wort: 'die Weihnachtskarte', verben: 'schreiben · unterschreiben · schicken · aufstellen' },
+    { wort: 'das Geschenkpapier', verben: 'kaufen · schneiden · zerreißen · wegwerfen' }
   ];
 
   /* ================= Hilfen ================= */
   function el(tag, klasse, html) { const e = document.createElement(tag); if (klasse) e.className = klasse; if (html !== undefined) e.innerHTML = html; return e; }
   function knopf(text, klasse, aktion) { const b = el('button', 'wf-knopf' + (klasse ? ' ' + klasse : ''), text); b.type = 'button'; b.addEventListener('click', aktion); return b; }
   function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  function zeile(z) { return '<b>' + z[0] + ':</b> ' + z[1]; }
 
   /* ================= Punktetafel und Würfel ================= */
   const SCHLUESSEL = 'weihnachtsfeier-tafel-v1';
   let tafel = { spieler: ['Danylo', 'Iryna', 'Liubov', 'Olha', 'Yuliia'].map(n => ({ n: n, da: true })), punkte: {} };
   try { const alt = JSON.parse(localStorage.getItem(SCHLUESSEL) || 'null'); if (alt && alt.spieler && alt.spieler.length) tafel = alt; } catch (e) { /* ohne Speicher */ }
   function merken() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(tafel)); } catch (e) { /* egal */ } }
-  let dran = [];
+  let dran = null, beutel = [];
   const tafelEl = document.getElementById('wf-tafel');
   function tafelZeigen() {
     tafelEl.innerHTML = '';
@@ -203,10 +228,10 @@ Lehrwerk.reiter();
     tafel.spieler.forEach(p => { if (p.da) max = Math.max(max, tafel.punkte[p.n] || 0); });
     tafel.spieler.forEach(p => {
       const pkt = tafel.punkte[p.n] || 0;
-      const box = el('div', 'wf-spieler' + (p.da ? '' : ' fehlt') + (dran.includes(p.n) ? ' dran' : '') + (p.da && max > 0 && pkt === max ? ' vorn' : ''));
+      const box = el('div', 'wf-spieler' + (p.da ? '' : ' fehlt') + (p.n === dran ? ' dran' : '') + (p.da && max > 0 && pkt === max ? ' vorn' : ''));
       const label = el('label'); const haken = el('input'); haken.type = 'checkbox'; haken.checked = p.da;
       haken.setAttribute('aria-label', p.n + ' ist da');
-      haken.addEventListener('change', () => { p.da = haken.checked; merken(); tafelZeigen(); });
+      haken.addEventListener('change', () => { p.da = haken.checked; beutel = []; merken(); tafelZeigen(); });
       const name = el('span'); name.textContent = p.n; label.append(haken, name); box.appendChild(label);
       box.appendChild(el('b', '', String(pkt)));
       const pm = el('span', 'wf-pm');
@@ -217,115 +242,76 @@ Lehrwerk.reiter();
       pm.append(minus, plus); box.appendChild(pm); tafelEl.appendChild(box);
     });
   }
-  document.getElementById('wf-null').addEventListener('click', () => { tafel.punkte = {}; dran = []; merken(); tafelZeigen(); });
-  function anwesend() { return tafel.spieler.filter(p => p.da).map(p => p.n); }
-  function wuerfeln(anzahl, ziel) {
-    const da = mischen(anwesend());
-    dran = da.slice(0, Math.min(anzahl, da.length));
-    ziel.textContent = dran.length ? dran.join(' und ') : 'Bitte zuerst Häkchen setzen.';
+  document.getElementById('wf-null').addEventListener('click', () => { tafel.punkte = {}; dran = null; merken(); tafelZeigen(); document.getElementById('wf-name').textContent = ''; });
+  document.getElementById('wf-wuerfel').addEventListener('click', () => {
+    const da = tafel.spieler.filter(p => p.da).map(p => p.n);
+    if (!da.length) return;
+    if (!beutel.length) { beutel = mischen(da); if (beutel[0] === dran && beutel.length > 1) beutel.push(beutel.shift()); }
+    dran = beutel.shift();
+    document.getElementById('wf-name').textContent = dran;
     tafelZeigen();
-  }
-
-  /* ================= Kapitel bauen ================= */
-  document.querySelectorAll('[data-kapitel]').forEach(box => {
-    const k = KAPITEL[+box.dataset.kapitel];
-    const nr = +box.dataset.kapitel + 1;
-
-    const kopf = el('div', 'wf-kapitel', '<p><strong>Kapitel ' + nr + ': ' + k.titel + '</strong></p><p>' + k.lage + '</p>');
-    box.appendChild(kopf);
-
-    /* --- Schritt 1: sortieren --- */
-    box.appendChild(el('p', 'wf-schritt', 'Schritt 1 · Bringen Sie das Gespräch in die richtige Reihenfolge'));
-    box.appendChild(el('p', 'anleitung', 'Klicken Sie die Sätze der Reihe nach an. Ein Klick auf einen gesetzten Satz schickt ihn zurück. Dann: Prüfen.'));
-    const liste = el('ol', 'wf-gespraech'); box.appendChild(liste);
-    const vorrat = el('div', 'wf-vorrat'); box.appendChild(vorrat);
-    const meldung = el('p', 'wf-meldung'); meldung.setAttribute('aria-live', 'polite');
-    const reihe = el('div', 'wf-knoepfe'); box.appendChild(reihe); box.appendChild(meldung);
-
-    let gelegt = [], fest = 0, versuche = 0;
-    let vorratIdx = mischen(k.dialog.map((_, i) => i));
-    while (vorratIdx.every((v, i) => v === i)) vorratIdx = mischen(vorratIdx);
-
-    function zeigen() {
-      liste.innerHTML = '';
-      for (let i = 0; i < k.dialog.length; i++) {
-        const li = el('li');
-        if (i < gelegt.length) {
-          li.innerHTML = zeile(k.dialog[gelegt[i]]);
-          li.classList.add('belegt');
-          if (i < fest) li.classList.add('fest');
-          else li.addEventListener('click', () => { const z = gelegt.splice(i, 1)[0]; vorratIdx.push(z); zeigen(); });
-        }
-        liste.appendChild(li);
-      }
-      vorrat.innerHTML = '';
-      vorratIdx.forEach((idx, pos) => {
-        const b = el('button', 'wf-karte', zeile(k.dialog[idx])); b.type = 'button';
-        b.addEventListener('click', () => { vorratIdx.splice(pos, 1); gelegt.push(idx); zeigen(); });
-        vorrat.appendChild(b);
-      });
-    }
-    const pruefen = knopf('Prüfen', 'haupt', () => {
-      if (gelegt.length < k.dialog.length) { meldung.className = 'wf-meldung'; meldung.textContent = 'Legen Sie zuerst alle Sätze ins Gespräch.'; return; }
-      versuche++;
-      let richtig = 0; while (richtig < gelegt.length && gelegt[richtig] === richtig) richtig++;
-      if (richtig === k.dialog.length) {
-        fest = richtig; zeigen();
-        meldung.className = 'wf-meldung gut';
-        meldung.textContent = 'Geschafft' + (versuche === 1 ? ' – beim ersten Versuch! 🎉' : ' – nach ' + versuche + ' Versuchen. 🎉') + ' Lesen Sie das Gespräch noch einmal laut. Dann wird es geschlossen.';
-        pruefen.hidden = true; schliessen.hidden = false;
-        return;
-      }
-      fest = richtig;
-      const zurueck = gelegt.splice(richtig);
-      vorratIdx = mischen(vorratIdx.concat(zurueck));
-      zeigen();
-      meldung.className = 'wf-meldung';
-      meldung.textContent = richtig === 0
-        ? 'Der Anfang stimmt noch nicht. Wer fängt das Gespräch an? Wer fragt, wer antwortet?'
-        : (richtig === 1 ? 'Der erste Satz stimmt.' : 'Die ersten ' + richtig + ' Sätze stimmen.') + ' Sie bleiben grün. Was kommt als Nächstes?';
-    });
-    const schliessen = knopf('Gespräch schließen und nachspielen 🎭', 'haupt', () => {
-      liste.hidden = true; vorrat.hidden = true; schliessen.hidden = true; meldung.textContent = '';
-      nachspielen.hidden = false; nachspielen.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    schliessen.hidden = true;
-    reihe.append(pruefen, schliessen);
-    zeigen();
-
-    /* --- Schritt 2: nachspielen --- */
-    const nachspielen = el('div'); nachspielen.hidden = true; box.appendChild(nachspielen);
-    nachspielen.appendChild(el('p', 'wf-schritt', 'Schritt 2 · Aus dem Gedächtnis nachspielen'));
-    nachspielen.appendChild(el('p', 'anleitung', 'Das Gespräch verschwindet. Zwei Personen spielen es nach: mit eigenen Worten, ohne abzulesen. Es muss nicht wörtlich sein, aber das Passiv soll vorkommen.'));
-    const dranBox = el('div', 'wf-dran'); const dranName = el('span', 'wf-name'); dranName.setAttribute('aria-live', 'polite');
-    dranBox.append(knopf('🎲 Wer spielt?', 'haupt', () => wuerfeln(2, dranName)), el('small', '', 'Jetzt spielen:'), dranName);
-    nachspielen.appendChild(dranBox);
-    const hilfe = el('details', 'kasten', '<summary>Stichwörter (nur wenn nötig)</summary><p>' + k.stichworte + '</p>');
-    nachspielen.appendChild(hilfe);
-    const zeigKnopf = knopf('Gespräch wieder zeigen', 'klein', () => { liste.hidden = !liste.hidden; zeigKnopf.textContent = liste.hidden ? 'Gespräch wieder zeigen' : 'Gespräch verstecken'; });
-    nachspielen.appendChild(el('div', 'wf-knoepfe')).appendChild(zeigKnopf);
-    nachspielen.appendChild(knopf('Weiter zum Passiv-Blitz ⚡', 'haupt', () => { blitz.hidden = false; blitz.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-
-    /* --- Schritt 3: Passiv-Blitz --- */
-    const blitz = el('div'); blitz.hidden = true; box.appendChild(blitz);
-    blitz.appendChild(el('p', 'wf-schritt', 'Schritt 3 · Passiv-Blitz ⚡'));
-    blitz.appendChild(el('p', 'anleitung', 'Wer dran ist, sagt den ganzen Satz laut. Richtig? Ein Punkt! Dann die Lösung aufdecken.'));
-    const blitzDran = el('div', 'wf-dran'); const blitzName = el('span', 'wf-name'); blitzName.setAttribute('aria-live', 'polite');
-    blitzDran.append(knopf('🎲 Wer ist dran?', 'haupt', () => wuerfeln(1, blitzName)), el('small', '', 'Jetzt spricht:'), blitzName);
-    blitz.appendChild(blitzDran);
-    const karten = el('div', 'wf-blitz'); blitz.appendChild(karten);
-    k.blitz.forEach((b, i) => {
-      const karte = el('div', 'wf-blitzkarte', '<p class="wf-lage">' + (i + 1) + ' · ' + b.lage + '</p><p>' + b.satz + '</p>');
-      const loes = el('p', 'wf-loesung', '✓ ' + b.loesung); loes.hidden = true;
-      karte.appendChild(knopf('Lösung', 'klein', () => { loes.hidden = false; }));
-      karte.appendChild(loes); karten.appendChild(karte);
-    });
-    if (nr < KAPITEL.length) {
-      blitz.appendChild(el('p', 'wf-ende', '<br>Weiter geht die Geschichte in Kapitel ' + (nr + 1) + ' …'));
-    } else {
-      blitz.appendChild(el('p', 'wf-ende', '<br>🎄 Frohe Weihnachten von allen bei KONTOR! 🎄<br><small>Wer hat die meisten Punkte? Und wer hat den Schlüssel fürs Lager?</small>'));
-    }
   });
+
+  /* ================= 1 · Checkliste ================= */
+  const felder = document.getElementById('wf-felder'), karte = document.getElementById('wf-karte'), fertig = document.getElementById('wf-fertig');
+  let erledigt = new Set(), reihenfolge = mischen(LISTE.map((_, i) => i));
+  function listeZeigen() {
+    felder.innerHTML = '';
+    reihenfolge.forEach(i => {
+      const f = LISTE[i];
+      const b = el('button', 'wf-feld' + (erledigt.has(i) ? ' erledigt' : ''), '<span>' + f.s + '</span>' + f.stich); b.type = 'button';
+      b.addEventListener('click', () => kartZeigen(i));
+      felder.appendChild(b);
+    });
+    fertig.textContent = erledigt.size === LISTE.length ? '🎉 Alles besprochen! Die Feier kann beginnen. Frohe Weihnachten! 🎄' : '';
+  }
+  function kartZeigen(i) {
+    const f = LISTE[i];
+    karte.hidden = false; karte.innerHTML = '';
+    karte.appendChild(el('div', 'wf-symbol', f.s));
+    karte.appendChild(el('div', 'wf-stich', f.stich));
+    karte.appendChild(el('p', 'wf-gerust', GERUEST[f.s]));
+    const loes = el('p', 'wf-loesung', '✓ ' + f.loesung); loes.hidden = true;
+    const reihe = el('div', 'wf-knoepfe'); reihe.style.justifyContent = 'center';
+    reihe.append(knopf('Lösung', '', () => { loes.hidden = false; }), knopf('Erledigt ✓', 'haupt', () => { erledigt.add(i); karte.hidden = true; listeZeigen(); }));
+    karte.append(loes, reihe);
+    karte.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.getElementById('wf-liste-neu').addEventListener('click', () => { erledigt = new Set(); reihenfolge = mischen(reihenfolge); karte.hidden = true; listeZeigen(); });
+  listeZeigen();
+
+  /* ================= 2 · Wer bin ich? Raten ================= */
+  const raten = document.getElementById('wf-raten');
+  let raetsel = mischen(RAETSEL), rPos = 0, gezeigt = 0;
+  function ratenZeigen() {
+    const r = raetsel[rPos];
+    raten.innerHTML = '';
+    raten.appendChild(el('p', 'wf-schritt', 'Rätsel ' + (rPos + 1) + ' von ' + raetsel.length));
+    const ul = el('ul', 'wf-hinweise');
+    r.h.slice(0, gezeigt).forEach((h, i) => ul.appendChild(el('li', '', '<b>' + (i + 1) + '.</b> ' + h)));
+    raten.appendChild(ul);
+    const wert = gezeigt === 0 ? '' : 'Jetzt erraten: ' + (5 - gezeigt) + (5 - gezeigt === 1 ? ' Punkt' : ' Punkte');
+    raten.appendChild(el('p', 'wf-wert', wert));
+    const loes = el('p', 'wf-loesung', '✓ Ich bin … ' + r.wort + '!'); loes.hidden = true;
+    const reihe = el('div', 'wf-knoepfe');
+    if (gezeigt < r.h.length) reihe.appendChild(knopf(gezeigt === 0 ? 'Erster Hinweis' : 'Nächster Hinweis', 'haupt', () => { gezeigt++; ratenZeigen(); }));
+    reihe.appendChild(knopf('Lösung', '', () => { loes.hidden = false; }));
+    if (rPos < raetsel.length - 1) reihe.appendChild(knopf('Nächstes Rätsel →', 'klein', () => { rPos++; gezeigt = 0; ratenZeigen(); }));
+    else reihe.appendChild(knopf('↺ Von vorn', 'klein', () => { raetsel = mischen(RAETSEL); rPos = 0; gezeigt = 0; ratenZeigen(); }));
+    raten.append(loes, reihe);
+  }
+  ratenZeigen();
+
+  /* ================= 3 · Selbst beschreiben ================= */
+  const geheim = document.getElementById('wf-geheim'), verdecken = document.getElementById('wf-verdecken');
+  let stapel = [];
+  document.getElementById('wf-ziehen').addEventListener('click', () => {
+    if (!stapel.length) stapel = mischen(KARTEN);
+    const k = stapel.shift();
+    geheim.hidden = false; verdecken.hidden = false;
+    geheim.innerHTML = '<p>Ihr Wort (geheim!):</p><p class="wf-begriff">' + k.wort + '</p><p>Diese Verben helfen: ' + k.verben + '</p><p class="small">Ich werde … · Ich muss … werden · Ich darf nicht … werden</p>';
+  });
+  verdecken.addEventListener('click', () => { geheim.hidden = true; verdecken.hidden = true; });
 
   tafelZeigen();
 })();
