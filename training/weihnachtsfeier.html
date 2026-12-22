@@ -84,9 +84,9 @@
   </div>
 
   <div class="reiter" role="tablist" aria-label="Kapitel">
-    <button type="button" id="tab-k1" role="tab" aria-selected="true" data-blatt="k1">1 · Der Baum</button>
-    <button type="button" id="tab-k2" role="tab" aria-selected="false" data-blatt="k2">2 · Die Plätzchen</button>
-    <button type="button" id="tab-k3" role="tab" aria-selected="false" data-blatt="k3">3 · Die Lichterkette</button>
+    <button type="button" id="tab-k1" role="tab" aria-selected="true" data-blatt="k1">1 · Das Wichteln</button>
+    <button type="button" id="tab-k2" role="tab" aria-selected="false" data-blatt="k2">2 · Das Paket</button>
+    <button type="button" id="tab-k3" role="tab" aria-selected="false" data-blatt="k3">3 · Die Einladungen</button>
     <button type="button" id="tab-k4" role="tab" aria-selected="false" data-blatt="k4">4 · Die Feier</button>
   </div>
 
@@ -109,74 +109,75 @@ Lehrwerk.reiter();
   /* ================= Inhalte ================= */
   const KAPITEL = [
     {
-      titel: 'Wo bleibt der Weihnachtsbaum?',
-      lage: '16 Uhr im Büro. In zwei Stunden beginnt die Weihnachtsfeier. Nora sucht etwas Großes, Grünes.',
+      titel: 'Das Wichteln',
+      lage: '15 Uhr. Bei KONTOR wird gewichtelt: Jeder zieht einen Namen und kauft ein kleines Geschenk. Nora hat ein Problem.',
       dialog: [
-        ['Nora', 'Finn, wo ist eigentlich unser Weihnachtsbaum?'],
-        ['Finn', 'Der steht noch unten im Lager.'],
-        ['Nora', 'Und warum steht er noch dort?'],
-        ['Finn', 'Er muss erst nach oben gebracht werden.'],
-        ['Nora', 'Und wer macht das?'],
-        ['Finn', 'Herr Bayer. Sobald er seinen Kaffee ausgetrunken hat.']
+        ['Jonas', 'Nora, die Wichtelgeschenke müssen bis 16 Uhr abgegeben werden.'],
+        ['Nora', 'Heute schon? Ich habe noch gar nichts gekauft!'],
+        ['Jonas', 'Wen hast du denn gezogen?'],
+        ['Nora', 'Pawel. Was schenkt man einem Lagerleiter?'],
+        ['Jonas', 'Etwas Praktisches. Ein Kalender wird doch immer gebraucht.'],
+        ['Nora', 'Gute Idee! Aber psst: Der Name darf nicht verraten werden.']
       ],
-      stichworte: 'Weihnachtsbaum · Lager · nach oben gebracht werden · Herr Bayer · Kaffee',
+      stichworte: 'Wichtelgeschenke · bis 16 Uhr abgegeben werden · Pawel · Kalender · gebraucht · nicht verraten werden',
       blitz: [
-        { lage: 'Ein Baum.', satz: 'Der Baum ___ noch geschmückt werden. (muss / müssen)', loesung: 'Der Baum muss noch geschmückt werden.' },
-        { lage: 'Viele Kugeln.', satz: 'Die Kugeln ___ aus dem Keller geholt werden. (muss / müssen)', loesung: 'Die Kugeln müssen aus dem Keller geholt werden.' },
-        { lage: 'Sagen Sie es im Passiv.', satz: 'Finn muss die Sterne aufhängen.', loesung: 'Die Sterne müssen aufgehängt werden.' }
+        { lage: 'Viele Geschenke.', satz: 'Die Geschenke ___ bis 16 Uhr abgegeben werden. (muss / müssen)', loesung: 'Die Geschenke müssen bis 16 Uhr abgegeben werden.' },
+        { lage: 'Es ist ein Geheimnis. Verraten ist verboten.', satz: 'Der Name ___ nicht verraten werden. (darf / muss)', loesung: 'Der Name darf nicht verraten werden. (Verbot)' },
+        { lage: 'Sagen Sie es im Passiv.', satz: 'Nora muss das Geschenk noch einpacken.', loesung: 'Das Geschenk muss noch eingepackt werden.' }
       ]
     },
     {
-      titel: 'Wer hat die Plätzchen gegessen?',
-      lage: '16:30 Uhr. Samira hat für die Feier eine große Dose Plätzchen mitgebracht. Hatte.',
+      titel: 'Das geheimnisvolle Paket',
+      lage: '15:30 Uhr. Im Lager ist ein Paket angekommen. Für Frau Melnyk. Mit einem großen roten Aufkleber.',
       dialog: [
-        ['Samira', 'Wo sind denn die ganzen Plätzchen?'],
-        ['Finn', 'Die sind schon gegessen worden.'],
-        ['Samira', 'Wie bitte? Von wem denn?'],
-        ['Finn', 'Ich möchte niemanden beschuldigen.'],
-        ['Samira', 'Finn, warum hast du überall Krümel?'],
-        ['Finn', 'Ich glaube, ich muss kurz ins Lager.']
+        ['Pawel', 'Finn, hier ist ein Paket für Frau Melnyk angekommen.'],
+        ['Finn', 'Was ist denn drin?'],
+        ['Pawel', 'Keine Ahnung. Aber es darf auf keinen Fall geöffnet werden.'],
+        ['Finn', 'Warum denn nicht?'],
+        ['Pawel', 'Auf dem Karton steht: „Erst am 24. öffnen!“'],
+        ['Finn', 'Dann muss es gut versteckt werden. Frau Melnyk ist sehr neugierig.'],
+        ['Pawel', 'Am besten hier im Lager. Hier sucht sie nie.']
       ],
-      stichworte: 'Plätzchen · gegessen worden · von wem? · niemanden beschuldigen · Krümel · Lager',
+      stichworte: 'Paket · Frau Melnyk · nicht geöffnet werden · erst am 24. · versteckt werden · Lager',
       blitz: [
-        { lage: 'Die Plätzchen sind für die Feier. Vorher naschen ist verboten.', satz: 'Vor der Feier ___ die Plätzchen nicht gegessen werden. (dürfen / müssen)', loesung: 'Vor der Feier dürfen die Plätzchen nicht gegessen werden. (Verbot)' },
-        { lage: 'Die Dose ist leer.', satz: 'Neue Plätzchen ___ sofort gekauft werden. (muss / müssen)', loesung: 'Neue Plätzchen müssen sofort gekauft werden.' },
-        { lage: 'Die Dose ist schon sauber. Es ist nicht nötig.', satz: 'Die Dose ___ nicht mehr gespült werden. (darf / muss)', loesung: 'Die Dose muss nicht mehr gespült werden. (nicht nötig)' }
+        { lage: 'Auf dem Karton steht: „Erst am 24. öffnen!“', satz: 'Das Paket ___ nicht vor dem 24. geöffnet werden. (darf / muss)', loesung: 'Das Paket darf nicht vor dem 24. geöffnet werden. (Verbot)' },
+        { lage: 'Pawel hat es schon ins Lager gebracht. Das ist nicht mehr nötig.', satz: 'Das Paket ___ nicht mehr abgeholt werden. (darf / muss)', loesung: 'Das Paket muss nicht mehr abgeholt werden. (nicht nötig)' },
+        { lage: 'Sagen Sie es im Passiv.', satz: 'Finn muss das Paket verstecken.', loesung: 'Das Paket muss versteckt werden.' }
       ]
     },
     {
-      titel: 'Die Lichterkette',
-      lage: '17 Uhr. Im Besprechungsraum wird es dunkel. Herr Bayer hat schon einen Plan. Heike leider auch.',
+      titel: 'Die Einladungen',
+      lage: '16:30 Uhr. Samira zählt die Stühle im Besprechungsraum. Dann zählt sie noch einmal.',
       dialog: [
-        ['Heike', 'Herr Bayer, warum ist es hier so dunkel?'],
-        ['Herr Bayer', 'Die Lichterkette funktioniert nicht.'],
-        ['Heike', 'Kann sie denn noch repariert werden?'],
-        ['Herr Bayer', 'Natürlich. Gib mir mal die Leiter.'],
-        ['Heike', 'Moment! Was hat Samira gestern gesagt?'],
-        ['Herr Bayer', 'Ja, ja. Der Elektriker muss angerufen werden.']
+        ['Samira', 'Jonas, sind die Einladungen schon verschickt worden?'],
+        ['Jonas', 'Ja, gestern. An alle 40 Kolleginnen und Kollegen.'],
+        ['Samira', 'An alle 40? Wir haben doch nur 25 Stühle!'],
+        ['Jonas', 'Oh. Dann müssen noch Stühle besorgt werden.'],
+        ['Samira', 'Oder es wird im Stehen gefeiert.'],
+        ['Jonas', 'Ich frage Herrn Bayer. Der hat bestimmt noch Stühle im Keller.']
       ],
-      stichworte: 'dunkel · Lichterkette · repariert werden · Leiter · Samira · Elektriker angerufen werden',
+      stichworte: 'Einladungen · verschickt worden · 40 Kollegen · 25 Stühle · Stühle besorgt werden · im Stehen gefeiert · Herr Bayer, Keller',
       blitz: [
-        { lage: 'Herr Bayer ist kein Elektriker. Er darf das nicht.', satz: 'Die Lichterkette ___ nicht von Herrn Bayer repariert werden. (darf / muss)', loesung: 'Die Lichterkette darf nicht von Herrn Bayer repariert werden. (Verbot)' },
-        { lage: 'Eine Leiter.', satz: 'Die Leiter ___ vor der Benutzung kontrolliert werden. (muss / müssen)', loesung: 'Die Leiter muss vor der Benutzung kontrolliert werden.' },
-        { lage: 'Sagen Sie es im Passiv.', satz: 'Wir müssen den Elektriker sofort anrufen.', loesung: 'Der Elektriker muss sofort angerufen werden.' }
+        { lage: 'Viele Einladungen, gestern.', satz: 'Die Einladungen ___ gestern verschickt worden. (ist / sind)', loesung: 'Die Einladungen sind gestern verschickt worden.' },
+        { lage: 'Es fehlen noch Stühle.', satz: 'Noch 15 Stühle ___ besorgt werden. (muss / müssen)', loesung: 'Noch 15 Stühle müssen besorgt werden.' },
+        { lage: 'Sagen Sie es im Passiv. Beginnen Sie mit „Im Besprechungsraum“.', satz: 'Man darf im Besprechungsraum nicht rauchen.', loesung: 'Im Besprechungsraum darf nicht geraucht werden. (kein Subjekt → 3. Person Singular)' }
       ]
     },
     {
       titel: 'Die Feier',
       lage: '18 Uhr. Frau Melnyk kommt in den Besprechungsraum. Alle lächeln. Ein bisschen zu breit.',
       dialog: [
-        ['Frau Melnyk', 'Liebe Kolleginnen und Kollegen, die Feier kann beginnen! Ist der Baum schon geschmückt?'],
-        ['Nora', 'Leider nein. Der Baum ist noch nicht geschmückt worden. Und Finn, wo sind die Plätzchen?'],
-        ['Finn', 'Die Plätzchen … müssen leider neu gekauft werden.'],
-        ['Frau Melnyk', 'Aha. Und warum ist es hier so dunkel, Herr Bayer?'],
-        ['Herr Bayer', 'Die Lichterkette darf ich nicht reparieren. Der Elektriker wurde angerufen.'],
-        ['Frau Melnyk', 'Und wann kommt der Elektriker?'],
-        ['Herr Bayer', 'Im Januar. Aber der Kaffee darf sofort getrunken werden!']
+        ['Frau Melnyk', 'Liebe Kolleginnen und Kollegen, die Feier kann beginnen! Aber warum stehen denn alle?'],
+        ['Samira', 'Es sind leider nicht genug Stühle besorgt worden.'],
+        ['Frau Melnyk', 'Na gut. Und warum ist es hier so dunkel, Herr Bayer?'],
+        ['Herr Bayer', 'Die Lichterkette ist kaputt. Der Elektriker wurde schon angerufen. Er kommt im Januar.'],
+        ['Frau Melnyk', 'Im Januar? Hat denn niemand mein Paket gesehen? Da ist eine neue Lichterkette drin!'],
+        ['Finn', 'Oh … Ihr Paket ist sehr gut versteckt worden. Im Lager.'],
+        ['Pawel', 'Und das Lager ist schon abgeschlossen worden. Frohe Weihnachten!']
       ],
-      stichworte: 'Feier beginnen · Baum nicht geschmückt worden · Plätzchen neu gekauft werden · dunkel · Elektriker angerufen · Januar · Kaffee',
+      stichworte: 'Feier beginnen · warum stehen alle · nicht genug Stühle besorgt worden · dunkel · Elektriker im Januar · Paket mit Lichterkette · im Lager versteckt worden · abgeschlossen',
       blitz: [
-        { lage: 'Alle Gäste haben eine Einladung bekommen.', satz: 'Die Gäste ___ schon eingeladen worden. (ist / sind)', loesung: 'Die Gäste sind schon eingeladen worden.' },
+        { lage: 'Pawel hat das Lager um 17 Uhr zugeschlossen.', satz: 'Das Lager ___ schon abgeschlossen worden. (ist / sind)', loesung: 'Das Lager ist schon abgeschlossen worden.' },
         { lage: 'Kerzen sind im Büro verboten.', satz: 'Hier ___ nicht mit Kerzen gefeiert werden. (darf / dürfen)', loesung: 'Hier darf nicht mit Kerzen gefeiert werden. (kein Subjekt → 3. Person Singular)' },
         { lage: 'Sagen Sie es im Passiv. Beginnen Sie mit „Jetzt“.', satz: 'Jetzt singen alle im Dunkeln.', loesung: 'Jetzt wird im Dunkeln gesungen. Frohe Weihnachten! 🎄' }
       ]
@@ -322,7 +323,7 @@ Lehrwerk.reiter();
     if (nr < KAPITEL.length) {
       blitz.appendChild(el('p', 'wf-ende', '<br>Weiter geht die Geschichte in Kapitel ' + (nr + 1) + ' …'));
     } else {
-      blitz.appendChild(el('p', 'wf-ende', '<br>🎄 Frohe Weihnachten von allen bei KONTOR! 🎄<br><small>Wer hat die meisten Punkte? Und wer hat wirklich die Plätzchen gegessen?</small>'));
+      blitz.appendChild(el('p', 'wf-ende', '<br>🎄 Frohe Weihnachten von allen bei KONTOR! 🎄<br><small>Wer hat die meisten Punkte? Und wer hat den Schlüssel fürs Lager?</small>'));
     }
   });
 
